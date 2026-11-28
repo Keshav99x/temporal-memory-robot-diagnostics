@@ -45,18 +45,23 @@ def robot_fixture(embedder=None) -> tuple[Memory, list[dict]]:
     return memory, cases
 
 
+UNIT_SUFFIXES = {"_v": "V", "_a": "A", "_c": "°C", "_pct": "%", "_ms": "ms", "_kw": "kW"}
+
+
+def unit_for(column: str) -> str:
+    return next((unit for suffix, unit in UNIT_SUFFIXES.items() if column.endswith(suffix)), "")
+
+
 def import_bms(path: Path) -> Memory:
-    measures = {
-        "cell_voltage_v": "V", "module_current_a": "A", "cell_temperature_c": "°C",
-        "soc_pct": "%", "soh_pct": "%", "anomaly_score_pct": "%", "latency_ms": "ms",
-        "diagnostic_flag": "", "converter_command": "",
-    }
     with path.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
         if not {"timestamp", "module_id"}.issubset(reader.fieldnames or []):
             raise ValueError("The BMS CSV must have timestamp and module_id columns.")
-        if not set(measures).intersection(reader.fieldnames or []):
-            raise ValueError("The BMS CSV must include at least one supported measurement or status column.")
+        # Every other column is kept as evidence, in file order, so no recorded
+        # value is dropped because its name was not anticipated.
+        measures = {column: unit_for(column) for column in reader.fieldnames if column not in ("timestamp", "module_id")}
+        if not measures:
+            raise ValueError("The BMS CSV must include at least one measurement or status column.")
         episodes = []
         for number, row in enumerate(reader, start=1):
             subject = (row["module_id"] or "").strip()
@@ -73,7 +78,7 @@ def import_bms(path: Path) -> Memory:
             ]
             if not properties:
                 raise ValueError(f"No observations in data row {number}.")
-            flag = supplied_values["diagnostic_flag"].lower()
+            flag = supplied_values.get("diagnostic_flag", "").lower()
             outcome = {"true": "flagged", "1": "flagged", "false": "unflagged", "0": "unflagged"}.get(flag, "unknown")
             row_id = f"row-{number:04d}"
             episodes.append(Episode(
@@ -120,7 +125,7 @@ def evaluate(memory: Memory, cases: list[dict]) -> tuple[list[dict], dict]:
             episodes = memory.retrieve(query, strategy)
             retrievals[strategy] = {
                 "ranked": [item.id for item in episodes],
-                "answer": memory.explain(episodes[0] if episodes else None),
+                "answer": memory.explain(episodes[0] if episodes else None, query, strategy),
             }
         runs.append({**case, "runs": retrievals})
 
@@ -154,14 +159,15 @@ def markdown_report(runs: list[dict], overview: dict, sweep: list[dict] | None =
 
     strategies = list(overview)
     table = ["# Temporal Memory for Robot Diagnostics", "", "## Offline benchmark", "",
-             "| Retrieval method | Top 1 | Top 3 | No-match abstention | Evidence references resolved |",
+             "| Retrieval method | Top 1 | Top 3 | No-match abstention | Evidence quoted verbatim |",
              "| --- | ---: | ---: | ---: | ---: |"]
     for strategy, metrics in overview.items():
         row = [count(metrics[key]) for key in ("top1", "top3", "abstention", "resolved_references")]
         table.append(f"| {STRATEGIES[strategy]} | {' | '.join(row)} |")
     table.extend([
         "", "Top 1 and Top 3 measure episode retrieval on answerable cases. Abstention is scored on the no-match cases.",
-        "Reference resolution verifies the observation ID and exact quoted text, even when retrieval picks the wrong episode.",
+        "The verbatim column is an integrity check on the renderer: quoted text and IDs come straight from the store, so it holds "
+        "by construction. It does not measure whether the evidence answers the query.",
         "All methods use the same documents and BM25 implementation. The constrained methods apply the same identity and time rules.",
         "The flat control shows whether the graph itself changes ranking. The fixtures are synthetic and designed for this demonstration.",
     ])

@@ -144,15 +144,18 @@ class Memory:
             vectors = embedder.documents([self.observations[source].text for source in sources])
             self.vectors = dict(zip(sources, vectors))
 
-    def similarity(self, query_text: str, keys: Iterable[str]) -> dict[str, float]:
-        """Highest cosine similarity between the query and any observation of each episode."""
+    def observation_similarity(self, query_text: str, sources: Iterable[str]) -> dict[str, float]:
+        """Cosine similarity between the query and each observation."""
         if self.embedder is None:
             raise ValueError("The hybrid strategy needs a Memory built with an embedder.")
         target = self.embedder.query(query_text)
-        return {
-            key: max(sum(a * b for a, b in zip(target, self.vectors[source])) for source in self.evidence[key])
-            for key in keys
-        }
+        return {source: sum(a * b for a, b in zip(target, self.vectors[source])) for source in sources}
+
+    def similarity(self, query_text: str, keys: Iterable[str]) -> dict[str, float]:
+        """Highest cosine similarity between the query and any observation of each episode."""
+        keys = list(keys)
+        per_source = self.observation_similarity(query_text, (source for key in keys for source in self.evidence[key]))
+        return {key: max(per_source[source] for source in self.evidence[key]) for key in keys}
 
     def history(self, subject: str | None) -> Iterable[str]:
         subjects = (subject,) if subject is not None else sorted(self.head)
@@ -215,17 +218,35 @@ class Memory:
             ranked.sort(key=lambda key: (scores[key], self.times[key], key), reverse=True)
         return [self.episodes[key] for key in ranked[:limit]]
 
-    def explain(self, episode: Episode | None) -> dict:
+    def explain(self, episode: Episode | None, query: Query | None = None, strategy: str = "graph") -> dict:
+        """Render the episode's verbatim observations.
+
+        With a text query, each observation also lists the query words it
+        contains and, for the hybrid strategy, its cosine similarity to the query.
+        `closest_evidence` names the observation that matched the query best.
+        """
         if episode is None:
             return {"status": "insufficient_evidence", "text": "No episode meets the retrieval criteria and supplies matching evidence."}
-        evidence = [self.observations[source] for source in self.evidence[episode.id]]
-        return {
+        sources = self.evidence[episode.id]
+        evidence = [{"source": source, "text": self.observations[source].text} for source in sources]
+        result = {
             "status": "record_found",
             "episode": episode.id,
             "subject": episode.subject,
             "timestamp": episode.timestamp,
             "action": episode.action,
             "outcome": episode.outcome,
-            "evidence": [{"source": item.source, "text": item.text} for item in evidence],
-            "interpretation": "These are recorded observations. A causal conclusion would require additional evidence.",
+            "evidence": evidence,
         }
+        terms = evidence_terms(query.text) if query else set()
+        if terms:
+            dense = self.observation_similarity(query.text, sources) if strategy == "hybrid" else {}
+            for item in evidence:
+                item["matched_terms"] = sorted(terms.intersection(evidence_terms(item["text"])))
+                if dense:
+                    item["similarity"] = round(dense[item["source"]], 3)
+            best = max(evidence, key=lambda item: (item.get("similarity", 0.0), len(item["matched_terms"])))
+            if best.get("similarity") or best["matched_terms"]:
+                result["closest_evidence"] = best["source"]
+        result["interpretation"] = "These are recorded observations. A causal conclusion would require additional evidence."
+        return result

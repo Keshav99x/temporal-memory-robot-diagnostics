@@ -2,7 +2,7 @@
 
 ## Offline benchmark
 
-| Retrieval method | Top 1 | Top 3 | No-match abstention | Evidence references resolved |
+| Retrieval method | Top 1 | Top 3 | No-match abstention | Evidence quoted verbatim |
 | --- | ---: | ---: | ---: | ---: |
 | Text BM25 | 11/22 | 18/22 | 0/11 | 68/68 |
 | Filtered rows + BM25 | 16/22 | 16/22 | 8/11 | 43/43 |
@@ -10,7 +10,7 @@
 | Temporal graph + BM25 + dense | 19/22 | 19/22 | 8/11 | 49/49 |
 
 Top 1 and Top 3 measure episode retrieval on answerable cases. Abstention is scored on the no-match cases.
-Reference resolution verifies the observation ID and exact quoted text, even when retrieval picks the wrong episode.
+The verbatim column is an integrity check on the renderer: quoted text and IDs come straight from the store, so it holds by construction. It does not measure whether the evidence answers the query.
 All methods use the same documents and BM25 implementation. The constrained methods apply the same identity and time rules.
 The flat control shows whether the graph itself changes ranking. The fixtures are synthetic and designed for this demonstration.
 The hybrid method also accepts an episode whose closest observation has cosine similarity ≥ 0.60 to the query (BAAI/bge-small-en-v1.5), and fuses the BM25 and dense rankings with reciprocal-rank fusion.

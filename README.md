@@ -6,7 +6,7 @@ An offline extension of a CognifyEV internship prototype that used a temporal kn
 
 ## Quick start
 
-Open `Temporal_Memory_Demo.html` in a browser to compare the measured results. It runs from the downloaded file. The memory core uses Python 3.11+ and the standard library only. The optional hybrid method also needs `sentence-transformers` (`pip install -r requirements.txt`). Without it, the commands below skip that method.
+Open `Temporal_Memory_Demo.html` in a browser to compare the measured results. It runs from the downloaded file and shows stored results; it does not run new queries. The memory core uses Python 3.11+ and the standard library only. The optional hybrid method also needs `sentence-transformers` (`pip install -r requirements.txt`) and downloads `bge-small-en-v1.5` on first use. If the package or the model is unavailable, the commands below skip that method.
 
 ```sh
 python demo.py example Q26
@@ -27,11 +27,11 @@ python -m unittest -v               # offline; uses a deterministic stand-in emb
 
 1. Represent each episode with a subject, action, outcome, timestamp and source-tagged observations.
 2. Follow a subject's episode history backwards and apply exact constraints, including an exclusive, timezone-aware cutoff.
-3. Apply an evidence gate for text queries. The graph method requires content-word overlap with at least one observation. The hybrid method also accepts an episode when one observation has cosine similarity ≥ 0.60 to the query (`BAAI/bge-small-en-v1.5`, computed per observation, so a semantic match points at a specific evidence line).
+3. Apply an evidence gate for text queries. The graph method requires content-word overlap with at least one observation. The hybrid method also accepts an episode when one observation has cosine similarity ≥ 0.60 to the query (`BAAI/bge-small-en-v1.5`, computed per observation).
 4. Rank eligible episodes with BM25, or with reciprocal-rank fusion of BM25 and dense similarity in the hybrid method. Queries that explicitly request the latest match sort eligible episodes by time.
-5. Present the selected episode and verbatim observations with their source identifiers. The explanation distinguishes what was recorded from any claim about cause.
+5. Present the selected episode and its verbatim observations with their source identifiers. For text queries, each observation lists the query words it contains and, in the hybrid method, its similarity to the query, and `closest_evidence` names the line that matched best.
 
-The evidence renderer is deterministic. It uses neither an LLM nor a manually written explanation per query. The query schema takes structured fields explicitly and leaves free-text intent parsing to future work.
+The evidence renderer is deterministic. It uses neither an LLM nor a manually written explanation per query, and it does not explain causes: every answer carries the same fixed note that recorded observations are not a causal conclusion. The "temporal graph" is a per-robot chain of episodes ordered by time. Queries are structured fields plus optional keywords; natural-language questions are not parsed.
 
 ## Experiment and scope
 
@@ -48,11 +48,11 @@ What the benchmark shows:
 
 - **Constraints do the heavy lifting.** Identity and time filters take top-1 from 11/22 to 16/22. The filtered-row control enforces the same constraints and produces identical rankings, so in this setup the gain comes from the constraints, not from the graph structure.
 - **Dense matching recovers paraphrases.** Three cases the lexical gate rejected are retrieved correctly (19/22). Two paraphrases still miss: one falls below the threshold, and in one a distractor that shares the word "fingers" outranks the target.
-- **Neither gate can decide when evidence is absent.** On unrecorded symptoms, the lexical gate abstains in only 2/5 cases, because it passes any episode sharing a common word such as "robot" or "gripper". The best-matching episode for an unrecorded symptom scores 0.52–0.67 cosine similarity, which overlaps the 0.54–0.69 that paraphrase and sparse-wording queries score against their true target. The threshold sweep in `BENCHMARK.md` shows no value that wins on both. In a side test, a cross-encoder reranker (`bge-reranker-base`) did not separate them either. Deciding that a record does not support a query needs a verifier step (an NLI model or an LLM checking the cited evidence), which is the next step on the roadmap.
+- **Neither gate can decide when evidence is absent.** On unrecorded symptoms, the lexical gate abstains in only 2/5 cases, because it passes any episode sharing a common word such as "robot" or "gripper". The best-matching episode for an unrecorded symptom scores 0.52–0.67 cosine similarity, which overlaps the 0.54–0.69 that paraphrase and sparse-wording queries score against their true target. The threshold sweep in `BENCHMARK.md` shows no value that wins on both. A cross-encoder reranker (`bge-reranker-base`, `python side_test_reranker.py`) does worse: true targets score 0.000–0.032, while the best episode for an unrecorded symptom scores up to 0.365. Deciding that a record does not support a query needs a verifier step (an NLI model or an LLM checking the cited evidence), which is the next step on the roadmap.
 
 `BENCHMARK.md` has the per-group scores, the threshold sweep and a per-query record. The threshold was chosen on this fixture, which has no held-out split. The benchmark measures retrieval and reference traceability on constructed examples. Its sample size and design do not support generalisation claims about robot logs, semantic retrieval, or the correctness of causal explanations.
 
-The robot fixtures are synthetic. The package includes no CognifyEV source files, raw CSVs, or credentials. The BMS importer was exercised locally against the earlier prototype's sample CSV. It preserves the row as evidence and uses the original diagnostic flag when available. For that legacy format, timestamps without offsets are interpreted as UTC. The importer uses the source filename and one-based data row number, excluding the header, as the reference.
+The robot fixtures are synthetic. The package includes no CognifyEV source files, raw CSVs, or credentials. The BMS importer was exercised locally against both of the earlier prototype's CSV files. It keeps every column other than `timestamp` and `module_id` as evidence, in file order, with units inferred from column suffixes (`_v`, `_a`, `_c`, `_pct`, `_ms`, `_kw`), and uses the original diagnostic flag as the outcome when available. The `bms` command answers structured queries only: module, optional outcome and cutoff, most recent first. For that legacy format, timestamps without offsets are interpreted as UTC. The importer uses the source filename and one-based data row number, excluding the header, as the reference.
 
 ```sh
 python demo.py bms path/to/sample_bms_dataset.csv --module Module_A --before 2026-01-01T11:30:00Z --top 2
@@ -77,7 +77,8 @@ The goal is a memory that a robot can query to find the right past experience, f
 | `dense.py` | Optional sentence-embedding adapter for the hybrid method |
 | `demo.py` | BMS replay, robot examples, evaluation, per-group scores and threshold sweep |
 | `fixtures.json` | Synthetic episodes and expected retrieval outcomes |
-| `test_memory.py` | Regression checks for identity, time, abstention, source tracking and the hybrid gate |
+| `test_memory.py` | Regression checks for identity, time, abstention, source tracking, matched-line reporting, the BMS importer and the hybrid gate |
+| `side_test_reranker.py` | Reproduces the cross-encoder answerability check quoted above |
 | `build_demo.py` and `demo_template.html` | Regenerate the browser demo and benchmark with `python build_demo.py` |
 
 ## License

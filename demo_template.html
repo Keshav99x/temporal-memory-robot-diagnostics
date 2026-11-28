@@ -31,6 +31,7 @@
     ul { margin: .65rem 0 0; padding-left: 1.15rem; }
     li { margin: .35rem 0; }
     .muted { color: #45564c; font-size: .92rem; }
+    .closest { color: #006451; font-weight: 650; font-size: .9rem; }
     .table-shell { overflow-x: auto; }
     table { border-collapse: collapse; width: 100%; background: #fff; }
     th, td { text-align: right; padding: .6rem .75rem; border-bottom: 1px solid #ced7cc; }
@@ -60,6 +61,7 @@
       <div class="table-shell">
         <table>
           <thead><tr><th scope="col">Method</th><th scope="col">Top 1</th><th scope="col">Top 3</th><th scope="col">No-match abstention</th></tr></thead>
+
           <tbody id="metrics"></tbody>
         </table>
       </div>
@@ -134,6 +136,12 @@
           for (const observation of answer.evidence) {
             const item = add(list, 'li', `${observation.text} `);
             add(item, 'code', `[${observation.source}]`);
+            if (observation.source === answer.closest_evidence) {
+              const details = [];
+              if (observation.matched_terms && observation.matched_terms.length) details.push(`words: ${observation.matched_terms.join(', ')}`);
+              if (observation.similarity !== undefined) details.push(`similarity ${observation.similarity.toFixed(2)}`);
+              add(item, 'span', ` ← closest match${details.length ? ` (${details.join('; ')})` : ''}`, 'closest');
+            }
           }
           add(article, 'p', answer.interpretation, 'muted');
         } else {

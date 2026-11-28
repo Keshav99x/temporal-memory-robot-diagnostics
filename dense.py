@@ -37,4 +37,6 @@ def load_default() -> BgeEmbedder | None:
         return BgeEmbedder()
     except ImportError:
         print("sentence-transformers is not installed; skipping the hybrid method.", file=sys.stderr)
-        return None
+    except Exception as error:  # e.g. the model is not cached and there is no network
+        print(f"Could not load {MODEL_NAME} ({type(error).__name__}: {error}); skipping the hybrid method.", file=sys.stderr)
+    return None

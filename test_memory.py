@@ -78,6 +78,19 @@ class TemporalMemoryTests(unittest.TestCase):
                     expected = [item.id for item in memory.retrieve(query, "graph")][:1]
                     self.assertEqual([item.id for item in memory.retrieve(query, "hybrid")][:1], expected)
 
+    def test_explanation_names_the_matching_evidence_line(self):
+        query = Query(**self.case("Q06")["query"])
+        answer = self.memory.explain(self.memory.retrieve(query)[0], query)
+        self.assertEqual(answer["closest_evidence"], "E07/obs-2")
+        self.assertIn("stalled", answer["evidence"][1]["matched_terms"])
+
+        memory, _ = robot_fixture(ConceptEmbedder())
+        query = Query(text="range sensor froze", subject="R7", action="navigate", outcome="failed")
+        answer = memory.explain(memory.retrieve(query, "hybrid")[0], query, "hybrid")
+        self.assertEqual(answer["closest_evidence"], "E07/obs-2")
+        self.assertEqual([item["matched_terms"] for item in answer["evidence"]], [[], []])
+        self.assertGreater(answer["evidence"][1]["similarity"], answer["evidence"][0]["similarity"])
+
     def test_hybrid_requires_an_embedder(self):
         with self.assertRaisesRegex(ValueError, "embedder"):
             self.memory.retrieve(Query(text="encoder timeout", subject="R7"), "hybrid")
@@ -106,3 +119,17 @@ class TemporalMemoryTests(unittest.TestCase):
             self.assertEqual(episode.id, "row-0002")
             self.assertEqual(episode.timestamp, "2026-01-01T10:15:00+00:00")
             self.assertEqual(memory.explain(episode)["evidence"][0]["source"], "sample.csv/data-row-0002")
+
+    def test_bms_import_keeps_every_recorded_column(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "distributed.csv"
+            path.write_text(
+                "timestamp,module_id,cell_voltage_v,module_power_kw,converter_command_pct,diagnostic_flag\n"
+                "2025-05-16 08:00:00,Module_A,3.694,1.159,11.08,False\n",
+                encoding="utf-8",
+            )
+            text = import_bms(path).observations["distributed.csv/data-row-0001"].text
+            self.assertEqual(
+                text,
+                "cell_voltage_v = 3.694 V; module_power_kw = 1.159 kW; converter_command_pct = 11.08 %; diagnostic_flag = False",
+            )
