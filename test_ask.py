@@ -4,6 +4,7 @@ import unittest
 from ask import ANSWER_SYSTEM, PARSE_SYSTEM, VERIFY_SYSTEM, ask, to_query
 from demo import robot_fixture
 from test_memory import ConceptEmbedder
+from verifier import COMPARE_SYSTEM
 
 
 class ScriptedLLM:
@@ -15,16 +16,22 @@ class ScriptedLLM:
         self.answer = answer
         self.steps = []
 
-    def json(self, system, user, schema, max_tokens=512):
+    last_logprobs = []
+
+    def json(self, system, user, schema, max_tokens=512, logprobs=False):
         if system == PARSE_SYSTEM:
             self.steps.append("parse")
             return self.parsed
         episode = re.search(r"Episode (\S+):", user).group(1)
-        sources = schema["properties"][("sources" if system == VERIFY_SYSTEM else "citations")]["items"]["enum"]
+        sources = schema["properties"][("citations" if system == ANSWER_SYSTEM else "sources")]["items"]["enum"]
         if system == VERIFY_SYSTEM:
             self.steps.append(f"verify {episode}")
             ok = episode in self.supported
             return {"supported": ok, "sources": sources[-1:] if ok else []}
+        if system == COMPARE_SYSTEM:  # the compare / few-shot verifiers
+            self.steps.append(f"verify {episode}")
+            ok = episode in self.supported
+            return {"question_event": "q", "record_event": "r", "same_event": ok, "sources": sources[-1:] if ok else []}
         assert system == ANSWER_SYSTEM
         self.steps.append(f"answer {episode}")
         text, citations = self.answer
@@ -85,6 +92,25 @@ class AskTests(unittest.TestCase):
         result = ask(llm, self.memory, "q", NOW, strategy="graph")
         self.assertEqual(result.episode, "E03")
         self.assertEqual(llm.steps, ["parse", "answer E03"])
+
+    def test_best_policy_takes_the_most_confident_candidate_above_threshold(self):
+        import ask as ask_module
+        from verifier import Verdict
+
+        scores = {"E04": 0.62, "E03": 0.91, "E01": 0.10}
+        original = ask_module.verify
+        ask_module.verify = lambda llm, memory, question, key, design="baseline": Verdict(
+            scores[key] >= 0.5, scores.get(key, 0.0), [memory.evidence[key][-1]])
+        try:
+            parsed = fields(subject="R7", action="grasp", outcome="failed", text="squeezed out of the fingers")
+            memory, _ = robot_fixture(ConceptEmbedder())
+            llm = ScriptedLLM(parsed)
+            result = ask(llm, memory, "q", NOW, policy="best", threshold=0.5, write_answer=False, dense_threshold=0.0)
+            self.assertEqual(result.episode, "E03")
+            result = ask(llm, memory, "q", NOW, policy="best", threshold=0.95, write_answer=False, dense_threshold=0.0)
+            self.assertEqual(result.status, "abstained")
+        finally:
+            ask_module.verify = original
 
     def test_parsed_fields_become_a_query(self):
         self.assertTrue(to_query(fields(subject="R7")).latest)

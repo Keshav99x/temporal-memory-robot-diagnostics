@@ -1,0 +1,13 @@
+{
+ "design": "fewshot",
+ "policy": "first",
+ "thresholds": {
+  "baseline": 0.5,
+  "compare": 0.7,
+  "claims": 0.5,
+  "glossary": 0.55,
+  "fewshot": 0.5,
+  "claims_all": 0.5,
+  "vote": 0.5
+ }
+}

@@ -1,0 +1,5477 @@
+{
+ "seed": 7,
+ "pairs": [
+  {
+   "question_id": "encoder_dropout/q1",
+   "split": "test",
+   "question": "Why did C3's grasp fail with a gripper encoder timeout?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0001",
+    "fault": "encoder_dropout",
+    "robot": "C3",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T09:07:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the red mug.",
+     "A jaw encoder stopped reporting during closure; the controller logged an encoder timeout."
+    ]
+   }
+  },
+  {
+   "question_id": "encoder_dropout/q1",
+   "split": "test",
+   "question": "Why did C3's grasp fail with a gripper encoder timeout?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0002",
+    "fault": "camera_failure",
+    "robot": "C3",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T10:14:00Z",
+    "observations": [
+     "The gripper approached the tool case on the table.",
+     "The wrist camera stream dropped frames for 4 seconds and perception paused."
+    ]
+   }
+  },
+  {
+   "question_id": "encoder_dropout/q1",
+   "split": "test",
+   "question": "Why did C3's grasp fail with a gripper encoder timeout?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0003",
+    "fault": "overgrip",
+    "robot": "C3",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T11:21:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the red mug.",
+     "The gripper closed with 55 N against a 40 N force limit; the object was crushed."
+    ]
+   }
+  },
+  {
+   "question_id": "encoder_dropout/q1",
+   "split": "test",
+   "question": "Why did C3's grasp fail with a gripper encoder timeout?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0004",
+    "fault": "network_loss",
+    "robot": "C3",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T12:28:00Z",
+    "observations": [
+     "The gripper approached the red mug on the table.",
+     "The connection to the fleet server timed out and the task was cancelled."
+    ]
+   }
+  },
+  {
+   "question_id": "encoder_dropout/q2",
+   "split": "test",
+   "question": "Why did F6's grasp fail when the hand position sensor stopped responding?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0005",
+    "fault": "encoder_dropout",
+    "robot": "F6",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T13:35:00Z",
+    "observations": [
+     "The gripper approached the tool case on the table.",
+     "The finger joint encoder signal dropped out mid-closure and the gripper controller faulted."
+    ]
+   }
+  },
+  {
+   "question_id": "encoder_dropout/q2",
+   "split": "test",
+   "question": "Why did F6's grasp fail when the hand position sensor stopped responding?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0006",
+    "fault": "camera_failure",
+    "robot": "F6",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T14:42:00Z",
+    "observations": [
+     "The gripper approached the red mug on the table.",
+     "The wrist camera stream dropped frames for 4 seconds and perception paused."
+    ]
+   }
+  },
+  {
+   "question_id": "encoder_dropout/q2",
+   "split": "test",
+   "question": "Why did F6's grasp fail when the hand position sensor stopped responding?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0007",
+    "fault": "overgrip",
+    "robot": "F6",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T15:49:00Z",
+    "observations": [
+     "The gripper approached the tool case on the table.",
+     "The gripper closed with 55 N against a 40 N force limit; the object was crushed."
+    ]
+   }
+  },
+  {
+   "question_id": "encoder_dropout/q2",
+   "split": "test",
+   "question": "Why did F6's grasp fail when the hand position sensor stopped responding?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0008",
+    "fault": "network_loss",
+    "robot": "F6",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T16:56:00Z",
+    "observations": [
+     "The gripper approached the plastic bottle on the table.",
+     "The connection to the fleet server timed out and the task was cancelled."
+    ]
+   }
+  },
+  {
+   "question_id": "encoder_dropout/q3",
+   "split": "test",
+   "question": "F6's grasp failed. Did the gripper lose track of how far its fingers had closed?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0009",
+    "fault": "encoder_dropout",
+    "robot": "F6",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T08:03:00Z",
+    "observations": [
+     "The gripper approached the tool case on the table.",
+     "A jaw encoder stopped reporting during closure; the controller logged an encoder timeout."
+    ]
+   }
+  },
+  {
+   "question_id": "encoder_dropout/q3",
+   "split": "test",
+   "question": "F6's grasp failed. Did the gripper lose track of how far its fingers had closed?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0010",
+    "fault": "camera_failure",
+    "robot": "F6",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T09:10:00Z",
+    "observations": [
+     "The gripper approached the tool case on the table.",
+     "No images arrived from the head camera; the vision pipeline timed out."
+    ]
+   }
+  },
+  {
+   "question_id": "encoder_dropout/q3",
+   "split": "test",
+   "question": "F6's grasp failed. Did the gripper lose track of how far its fingers had closed?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0011",
+    "fault": "overgrip",
+    "robot": "F6",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T10:17:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the tool case.",
+     "The gripper closed with 55 N against a 40 N force limit; the object was crushed."
+    ]
+   }
+  },
+  {
+   "question_id": "encoder_dropout/q3",
+   "split": "test",
+   "question": "F6's grasp failed. Did the gripper lose track of how far its fingers had closed?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0012",
+    "fault": "object_not_found",
+    "robot": "F6",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T11:24:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the plastic bottle.",
+     "Perception found zero candidate detections of the requested object."
+    ]
+   }
+  },
+  {
+   "question_id": "slip/q1",
+   "split": "dev",
+   "question": "Why did C3's grasp fail when the object slipped during lift?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0013",
+    "fault": "slip",
+    "robot": "C3",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T12:31:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the metal bracket.",
+     "Grip contact was lost while lifting; the object slid out between the fingers."
+    ]
+   }
+  },
+  {
+   "question_id": "slip/q1",
+   "split": "dev",
+   "question": "Why did C3's grasp fail when the object slipped during lift?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0014",
+    "fault": "finger_overcurrent",
+    "robot": "C3",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T13:38:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the plastic bottle.",
+     "The finger motor current exceeded its threshold; the driver shut down the gripper."
+    ]
+   }
+  },
+  {
+   "question_id": "slip/q1",
+   "split": "dev",
+   "question": "Why did C3's grasp fail when the object slipped during lift?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0015",
+    "fault": "missed_grasp",
+    "robot": "C3",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T14:45:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the red mug.",
+     "The depth estimate was offset by 3 cm; the fingers closed beside the object."
+    ]
+   }
+  },
+  {
+   "question_id": "slip/q1",
+   "split": "dev",
+   "question": "Why did C3's grasp fail when the object slipped during lift?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0016",
+    "fault": "calibration",
+    "robot": "C3",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T15:52:00Z",
+    "observations": [
+     "The gripper approached the metal bracket on the table.",
+     "The camera-to-arm transform check failed by 25 mm; execution stopped."
+    ]
+   }
+  },
+  {
+   "question_id": "slip/q2",
+   "split": "dev",
+   "question": "D4's grasp failed. Did the item slide out of its grip while it was raising it?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0017",
+    "fault": "slip",
+    "robot": "D4",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T16:59:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the metal bracket.",
+     "Grip contact was lost while lifting; the object slid out between the fingers."
+    ]
+   }
+  },
+  {
+   "question_id": "slip/q2",
+   "split": "dev",
+   "question": "D4's grasp failed. Did the item slide out of its grip while it was raising it?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0018",
+    "fault": "finger_overcurrent",
+    "robot": "D4",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T08:06:00Z",
+    "observations": [
+     "The gripper approached the red mug on the table.",
+     "Overcurrent on the gripper motor tripped the driver and disabled the hand."
+    ]
+   }
+  },
+  {
+   "question_id": "slip/q2",
+   "split": "dev",
+   "question": "D4's grasp failed. Did the item slide out of its grip while it was raising it?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0019",
+    "fault": "missed_grasp",
+    "robot": "D4",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T09:13:00Z",
+    "observations": [
+     "The gripper approached the plastic bottle on the table.",
+     "The depth estimate was offset by 3 cm; the fingers closed beside the object."
+    ]
+   }
+  },
+  {
+   "question_id": "slip/q2",
+   "split": "dev",
+   "question": "D4's grasp failed. Did the item slide out of its grip while it was raising it?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0020",
+    "fault": "calibration",
+    "robot": "D4",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T10:20:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the metal bracket.",
+     "The camera-to-arm transform check failed by 25 mm; execution stopped."
+    ]
+   }
+  },
+  {
+   "question_id": "slip/q3",
+   "split": "dev",
+   "question": "Why did D4's grasp fail after it lost hold of the part?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0021",
+    "fault": "slip",
+    "robot": "D4",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T11:27:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the red mug.",
+     "Tactile sensors reported decreasing contact force; the object slipped from the fingers during lift."
+    ]
+   }
+  },
+  {
+   "question_id": "slip/q3",
+   "split": "dev",
+   "question": "Why did D4's grasp fail after it lost hold of the part?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0022",
+    "fault": "finger_overcurrent",
+    "robot": "D4",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T12:34:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the cardboard box.",
+     "The finger motor current exceeded its threshold; the driver shut down the gripper."
+    ]
+   }
+  },
+  {
+   "question_id": "slip/q3",
+   "split": "dev",
+   "question": "Why did D4's grasp fail after it lost hold of the part?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0023",
+    "fault": "missed_grasp",
+    "robot": "D4",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T13:41:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the cardboard box.",
+     "A depth error of 30 mm placed the grasp point next to the object; the gripper closed on empty space."
+    ]
+   }
+  },
+  {
+   "question_id": "slip/q3",
+   "split": "dev",
+   "question": "Why did D4's grasp fail after it lost hold of the part?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0024",
+    "fault": "calibration",
+    "robot": "D4",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T14:48:00Z",
+    "observations": [
+     "The gripper approached the plastic bottle on the table.",
+     "A hand-eye calibration error of 2.5 cm was detected and the task was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "overgrip/q1",
+   "split": "test",
+   "question": "Why did D4's grasp fail when the grip force exceeded its limit?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0025",
+    "fault": "overgrip",
+    "robot": "D4",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T15:55:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the plastic bottle.",
+     "The gripper closed with 55 N against a 40 N force limit; the object was crushed."
+    ]
+   }
+  },
+  {
+   "question_id": "overgrip/q1",
+   "split": "test",
+   "question": "Why did D4's grasp fail when the grip force exceeded its limit?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0026",
+    "fault": "encoder_dropout",
+    "robot": "D4",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T16:02:00Z",
+    "observations": [
+     "The gripper approached the cardboard box on the table.",
+     "A jaw encoder stopped reporting during closure; the controller logged an encoder timeout."
+    ]
+   }
+  },
+  {
+   "question_id": "overgrip/q1",
+   "split": "test",
+   "question": "Why did D4's grasp fail when the grip force exceeded its limit?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0027",
+    "fault": "estop",
+    "robot": "D4",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T08:09:00Z",
+    "observations": [
+     "The gripper approached the cardboard box on the table.",
+     "The emergency stop button was pressed by the operator; all motion halted."
+    ]
+   }
+  },
+  {
+   "question_id": "overgrip/q1",
+   "split": "test",
+   "question": "Why did D4's grasp fail when the grip force exceeded its limit?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0028",
+    "fault": "camera_failure",
+    "robot": "D4",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T09:16:00Z",
+    "observations": [
+     "The gripper approached the cardboard box on the table.",
+     "No images arrived from the head camera; the vision pipeline timed out."
+    ]
+   }
+  },
+  {
+   "question_id": "overgrip/q2",
+   "split": "test",
+   "question": "F6's grasp failed. Did it squeeze the object so hard that it got crushed?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0029",
+    "fault": "overgrip",
+    "robot": "F6",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T10:23:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the tool case.",
+     "The gripper closed with 55 N against a 40 N force limit; the object was crushed."
+    ]
+   }
+  },
+  {
+   "question_id": "overgrip/q2",
+   "split": "test",
+   "question": "F6's grasp failed. Did it squeeze the object so hard that it got crushed?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0030",
+    "fault": "encoder_dropout",
+    "robot": "F6",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T11:30:00Z",
+    "observations": [
+     "The gripper approached the cardboard box on the table.",
+     "The finger joint encoder signal dropped out mid-closure and the gripper controller faulted."
+    ]
+   }
+  },
+  {
+   "question_id": "overgrip/q2",
+   "split": "test",
+   "question": "F6's grasp failed. Did it squeeze the object so hard that it got crushed?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0031",
+    "fault": "estop",
+    "robot": "F6",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T12:37:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the tool case.",
+     "An operator e-stop event cut motor power immediately."
+    ]
+   }
+  },
+  {
+   "question_id": "overgrip/q2",
+   "split": "test",
+   "question": "F6's grasp failed. Did it squeeze the object so hard that it got crushed?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0032",
+    "fault": "network_loss",
+    "robot": "F6",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T13:44:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the plastic bottle.",
+     "The connection to the fleet server timed out and the task was cancelled."
+    ]
+   }
+  },
+  {
+   "question_id": "overgrip/q3",
+   "split": "test",
+   "question": "Why did D4's grasp fail after the gripper pressed too hard on the box?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0033",
+    "fault": "overgrip",
+    "robot": "D4",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T14:51:00Z",
+    "observations": [
+     "The gripper approached the cardboard box on the table.",
+     "The gripper closed with 55 N against a 40 N force limit; the object was crushed."
+    ]
+   }
+  },
+  {
+   "question_id": "overgrip/q3",
+   "split": "test",
+   "question": "Why did D4's grasp fail after the gripper pressed too hard on the box?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0034",
+    "fault": "encoder_dropout",
+    "robot": "D4",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T15:58:00Z",
+    "observations": [
+     "The gripper approached the tool case on the table.",
+     "A jaw encoder stopped reporting during closure; the controller logged an encoder timeout."
+    ]
+   }
+  },
+  {
+   "question_id": "overgrip/q3",
+   "split": "test",
+   "question": "Why did D4's grasp fail after the gripper pressed too hard on the box?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0035",
+    "fault": "estop",
+    "robot": "D4",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T16:05:00Z",
+    "observations": [
+     "The gripper approached the red mug on the table.",
+     "The emergency stop button was pressed by the operator; all motion halted."
+    ]
+   }
+  },
+  {
+   "question_id": "overgrip/q3",
+   "split": "test",
+   "question": "Why did D4's grasp fail after the gripper pressed too hard on the box?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0036",
+    "fault": "network_loss",
+    "robot": "D4",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T08:12:00Z",
+    "observations": [
+     "The gripper approached the metal bracket on the table.",
+     "The connection to the fleet server timed out and the task was cancelled."
+    ]
+   }
+  },
+  {
+   "question_id": "missed_grasp/q1",
+   "split": "dev",
+   "question": "Why did B2's grasp fail when the fingers closed beside the object?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0037",
+    "fault": "missed_grasp",
+    "robot": "B2",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T09:19:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the metal bracket.",
+     "The depth estimate was offset by 3 cm; the fingers closed beside the object."
+    ]
+   }
+  },
+  {
+   "question_id": "missed_grasp/q1",
+   "split": "dev",
+   "question": "Why did B2's grasp fail when the fingers closed beside the object?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0038",
+    "fault": "slip",
+    "robot": "B2",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T10:26:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the red mug.",
+     "Grip contact was lost while lifting; the object slid out between the fingers."
+    ]
+   }
+  },
+  {
+   "question_id": "missed_grasp/q1",
+   "split": "dev",
+   "question": "Why did B2's grasp fail when the fingers closed beside the object?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0039",
+    "fault": "finger_overcurrent",
+    "robot": "B2",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T11:33:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the plastic bottle.",
+     "Overcurrent on the gripper motor tripped the driver and disabled the hand."
+    ]
+   }
+  },
+  {
+   "question_id": "missed_grasp/q1",
+   "split": "dev",
+   "question": "Why did B2's grasp fail when the fingers closed beside the object?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0040",
+    "fault": "calibration",
+    "robot": "B2",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T12:40:00Z",
+    "observations": [
+     "The gripper approached the red mug on the table.",
+     "A hand-eye calibration error of 2.5 cm was detected and the task was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "missed_grasp/q2",
+   "split": "dev",
+   "question": "C3's grasp failed. Did it grab thin air next to the item?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0041",
+    "fault": "missed_grasp",
+    "robot": "C3",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T13:47:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the tool case.",
+     "The depth estimate was offset by 3 cm; the fingers closed beside the object."
+    ]
+   }
+  },
+  {
+   "question_id": "missed_grasp/q2",
+   "split": "dev",
+   "question": "C3's grasp failed. Did it grab thin air next to the item?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0042",
+    "fault": "slip",
+    "robot": "C3",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T14:54:00Z",
+    "observations": [
+     "The gripper approached the tool case on the table.",
+     "Grip contact was lost while lifting; the object slid out between the fingers."
+    ]
+   }
+  },
+  {
+   "question_id": "missed_grasp/q2",
+   "split": "dev",
+   "question": "C3's grasp failed. Did it grab thin air next to the item?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0043",
+    "fault": "finger_overcurrent",
+    "robot": "C3",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T15:01:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the red mug.",
+     "Overcurrent on the gripper motor tripped the driver and disabled the hand."
+    ]
+   }
+  },
+  {
+   "question_id": "missed_grasp/q2",
+   "split": "dev",
+   "question": "C3's grasp failed. Did it grab thin air next to the item?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0044",
+    "fault": "battery_low",
+    "robot": "C3",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T16:08:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the cardboard box.",
+     "The battery voltage fell to 21.0 V and the power manager stopped all motion."
+    ]
+   }
+  },
+  {
+   "question_id": "missed_grasp/q3",
+   "split": "dev",
+   "question": "Why did F6's grasp fail because it misjudged how far away the object was?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0045",
+    "fault": "missed_grasp",
+    "robot": "F6",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T08:15:00Z",
+    "observations": [
+     "The gripper approached the plastic bottle on the table.",
+     "The depth estimate was offset by 3 cm; the fingers closed beside the object."
+    ]
+   }
+  },
+  {
+   "question_id": "missed_grasp/q3",
+   "split": "dev",
+   "question": "Why did F6's grasp fail because it misjudged how far away the object was?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0046",
+    "fault": "slip",
+    "robot": "F6",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T09:22:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the tool case.",
+     "Grip contact was lost while lifting; the object slid out between the fingers."
+    ]
+   }
+  },
+  {
+   "question_id": "missed_grasp/q3",
+   "split": "dev",
+   "question": "Why did F6's grasp fail because it misjudged how far away the object was?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0047",
+    "fault": "finger_overcurrent",
+    "robot": "F6",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T10:29:00Z",
+    "observations": [
+     "The gripper approached the red mug on the table.",
+     "Overcurrent on the gripper motor tripped the driver and disabled the hand."
+    ]
+   }
+  },
+  {
+   "question_id": "missed_grasp/q3",
+   "split": "dev",
+   "question": "Why did F6's grasp fail because it misjudged how far away the object was?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0048",
+    "fault": "battery_low",
+    "robot": "F6",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T11:36:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the plastic bottle.",
+     "The battery voltage fell to 21.0 V and the power manager stopped all motion."
+    ]
+   }
+  },
+  {
+   "question_id": "finger_overcurrent/q1",
+   "split": "dev",
+   "question": "Why did F6's grasp fail after a gripper motor overcurrent?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0049",
+    "fault": "finger_overcurrent",
+    "robot": "F6",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T12:43:00Z",
+    "observations": [
+     "The gripper approached the cardboard box on the table.",
+     "The finger motor current exceeded its threshold; the driver shut down the gripper."
+    ]
+   }
+  },
+  {
+   "question_id": "finger_overcurrent/q1",
+   "split": "dev",
+   "question": "Why did F6's grasp fail after a gripper motor overcurrent?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0050",
+    "fault": "battery_low",
+    "robot": "F6",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T13:50:00Z",
+    "observations": [
+     "The gripper approached the plastic bottle on the table.",
+     "Low battery: state of charge reached 4 percent and the robot entered safe stop."
+    ]
+   }
+  },
+  {
+   "question_id": "finger_overcurrent/q1",
+   "split": "dev",
+   "question": "Why did F6's grasp fail after a gripper motor overcurrent?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0051",
+    "fault": "slip",
+    "robot": "F6",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T14:57:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the cardboard box.",
+     "Tactile sensors reported decreasing contact force; the object slipped from the fingers during lift."
+    ]
+   }
+  },
+  {
+   "question_id": "finger_overcurrent/q1",
+   "split": "dev",
+   "question": "Why did F6's grasp fail after a gripper motor overcurrent?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0052",
+    "fault": "missed_grasp",
+    "robot": "F6",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T15:04:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the plastic bottle.",
+     "The depth estimate was offset by 3 cm; the fingers closed beside the object."
+    ]
+   }
+  },
+  {
+   "question_id": "finger_overcurrent/q2",
+   "split": "dev",
+   "question": "A1's grasp failed. Did the hand's motor draw too much current and shut down?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0053",
+    "fault": "finger_overcurrent",
+    "robot": "A1",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T16:11:00Z",
+    "observations": [
+     "The gripper approached the metal bracket on the table.",
+     "Overcurrent on the gripper motor tripped the driver and disabled the hand."
+    ]
+   }
+  },
+  {
+   "question_id": "finger_overcurrent/q2",
+   "split": "dev",
+   "question": "A1's grasp failed. Did the hand's motor draw too much current and shut down?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0054",
+    "fault": "battery_low",
+    "robot": "A1",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T08:18:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the plastic bottle.",
+     "The battery voltage fell to 21.0 V and the power manager stopped all motion."
+    ]
+   }
+  },
+  {
+   "question_id": "finger_overcurrent/q2",
+   "split": "dev",
+   "question": "A1's grasp failed. Did the hand's motor draw too much current and shut down?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0055",
+    "fault": "slip",
+    "robot": "A1",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T09:25:00Z",
+    "observations": [
+     "The gripper approached the cardboard box on the table.",
+     "Tactile sensors reported decreasing contact force; the object slipped from the fingers during lift."
+    ]
+   }
+  },
+  {
+   "question_id": "finger_overcurrent/q2",
+   "split": "dev",
+   "question": "A1's grasp failed. Did the hand's motor draw too much current and shut down?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0056",
+    "fault": "calibration",
+    "robot": "A1",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T10:32:00Z",
+    "observations": [
+     "The gripper approached the red mug on the table.",
+     "The camera-to-arm transform check failed by 25 mm; execution stopped."
+    ]
+   }
+  },
+  {
+   "question_id": "finger_overcurrent/q3",
+   "split": "dev",
+   "question": "Why did B2's grasp fail when the gripper drive tripped from overload?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0057",
+    "fault": "finger_overcurrent",
+    "robot": "B2",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T11:39:00Z",
+    "observations": [
+     "The gripper approached the tool case on the table.",
+     "The finger motor current exceeded its threshold; the driver shut down the gripper."
+    ]
+   }
+  },
+  {
+   "question_id": "finger_overcurrent/q3",
+   "split": "dev",
+   "question": "Why did B2's grasp fail when the gripper drive tripped from overload?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0058",
+    "fault": "battery_low",
+    "robot": "B2",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T12:46:00Z",
+    "observations": [
+     "The gripper approached the red mug on the table.",
+     "The battery voltage fell to 21.0 V and the power manager stopped all motion."
+    ]
+   }
+  },
+  {
+   "question_id": "finger_overcurrent/q3",
+   "split": "dev",
+   "question": "Why did B2's grasp fail when the gripper drive tripped from overload?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0059",
+    "fault": "slip",
+    "robot": "B2",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T13:53:00Z",
+    "observations": [
+     "The gripper approached the plastic bottle on the table.",
+     "Tactile sensors reported decreasing contact force; the object slipped from the fingers during lift."
+    ]
+   }
+  },
+  {
+   "question_id": "finger_overcurrent/q3",
+   "split": "dev",
+   "question": "Why did B2's grasp fail when the gripper drive tripped from overload?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0060",
+    "fault": "calibration",
+    "robot": "B2",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T14:00:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the red mug.",
+     "A hand-eye calibration error of 2.5 cm was detected and the task was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "object_not_found/q1",
+   "split": "test",
+   "question": "Why did C3's grasp fail when the detector found no matching object?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0061",
+    "fault": "object_not_found",
+    "robot": "C3",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T15:07:00Z",
+    "observations": [
+     "The gripper approached the plastic bottle on the table.",
+     "The object detector returned no matches for the target on the table."
+    ]
+   }
+  },
+  {
+   "question_id": "object_not_found/q1",
+   "split": "test",
+   "question": "Why did C3's grasp fail when the detector found no matching object?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0062",
+    "fault": "camera_failure",
+    "robot": "C3",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T16:14:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the metal bracket.",
+     "No images arrived from the head camera; the vision pipeline timed out."
+    ]
+   }
+  },
+  {
+   "question_id": "object_not_found/q1",
+   "split": "test",
+   "question": "Why did C3's grasp fail when the detector found no matching object?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0063",
+    "fault": "encoder_dropout",
+    "robot": "C3",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T08:21:00Z",
+    "observations": [
+     "The gripper approached the tool case on the table.",
+     "A jaw encoder stopped reporting during closure; the controller logged an encoder timeout."
+    ]
+   }
+  },
+  {
+   "question_id": "object_not_found/q1",
+   "split": "test",
+   "question": "Why did C3's grasp fail when the detector found no matching object?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0064",
+    "fault": "network_loss",
+    "robot": "C3",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T09:28:00Z",
+    "observations": [
+     "The gripper approached the tool case on the table.",
+     "Heartbeat messages from the fleet server stopped; the task was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "object_not_found/q2",
+   "split": "test",
+   "question": "B2's grasp failed. Did it not see the object it was asked to pick up?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0065",
+    "fault": "object_not_found",
+    "robot": "B2",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T10:35:00Z",
+    "observations": [
+     "The gripper approached the tool case on the table.",
+     "The object detector returned no matches for the target on the table."
+    ]
+   }
+  },
+  {
+   "question_id": "object_not_found/q2",
+   "split": "test",
+   "question": "B2's grasp failed. Did it not see the object it was asked to pick up?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0066",
+    "fault": "camera_failure",
+    "robot": "B2",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T11:42:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the metal bracket.",
+     "The wrist camera stream dropped frames for 4 seconds and perception paused."
+    ]
+   }
+  },
+  {
+   "question_id": "object_not_found/q2",
+   "split": "test",
+   "question": "B2's grasp failed. Did it not see the object it was asked to pick up?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0067",
+    "fault": "encoder_dropout",
+    "robot": "B2",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T12:49:00Z",
+    "observations": [
+     "The gripper approached the tool case on the table.",
+     "A jaw encoder stopped reporting during closure; the controller logged an encoder timeout."
+    ]
+   }
+  },
+  {
+   "question_id": "object_not_found/q2",
+   "split": "test",
+   "question": "B2's grasp failed. Did it not see the object it was asked to pick up?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0068",
+    "fault": "estop",
+    "robot": "B2",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T13:56:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the cardboard box.",
+     "The emergency stop button was pressed by the operator; all motion halted."
+    ]
+   }
+  },
+  {
+   "question_id": "object_not_found/q3",
+   "split": "test",
+   "question": "Why did A1's grasp fail because it could not find the item?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0069",
+    "fault": "object_not_found",
+    "robot": "A1",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T14:03:00Z",
+    "observations": [
+     "The gripper approached the metal bracket on the table.",
+     "Perception found zero candidate detections of the requested object."
+    ]
+   }
+  },
+  {
+   "question_id": "object_not_found/q3",
+   "split": "test",
+   "question": "Why did A1's grasp fail because it could not find the item?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0070",
+    "fault": "camera_failure",
+    "robot": "A1",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T15:10:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the plastic bottle.",
+     "The wrist camera stream dropped frames for 4 seconds and perception paused."
+    ]
+   }
+  },
+  {
+   "question_id": "object_not_found/q3",
+   "split": "test",
+   "question": "Why did A1's grasp fail because it could not find the item?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0071",
+    "fault": "encoder_dropout",
+    "robot": "A1",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T16:17:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the tool case.",
+     "A jaw encoder stopped reporting during closure; the controller logged an encoder timeout."
+    ]
+   }
+  },
+  {
+   "question_id": "object_not_found/q3",
+   "split": "test",
+   "question": "Why did A1's grasp fail because it could not find the item?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0072",
+    "fault": "estop",
+    "robot": "A1",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T08:24:00Z",
+    "observations": [
+     "The gripper approached the plastic bottle on the table.",
+     "An operator e-stop event cut motor power immediately."
+    ]
+   }
+  },
+  {
+   "question_id": "contact_limit/q1",
+   "split": "dev",
+   "question": "Why did A1's placement fail when the wrist force exceeded the contact limit?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0073",
+    "fault": "contact_limit",
+    "robot": "A1",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T09:31:00Z",
+    "observations": [
+     "The arm carried the red mug towards the shelf.",
+     "The wrist force-torque sensor exceeded its contact limit during descent and halted the arm."
+    ]
+   }
+  },
+  {
+   "question_id": "contact_limit/q1",
+   "split": "dev",
+   "question": "Why did A1's placement fail when the wrist force exceeded the contact limit?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0074",
+    "fault": "arm_collision",
+    "robot": "A1",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T10:38:00Z",
+    "observations": [
+     "The arm carried the red mug towards the shelf.",
+     "Unexpected forearm contact with the door frame triggered a collision stop."
+    ]
+   }
+  },
+  {
+   "question_id": "contact_limit/q1",
+   "split": "dev",
+   "question": "Why did A1's placement fail when the wrist force exceeded the contact limit?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0075",
+    "fault": "joint_limit",
+    "robot": "A1",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T11:45:00Z",
+    "observations": [
+     "The cardboard box was held above the target location.",
+     "The elbow joint reached its position limit; the planner could not complete the placement."
+    ]
+   }
+  },
+  {
+   "question_id": "contact_limit/q1",
+   "split": "dev",
+   "question": "Why did A1's placement fail when the wrist force exceeded the contact limit?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0076",
+    "fault": "software_crash",
+    "robot": "A1",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T12:52:00Z",
+    "observations": [
+     "The arm carried the plastic bottle towards the shelf.",
+     "The motion planner process crashed with a segmentation fault and was restarted."
+    ]
+   }
+  },
+  {
+   "question_id": "contact_limit/q2",
+   "split": "dev",
+   "question": "D4's placement failed. Did it press down on the surface too hard while setting the item down?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0077",
+    "fault": "contact_limit",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T13:59:00Z",
+    "observations": [
+     "The plastic bottle was held above the target location.",
+     "The wrist force-torque sensor exceeded its contact limit during descent and halted the arm."
+    ]
+   }
+  },
+  {
+   "question_id": "contact_limit/q2",
+   "split": "dev",
+   "question": "D4's placement failed. Did it press down on the surface too hard while setting the item down?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0078",
+    "fault": "arm_collision",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T14:06:00Z",
+    "observations": [
+     "The arm carried the plastic bottle towards the shelf.",
+     "Unexpected forearm contact with the door frame triggered a collision stop."
+    ]
+   }
+  },
+  {
+   "question_id": "contact_limit/q2",
+   "split": "dev",
+   "question": "D4's placement failed. Did it press down on the surface too hard while setting the item down?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0079",
+    "fault": "joint_limit",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T15:13:00Z",
+    "observations": [
+     "The arm carried the metal bracket towards the shelf.",
+     "Inverse kinematics required an elbow angle beyond the joint limit."
+    ]
+   }
+  },
+  {
+   "question_id": "contact_limit/q2",
+   "split": "dev",
+   "question": "D4's placement failed. Did it press down on the surface too hard while setting the item down?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0080",
+    "fault": "calibration",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T16:20:00Z",
+    "observations": [
+     "The red mug was held above the target location.",
+     "The camera-to-arm transform check failed by 25 mm; execution stopped."
+    ]
+   }
+  },
+  {
+   "question_id": "contact_limit/q3",
+   "split": "dev",
+   "question": "Why did D4's placement fail after pushing the object into the table?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0081",
+    "fault": "contact_limit",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T08:27:00Z",
+    "observations": [
+     "The arm carried the cardboard box towards the shelf.",
+     "Force-torque readings rose above the contact threshold while lowering the item onto the table; the wrist stopped."
+    ]
+   }
+  },
+  {
+   "question_id": "contact_limit/q3",
+   "split": "dev",
+   "question": "Why did D4's placement fail after pushing the object into the table?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0082",
+    "fault": "arm_collision",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T09:34:00Z",
+    "observations": [
+     "The metal bracket was held above the target location.",
+     "The collision detector flagged contact between the forearm and the door frame; motion was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "contact_limit/q3",
+   "split": "dev",
+   "question": "Why did D4's placement fail after pushing the object into the table?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0083",
+    "fault": "joint_limit",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T10:41:00Z",
+    "observations": [
+     "The cardboard box was held above the target location.",
+     "The elbow joint reached its position limit; the planner could not complete the placement."
+    ]
+   }
+  },
+  {
+   "question_id": "contact_limit/q3",
+   "split": "dev",
+   "question": "Why did D4's placement fail after pushing the object into the table?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0084",
+    "fault": "battery_low",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T11:48:00Z",
+    "observations": [
+     "The plastic bottle was held above the target location.",
+     "Low battery: state of charge reached 4 percent and the robot entered safe stop."
+    ]
+   }
+  },
+  {
+   "question_id": "marker_lost/q1",
+   "split": "test",
+   "question": "Why did B2's placement fail when the pose estimator lost the marker?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0085",
+    "fault": "marker_lost",
+    "robot": "B2",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T12:55:00Z",
+    "observations": [
+     "The arm carried the red mug towards the shelf.",
+     "Tracking of the reference tag was lost; the target pose became unavailable."
+    ]
+   }
+  },
+  {
+   "question_id": "marker_lost/q1",
+   "split": "test",
+   "question": "Why did B2's placement fail when the pose estimator lost the marker?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0086",
+    "fault": "camera_failure",
+    "robot": "B2",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T13:02:00Z",
+    "observations": [
+     "The red mug was held above the target location.",
+     "The wrist camera stream dropped frames for 4 seconds and perception paused."
+    ]
+   }
+  },
+  {
+   "question_id": "marker_lost/q1",
+   "split": "test",
+   "question": "Why did B2's placement fail when the pose estimator lost the marker?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0087",
+    "fault": "workspace_limit",
+    "robot": "B2",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T14:09:00Z",
+    "observations": [
+     "The red mug was held above the target location.",
+     "The safety supervisor halted motion at the workspace boundary."
+    ]
+   }
+  },
+  {
+   "question_id": "marker_lost/q1",
+   "split": "test",
+   "question": "Why did B2's placement fail when the pose estimator lost the marker?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0088",
+    "fault": "estop",
+    "robot": "B2",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T15:16:00Z",
+    "observations": [
+     "The arm carried the tool case towards the shelf.",
+     "The emergency stop button was pressed by the operator; all motion halted."
+    ]
+   }
+  },
+  {
+   "question_id": "marker_lost/q2",
+   "split": "test",
+   "question": "C3's placement failed. Did it lose sight of the printed reference tag?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0089",
+    "fault": "marker_lost",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T16:23:00Z",
+    "observations": [
+     "The arm carried the tool case towards the shelf.",
+     "The pose estimator lost the fiducial marker before the arm descended."
+    ]
+   }
+  },
+  {
+   "question_id": "marker_lost/q2",
+   "split": "test",
+   "question": "C3's placement failed. Did it lose sight of the printed reference tag?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0090",
+    "fault": "camera_failure",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T08:30:00Z",
+    "observations": [
+     "The arm carried the tool case towards the shelf.",
+     "The wrist camera stream dropped frames for 4 seconds and perception paused."
+    ]
+   }
+  },
+  {
+   "question_id": "marker_lost/q2",
+   "split": "test",
+   "question": "C3's placement failed. Did it lose sight of the printed reference tag?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0091",
+    "fault": "workspace_limit",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T09:37:00Z",
+    "observations": [
+     "The cardboard box was held above the target location.",
+     "The safety supervisor halted motion at the workspace boundary."
+    ]
+   }
+  },
+  {
+   "question_id": "marker_lost/q2",
+   "split": "test",
+   "question": "C3's placement failed. Did it lose sight of the printed reference tag?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0092",
+    "fault": "estop",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T10:44:00Z",
+    "observations": [
+     "The arm carried the cardboard box towards the shelf.",
+     "An operator e-stop event cut motor power immediately."
+    ]
+   }
+  },
+  {
+   "question_id": "marker_lost/q3",
+   "split": "test",
+   "question": "Why did C3's placement fail because it could no longer see the target label?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0093",
+    "fault": "marker_lost",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T11:51:00Z",
+    "observations": [
+     "The arm carried the metal bracket towards the shelf.",
+     "Tracking of the reference tag was lost; the target pose became unavailable."
+    ]
+   }
+  },
+  {
+   "question_id": "marker_lost/q3",
+   "split": "test",
+   "question": "Why did C3's placement fail because it could no longer see the target label?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0094",
+    "fault": "camera_failure",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T12:58:00Z",
+    "observations": [
+     "The arm carried the red mug towards the shelf.",
+     "The wrist camera stream dropped frames for 4 seconds and perception paused."
+    ]
+   }
+  },
+  {
+   "question_id": "marker_lost/q3",
+   "split": "test",
+   "question": "Why did C3's placement fail because it could no longer see the target label?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0095",
+    "fault": "workspace_limit",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T13:05:00Z",
+    "observations": [
+     "The arm carried the tool case towards the shelf.",
+     "The requested pose lay outside the allowed workspace; the supervisor stopped the arm."
+    ]
+   }
+  },
+  {
+   "question_id": "marker_lost/q3",
+   "split": "test",
+   "question": "Why did C3's placement fail because it could no longer see the target label?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0096",
+    "fault": "estop",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T14:12:00Z",
+    "observations": [
+     "The cardboard box was held above the target location.",
+     "The emergency stop button was pressed by the operator; all motion halted."
+    ]
+   }
+  },
+  {
+   "question_id": "workspace_limit/q1",
+   "split": "test",
+   "question": "Why did D4's placement fail at the workspace boundary?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0097",
+    "fault": "workspace_limit",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T15:19:00Z",
+    "observations": [
+     "The arm carried the metal bracket towards the shelf.",
+     "The safety supervisor halted motion at the workspace boundary."
+    ]
+   }
+  },
+  {
+   "question_id": "workspace_limit/q1",
+   "split": "test",
+   "question": "Why did D4's placement fail at the workspace boundary?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0098",
+    "fault": "estop",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T16:26:00Z",
+    "observations": [
+     "The plastic bottle was held above the target location.",
+     "The emergency stop button was pressed by the operator; all motion halted."
+    ]
+   }
+  },
+  {
+   "question_id": "workspace_limit/q1",
+   "split": "test",
+   "question": "Why did D4's placement fail at the workspace boundary?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0099",
+    "fault": "marker_lost",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T08:33:00Z",
+    "observations": [
+     "The arm carried the cardboard box towards the shelf.",
+     "The pose estimator lost the fiducial marker before the arm descended."
+    ]
+   }
+  },
+  {
+   "question_id": "workspace_limit/q1",
+   "split": "test",
+   "question": "Why did D4's placement fail at the workspace boundary?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0100",
+    "fault": "drop_transport",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T09:40:00Z",
+    "observations": [
+     "The metal bracket was held above the target location.",
+     "The payload weight reading fell to zero during transport; the object was dropped."
+    ]
+   }
+  },
+  {
+   "question_id": "workspace_limit/q2",
+   "split": "test",
+   "question": "A1's placement failed. Was the target too far away for the arm to reach?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0101",
+    "fault": "workspace_limit",
+    "robot": "A1",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T10:47:00Z",
+    "observations": [
+     "The arm carried the metal bracket towards the shelf.",
+     "The requested pose lay outside the allowed workspace; the supervisor stopped the arm."
+    ]
+   }
+  },
+  {
+   "question_id": "workspace_limit/q2",
+   "split": "test",
+   "question": "A1's placement failed. Was the target too far away for the arm to reach?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0102",
+    "fault": "estop",
+    "robot": "A1",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T11:54:00Z",
+    "observations": [
+     "The arm carried the cardboard box towards the shelf.",
+     "An operator e-stop event cut motor power immediately."
+    ]
+   }
+  },
+  {
+   "question_id": "workspace_limit/q2",
+   "split": "test",
+   "question": "A1's placement failed. Was the target too far away for the arm to reach?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0103",
+    "fault": "marker_lost",
+    "robot": "A1",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T12:01:00Z",
+    "observations": [
+     "The arm carried the plastic bottle towards the shelf.",
+     "Tracking of the reference tag was lost; the target pose became unavailable."
+    ]
+   }
+  },
+  {
+   "question_id": "workspace_limit/q2",
+   "split": "test",
+   "question": "A1's placement failed. Was the target too far away for the arm to reach?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0104",
+    "fault": "camera_failure",
+    "robot": "A1",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T13:08:00Z",
+    "observations": [
+     "The metal bracket was held above the target location.",
+     "No images arrived from the head camera; the vision pipeline timed out."
+    ]
+   }
+  },
+  {
+   "question_id": "workspace_limit/q3",
+   "split": "test",
+   "question": "Why did B2's placement fail when it stopped at the edge of its allowed reach?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0105",
+    "fault": "workspace_limit",
+    "robot": "B2",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T14:15:00Z",
+    "observations": [
+     "The metal bracket was held above the target location.",
+     "The safety supervisor halted motion at the workspace boundary."
+    ]
+   }
+  },
+  {
+   "question_id": "workspace_limit/q3",
+   "split": "test",
+   "question": "Why did B2's placement fail when it stopped at the edge of its allowed reach?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0106",
+    "fault": "estop",
+    "robot": "B2",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T15:22:00Z",
+    "observations": [
+     "The plastic bottle was held above the target location.",
+     "The emergency stop button was pressed by the operator; all motion halted."
+    ]
+   }
+  },
+  {
+   "question_id": "workspace_limit/q3",
+   "split": "test",
+   "question": "Why did B2's placement fail when it stopped at the edge of its allowed reach?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0107",
+    "fault": "marker_lost",
+    "robot": "B2",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T16:29:00Z",
+    "observations": [
+     "The arm carried the cardboard box towards the shelf.",
+     "The pose estimator lost the fiducial marker before the arm descended."
+    ]
+   }
+  },
+  {
+   "question_id": "workspace_limit/q3",
+   "split": "test",
+   "question": "Why did B2's placement fail when it stopped at the edge of its allowed reach?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0108",
+    "fault": "drop_transport",
+    "robot": "B2",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T08:36:00Z",
+    "observations": [
+     "The arm carried the metal bracket towards the shelf.",
+     "The payload weight reading fell to zero during transport; the object was dropped."
+    ]
+   }
+  },
+  {
+   "question_id": "arm_collision/q1",
+   "split": "dev",
+   "question": "Why did D4's placement fail after the forearm collided with the door frame?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0109",
+    "fault": "arm_collision",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T09:43:00Z",
+    "observations": [
+     "The arm carried the cardboard box towards the shelf.",
+     "The collision detector flagged contact between the forearm and the door frame; motion was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "arm_collision/q1",
+   "split": "dev",
+   "question": "Why did D4's placement fail after the forearm collided with the door frame?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0110",
+    "fault": "contact_limit",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T10:50:00Z",
+    "observations": [
+     "The tool case was held above the target location.",
+     "The wrist force-torque sensor exceeded its contact limit during descent and halted the arm."
+    ]
+   }
+  },
+  {
+   "question_id": "arm_collision/q1",
+   "split": "dev",
+   "question": "Why did D4's placement fail after the forearm collided with the door frame?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0111",
+    "fault": "joint_limit",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T11:57:00Z",
+    "observations": [
+     "The arm carried the plastic bottle towards the shelf.",
+     "Inverse kinematics required an elbow angle beyond the joint limit."
+    ]
+   }
+  },
+  {
+   "question_id": "arm_collision/q1",
+   "split": "dev",
+   "question": "Why did D4's placement fail after the forearm collided with the door frame?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0112",
+    "fault": "software_crash",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T12:04:00Z",
+    "observations": [
+     "The arm carried the tool case towards the shelf.",
+     "The motion planner process crashed with a segmentation fault and was restarted."
+    ]
+   }
+  },
+  {
+   "question_id": "arm_collision/q2",
+   "split": "dev",
+   "question": "F6's placement failed. Did the arm bump into the door while moving?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0113",
+    "fault": "arm_collision",
+    "robot": "F6",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T13:11:00Z",
+    "observations": [
+     "The arm carried the red mug towards the shelf.",
+     "The collision detector flagged contact between the forearm and the door frame; motion was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "arm_collision/q2",
+   "split": "dev",
+   "question": "F6's placement failed. Did the arm bump into the door while moving?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0114",
+    "fault": "contact_limit",
+    "robot": "F6",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T14:18:00Z",
+    "observations": [
+     "The arm carried the metal bracket towards the shelf.",
+     "The wrist force-torque sensor exceeded its contact limit during descent and halted the arm."
+    ]
+   }
+  },
+  {
+   "question_id": "arm_collision/q2",
+   "split": "dev",
+   "question": "F6's placement failed. Did the arm bump into the door while moving?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0115",
+    "fault": "joint_limit",
+    "robot": "F6",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T15:25:00Z",
+    "observations": [
+     "The arm carried the plastic bottle towards the shelf.",
+     "The elbow joint reached its position limit; the planner could not complete the placement."
+    ]
+   }
+  },
+  {
+   "question_id": "arm_collision/q2",
+   "split": "dev",
+   "question": "F6's placement failed. Did the arm bump into the door while moving?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0116",
+    "fault": "battery_low",
+    "robot": "F6",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T16:32:00Z",
+    "observations": [
+     "The arm carried the tool case towards the shelf.",
+     "Low battery: state of charge reached 4 percent and the robot entered safe stop."
+    ]
+   }
+  },
+  {
+   "question_id": "arm_collision/q3",
+   "split": "dev",
+   "question": "Why did C3's placement fail when its arm hit something on the way?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0117",
+    "fault": "arm_collision",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T08:39:00Z",
+    "observations": [
+     "The plastic bottle was held above the target location.",
+     "The collision detector flagged contact between the forearm and the door frame; motion was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "arm_collision/q3",
+   "split": "dev",
+   "question": "Why did C3's placement fail when its arm hit something on the way?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0118",
+    "fault": "contact_limit",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T09:46:00Z",
+    "observations": [
+     "The arm carried the metal bracket towards the shelf.",
+     "Force-torque readings rose above the contact threshold while lowering the item onto the table; the wrist stopped."
+    ]
+   }
+  },
+  {
+   "question_id": "arm_collision/q3",
+   "split": "dev",
+   "question": "Why did C3's placement fail when its arm hit something on the way?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0119",
+    "fault": "joint_limit",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T10:53:00Z",
+    "observations": [
+     "The cardboard box was held above the target location.",
+     "Inverse kinematics required an elbow angle beyond the joint limit."
+    ]
+   }
+  },
+  {
+   "question_id": "arm_collision/q3",
+   "split": "dev",
+   "question": "Why did C3's placement fail when its arm hit something on the way?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0120",
+    "fault": "calibration",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T11:00:00Z",
+    "observations": [
+     "The arm carried the plastic bottle towards the shelf.",
+     "The camera-to-arm transform check failed by 25 mm; execution stopped."
+    ]
+   }
+  },
+  {
+   "question_id": "joint_limit/q1",
+   "split": "dev",
+   "question": "Why did C3's placement fail at the elbow joint limit?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0121",
+    "fault": "joint_limit",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T12:07:00Z",
+    "observations": [
+     "The arm carried the metal bracket towards the shelf.",
+     "The elbow joint reached its position limit; the planner could not complete the placement."
+    ]
+   }
+  },
+  {
+   "question_id": "joint_limit/q1",
+   "split": "dev",
+   "question": "Why did C3's placement fail at the elbow joint limit?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0122",
+    "fault": "arm_collision",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T13:14:00Z",
+    "observations": [
+     "The arm carried the plastic bottle towards the shelf.",
+     "Unexpected forearm contact with the door frame triggered a collision stop."
+    ]
+   }
+  },
+  {
+   "question_id": "joint_limit/q1",
+   "split": "dev",
+   "question": "Why did C3's placement fail at the elbow joint limit?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0123",
+    "fault": "software_crash",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T14:21:00Z",
+    "observations": [
+     "The arm carried the metal bracket towards the shelf.",
+     "The motion planner process crashed with a segmentation fault and was restarted."
+    ]
+   }
+  },
+  {
+   "question_id": "joint_limit/q1",
+   "split": "dev",
+   "question": "Why did C3's placement fail at the elbow joint limit?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0124",
+    "fault": "battery_low",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T15:28:00Z",
+    "observations": [
+     "The plastic bottle was held above the target location.",
+     "Low battery: state of charge reached 4 percent and the robot entered safe stop."
+    ]
+   }
+  },
+  {
+   "question_id": "joint_limit/q2",
+   "split": "dev",
+   "question": "D4's placement failed. Could the elbow not bend any further?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0125",
+    "fault": "joint_limit",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T16:35:00Z",
+    "observations": [
+     "The arm carried the plastic bottle towards the shelf.",
+     "Inverse kinematics required an elbow angle beyond the joint limit."
+    ]
+   }
+  },
+  {
+   "question_id": "joint_limit/q2",
+   "split": "dev",
+   "question": "D4's placement failed. Could the elbow not bend any further?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0126",
+    "fault": "arm_collision",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T08:42:00Z",
+    "observations": [
+     "The arm carried the plastic bottle towards the shelf.",
+     "Unexpected forearm contact with the door frame triggered a collision stop."
+    ]
+   }
+  },
+  {
+   "question_id": "joint_limit/q2",
+   "split": "dev",
+   "question": "D4's placement failed. Could the elbow not bend any further?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0127",
+    "fault": "software_crash",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T09:49:00Z",
+    "observations": [
+     "The metal bracket was held above the target location.",
+     "The motion planner process crashed with a segmentation fault and was restarted."
+    ]
+   }
+  },
+  {
+   "question_id": "joint_limit/q2",
+   "split": "dev",
+   "question": "D4's placement failed. Could the elbow not bend any further?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0128",
+    "fault": "contact_limit",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T10:56:00Z",
+    "observations": [
+     "The arm carried the cardboard box towards the shelf.",
+     "Force-torque readings rose above the contact threshold while lowering the item onto the table; the wrist stopped."
+    ]
+   }
+  },
+  {
+   "question_id": "joint_limit/q3",
+   "split": "dev",
+   "question": "Why did B2's placement fail because the arm ran out of joint range?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0129",
+    "fault": "joint_limit",
+    "robot": "B2",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T11:03:00Z",
+    "observations": [
+     "The arm carried the metal bracket towards the shelf.",
+     "Inverse kinematics required an elbow angle beyond the joint limit."
+    ]
+   }
+  },
+  {
+   "question_id": "joint_limit/q3",
+   "split": "dev",
+   "question": "Why did B2's placement fail because the arm ran out of joint range?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0130",
+    "fault": "arm_collision",
+    "robot": "B2",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T12:10:00Z",
+    "observations": [
+     "The plastic bottle was held above the target location.",
+     "The collision detector flagged contact between the forearm and the door frame; motion was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "joint_limit/q3",
+   "split": "dev",
+   "question": "Why did B2's placement fail because the arm ran out of joint range?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0131",
+    "fault": "software_crash",
+    "robot": "B2",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T13:17:00Z",
+    "observations": [
+     "The arm carried the cardboard box towards the shelf.",
+     "The task executor exited unexpectedly with a segmentation fault."
+    ]
+   }
+  },
+  {
+   "question_id": "joint_limit/q3",
+   "split": "dev",
+   "question": "Why did B2's placement fail because the arm ran out of joint range?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0132",
+    "fault": "contact_limit",
+    "robot": "B2",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T14:24:00Z",
+    "observations": [
+     "The plastic bottle was held above the target location.",
+     "The wrist force-torque sensor exceeded its contact limit during descent and halted the arm."
+    ]
+   }
+  },
+  {
+   "question_id": "drop_transport/q1",
+   "split": "test",
+   "question": "Why did B2's placement fail when the payload was dropped during transport?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0133",
+    "fault": "drop_transport",
+    "robot": "B2",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T15:31:00Z",
+    "observations": [
+     "The red mug was held above the target location.",
+     "The load cell reported the payload released mid-transfer; the item fell to the floor."
+    ]
+   }
+  },
+  {
+   "question_id": "drop_transport/q1",
+   "split": "test",
+   "question": "Why did B2's placement fail when the payload was dropped during transport?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0134",
+    "fault": "workspace_limit",
+    "robot": "B2",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T16:38:00Z",
+    "observations": [
+     "The arm carried the plastic bottle towards the shelf.",
+     "The safety supervisor halted motion at the workspace boundary."
+    ]
+   }
+  },
+  {
+   "question_id": "drop_transport/q1",
+   "split": "test",
+   "question": "Why did B2's placement fail when the payload was dropped during transport?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0135",
+    "fault": "network_loss",
+    "robot": "B2",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T08:45:00Z",
+    "observations": [
+     "The red mug was held above the target location.",
+     "Heartbeat messages from the fleet server stopped; the task was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "drop_transport/q1",
+   "split": "test",
+   "question": "Why did B2's placement fail when the payload was dropped during transport?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0136",
+    "fault": "estop",
+    "robot": "B2",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T09:52:00Z",
+    "observations": [
+     "The arm carried the metal bracket towards the shelf.",
+     "An operator e-stop event cut motor power immediately."
+    ]
+   }
+  },
+  {
+   "question_id": "drop_transport/q2",
+   "split": "test",
+   "question": "D4's placement failed. Did it let go of the item while carrying it?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0137",
+    "fault": "drop_transport",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T10:59:00Z",
+    "observations": [
+     "The arm carried the metal bracket towards the shelf.",
+     "The payload weight reading fell to zero during transport; the object was dropped."
+    ]
+   }
+  },
+  {
+   "question_id": "drop_transport/q2",
+   "split": "test",
+   "question": "D4's placement failed. Did it let go of the item while carrying it?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0138",
+    "fault": "workspace_limit",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T11:06:00Z",
+    "observations": [
+     "The arm carried the metal bracket towards the shelf.",
+     "The safety supervisor halted motion at the workspace boundary."
+    ]
+   }
+  },
+  {
+   "question_id": "drop_transport/q2",
+   "split": "test",
+   "question": "D4's placement failed. Did it let go of the item while carrying it?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0139",
+    "fault": "network_loss",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T12:13:00Z",
+    "observations": [
+     "The metal bracket was held above the target location.",
+     "Heartbeat messages from the fleet server stopped; the task was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "drop_transport/q2",
+   "split": "test",
+   "question": "D4's placement failed. Did it let go of the item while carrying it?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0140",
+    "fault": "marker_lost",
+    "robot": "D4",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T13:20:00Z",
+    "observations": [
+     "The cardboard box was held above the target location.",
+     "Tracking of the reference tag was lost; the target pose became unavailable."
+    ]
+   }
+  },
+  {
+   "question_id": "drop_transport/q3",
+   "split": "test",
+   "question": "Why did A1's placement fail after the object fell on the way to the shelf?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0141",
+    "fault": "drop_transport",
+    "robot": "A1",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T14:27:00Z",
+    "observations": [
+     "The plastic bottle was held above the target location.",
+     "The payload weight reading fell to zero during transport; the object was dropped."
+    ]
+   }
+  },
+  {
+   "question_id": "drop_transport/q3",
+   "split": "test",
+   "question": "Why did A1's placement fail after the object fell on the way to the shelf?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0142",
+    "fault": "workspace_limit",
+    "robot": "A1",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T15:34:00Z",
+    "observations": [
+     "The metal bracket was held above the target location.",
+     "The safety supervisor halted motion at the workspace boundary."
+    ]
+   }
+  },
+  {
+   "question_id": "drop_transport/q3",
+   "split": "test",
+   "question": "Why did A1's placement fail after the object fell on the way to the shelf?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0143",
+    "fault": "network_loss",
+    "robot": "A1",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T16:41:00Z",
+    "observations": [
+     "The arm carried the tool case towards the shelf.",
+     "The connection to the fleet server timed out and the task was cancelled."
+    ]
+   }
+  },
+  {
+   "question_id": "drop_transport/q3",
+   "split": "test",
+   "question": "Why did A1's placement fail after the object fell on the way to the shelf?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0144",
+    "fault": "camera_failure",
+    "robot": "A1",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T08:48:00Z",
+    "observations": [
+     "The plastic bottle was held above the target location.",
+     "No images arrived from the head camera; the vision pipeline timed out."
+    ]
+   }
+  },
+  {
+   "question_id": "lidar_stall/q1",
+   "split": "test",
+   "question": "Why did C3's navigation fail when the lidar scan stalled?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0145",
+    "fault": "lidar_stall",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T09:55:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "No laser scans arrived for 2 seconds; the base was halted for safety."
+    ]
+   }
+  },
+  {
+   "question_id": "lidar_stall/q1",
+   "split": "test",
+   "question": "Why did C3's navigation fail when the lidar scan stalled?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0146",
+    "fault": "camera_failure",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T10:02:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The wrist camera stream dropped frames for 4 seconds and perception paused."
+    ]
+   }
+  },
+  {
+   "question_id": "lidar_stall/q1",
+   "split": "test",
+   "question": "Why did C3's navigation fail when the lidar scan stalled?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0147",
+    "fault": "wheel_slip",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T11:09:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "Wheel odometry diverged from the IMU; the wheels were slipping on a wet floor."
+    ]
+   }
+  },
+  {
+   "question_id": "lidar_stall/q1",
+   "split": "test",
+   "question": "Why did C3's navigation fail when the lidar scan stalled?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0148",
+    "fault": "network_loss",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T12:16:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The connection to the fleet server timed out and the task was cancelled."
+    ]
+   }
+  },
+  {
+   "question_id": "lidar_stall/q2",
+   "split": "test",
+   "question": "D4's navigation failed. Did its range sensor freeze?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0149",
+    "fault": "lidar_stall",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T13:23:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "No laser scans arrived for 2 seconds; the base was halted for safety."
+    ]
+   }
+  },
+  {
+   "question_id": "lidar_stall/q2",
+   "split": "test",
+   "question": "D4's navigation failed. Did its range sensor freeze?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0150",
+    "fault": "camera_failure",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T14:30:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "No images arrived from the head camera; the vision pipeline timed out."
+    ]
+   }
+  },
+  {
+   "question_id": "lidar_stall/q2",
+   "split": "test",
+   "question": "D4's navigation failed. Did its range sensor freeze?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0151",
+    "fault": "wheel_slip",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T15:37:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "Commanded wheel speed was not matched by measured motion; traction was lost on the wet floor."
+    ]
+   }
+  },
+  {
+   "question_id": "lidar_stall/q2",
+   "split": "test",
+   "question": "D4's navigation failed. Did its range sensor freeze?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0152",
+    "fault": "motor_overheat",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T16:44:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "Drive motor temperature reached 85 °C; the base speed was limited and then stopped."
+    ]
+   }
+  },
+  {
+   "question_id": "lidar_stall/q3",
+   "split": "test",
+   "question": "Why did D4's navigation fail after the laser scanner stopped updating?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0153",
+    "fault": "lidar_stall",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T08:51:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "No laser scans arrived for 2 seconds; the base was halted for safety."
+    ]
+   }
+  },
+  {
+   "question_id": "lidar_stall/q3",
+   "split": "test",
+   "question": "Why did D4's navigation fail after the laser scanner stopped updating?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0154",
+    "fault": "camera_failure",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T09:58:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The wrist camera stream dropped frames for 4 seconds and perception paused."
+    ]
+   }
+  },
+  {
+   "question_id": "lidar_stall/q3",
+   "split": "test",
+   "question": "Why did D4's navigation fail after the laser scanner stopped updating?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0155",
+    "fault": "wheel_slip",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T10:05:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "Wheel odometry diverged from the IMU; the wheels were slipping on a wet floor."
+    ]
+   }
+  },
+  {
+   "question_id": "lidar_stall/q3",
+   "split": "test",
+   "question": "Why did D4's navigation fail after the laser scanner stopped updating?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0156",
+    "fault": "estop",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T11:12:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "An operator e-stop event cut motor power immediately."
+    ]
+   }
+  },
+  {
+   "question_id": "path_blocked/q1",
+   "split": "dev",
+   "question": "Why did D4's navigation fail when no collision-free path was found?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0157",
+    "fault": "path_blocked",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T12:19:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "A pallet occupied the corridor and every route to the goal was blocked."
+    ]
+   }
+  },
+  {
+   "question_id": "path_blocked/q1",
+   "split": "dev",
+   "question": "Why did D4's navigation fail when no collision-free path was found?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0158",
+    "fault": "bumper",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T13:26:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "A bumper hit was registered on the front of the base; motion stopped."
+    ]
+   }
+  },
+  {
+   "question_id": "path_blocked/q1",
+   "split": "dev",
+   "question": "Why did D4's navigation fail when no collision-free path was found?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0159",
+    "fault": "localization_lost",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T14:33:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The particle filter diverged and the map pose became unreliable."
+    ]
+   }
+  },
+  {
+   "question_id": "path_blocked/q1",
+   "split": "dev",
+   "question": "Why did D4's navigation fail when no collision-free path was found?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0160",
+    "fault": "battery_low",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T15:40:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "The battery voltage fell to 21.0 V and the power manager stopped all motion."
+    ]
+   }
+  },
+  {
+   "question_id": "path_blocked/q2",
+   "split": "dev",
+   "question": "B2's navigation failed. Was the aisle blocked by a pallet so it could not find a route?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0161",
+    "fault": "path_blocked",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T16:47:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "The path planner found no collision-free path; a pallet blocked the aisle."
+    ]
+   }
+  },
+  {
+   "question_id": "path_blocked/q2",
+   "split": "dev",
+   "question": "B2's navigation failed. Was the aisle blocked by a pallet so it could not find a route?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0162",
+    "fault": "bumper",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T08:54:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "A bumper hit was registered on the front of the base; motion stopped."
+    ]
+   }
+  },
+  {
+   "question_id": "path_blocked/q2",
+   "split": "dev",
+   "question": "B2's navigation failed. Was the aisle blocked by a pallet so it could not find a route?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0163",
+    "fault": "localization_lost",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T09:01:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The particle filter diverged and the map pose became unreliable."
+    ]
+   }
+  },
+  {
+   "question_id": "path_blocked/q2",
+   "split": "dev",
+   "question": "B2's navigation failed. Was the aisle blocked by a pallet so it could not find a route?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0164",
+    "fault": "calibration",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T10:08:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "A hand-eye calibration error of 2.5 cm was detected and the task was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "path_blocked/q3",
+   "split": "dev",
+   "question": "Why did C3's navigation fail because there was no free way around the obstacle?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0165",
+    "fault": "path_blocked",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T11:15:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "A pallet occupied the corridor and every route to the goal was blocked."
+    ]
+   }
+  },
+  {
+   "question_id": "path_blocked/q3",
+   "split": "dev",
+   "question": "Why did C3's navigation fail because there was no free way around the obstacle?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0166",
+    "fault": "bumper",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T12:22:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "A bumper hit was registered on the front of the base; motion stopped."
+    ]
+   }
+  },
+  {
+   "question_id": "path_blocked/q3",
+   "split": "dev",
+   "question": "Why did C3's navigation fail because there was no free way around the obstacle?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0167",
+    "fault": "localization_lost",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T13:29:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "Localization confidence dropped below 0.3; the robot stopped to relocalize."
+    ]
+   }
+  },
+  {
+   "question_id": "path_blocked/q3",
+   "split": "dev",
+   "question": "Why did C3's navigation fail because there was no free way around the obstacle?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0168",
+    "fault": "calibration",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T14:36:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "A hand-eye calibration error of 2.5 cm was detected and the task was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "localization_lost/q1",
+   "split": "dev",
+   "question": "Why did D4's navigation fail when localization confidence dropped?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0169",
+    "fault": "localization_lost",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T15:43:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "The particle filter diverged and the map pose became unreliable."
+    ]
+   }
+  },
+  {
+   "question_id": "localization_lost/q1",
+   "split": "dev",
+   "question": "Why did D4's navigation fail when localization confidence dropped?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0170",
+    "fault": "path_blocked",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T16:50:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "A pallet occupied the corridor and every route to the goal was blocked."
+    ]
+   }
+  },
+  {
+   "question_id": "localization_lost/q1",
+   "split": "dev",
+   "question": "Why did D4's navigation fail when localization confidence dropped?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0171",
+    "fault": "software_crash",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T08:57:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The motion planner process crashed with a segmentation fault and was restarted."
+    ]
+   }
+  },
+  {
+   "question_id": "localization_lost/q1",
+   "split": "dev",
+   "question": "Why did D4's navigation fail when localization confidence dropped?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0172",
+    "fault": "calibration",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T09:04:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The camera-to-arm transform check failed by 25 mm; execution stopped."
+    ]
+   }
+  },
+  {
+   "question_id": "localization_lost/q2",
+   "split": "dev",
+   "question": "D4's navigation failed. Did it lose track of where it was on the map?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0173",
+    "fault": "localization_lost",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T10:11:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "Localization confidence dropped below 0.3; the robot stopped to relocalize."
+    ]
+   }
+  },
+  {
+   "question_id": "localization_lost/q2",
+   "split": "dev",
+   "question": "D4's navigation failed. Did it lose track of where it was on the map?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0174",
+    "fault": "path_blocked",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T11:18:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The path planner found no collision-free path; a pallet blocked the aisle."
+    ]
+   }
+  },
+  {
+   "question_id": "localization_lost/q2",
+   "split": "dev",
+   "question": "D4's navigation failed. Did it lose track of where it was on the map?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0175",
+    "fault": "software_crash",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T12:25:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The motion planner process crashed with a segmentation fault and was restarted."
+    ]
+   }
+  },
+  {
+   "question_id": "localization_lost/q2",
+   "split": "dev",
+   "question": "D4's navigation failed. Did it lose track of where it was on the map?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0176",
+    "fault": "battery_low",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T13:32:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The battery voltage fell to 21.0 V and the power manager stopped all motion."
+    ]
+   }
+  },
+  {
+   "question_id": "localization_lost/q3",
+   "split": "dev",
+   "question": "Why did B2's navigation fail because the robot got lost?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0177",
+    "fault": "localization_lost",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T14:39:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "Localization confidence dropped below 0.3; the robot stopped to relocalize."
+    ]
+   }
+  },
+  {
+   "question_id": "localization_lost/q3",
+   "split": "dev",
+   "question": "Why did B2's navigation fail because the robot got lost?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0178",
+    "fault": "path_blocked",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T15:46:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "A pallet occupied the corridor and every route to the goal was blocked."
+    ]
+   }
+  },
+  {
+   "question_id": "localization_lost/q3",
+   "split": "dev",
+   "question": "Why did B2's navigation fail because the robot got lost?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0179",
+    "fault": "software_crash",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T16:53:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "The motion planner process crashed with a segmentation fault and was restarted."
+    ]
+   }
+  },
+  {
+   "question_id": "localization_lost/q3",
+   "split": "dev",
+   "question": "Why did B2's navigation fail because the robot got lost?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0180",
+    "fault": "battery_low",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T08:00:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "Low battery: state of charge reached 4 percent and the robot entered safe stop."
+    ]
+   }
+  },
+  {
+   "question_id": "wheel_slip/q1",
+   "split": "test",
+   "question": "Why did A1's navigation fail when the wheel odometry diverged from the IMU?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0181",
+    "fault": "wheel_slip",
+    "robot": "A1",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T09:07:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "Wheel odometry diverged from the IMU; the wheels were slipping on a wet floor."
+    ]
+   }
+  },
+  {
+   "question_id": "wheel_slip/q1",
+   "split": "test",
+   "question": "Why did A1's navigation fail when the wheel odometry diverged from the IMU?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0182",
+    "fault": "motor_overheat",
+    "robot": "A1",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T10:14:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "Thermal protection on the left drive motor shut the base down at 85 °C."
+    ]
+   }
+  },
+  {
+   "question_id": "wheel_slip/q1",
+   "split": "test",
+   "question": "Why did A1's navigation fail when the wheel odometry diverged from the IMU?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0183",
+    "fault": "lidar_stall",
+    "robot": "A1",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T11:21:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The lidar scan stalled and the navigation controller stopped the base."
+    ]
+   }
+  },
+  {
+   "question_id": "wheel_slip/q1",
+   "split": "test",
+   "question": "Why did A1's navigation fail when the wheel odometry diverged from the IMU?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0184",
+    "fault": "camera_failure",
+    "robot": "A1",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T12:28:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "The wrist camera stream dropped frames for 4 seconds and perception paused."
+    ]
+   }
+  },
+  {
+   "question_id": "wheel_slip/q2",
+   "split": "test",
+   "question": "C3's navigation failed. Did its wheels spin on a slippery floor?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0185",
+    "fault": "wheel_slip",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T13:35:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "Commanded wheel speed was not matched by measured motion; traction was lost on the wet floor."
+    ]
+   }
+  },
+  {
+   "question_id": "wheel_slip/q2",
+   "split": "test",
+   "question": "C3's navigation failed. Did its wheels spin on a slippery floor?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0186",
+    "fault": "motor_overheat",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T14:42:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "Thermal protection on the left drive motor shut the base down at 85 °C."
+    ]
+   }
+  },
+  {
+   "question_id": "wheel_slip/q2",
+   "split": "test",
+   "question": "C3's navigation failed. Did its wheels spin on a slippery floor?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0187",
+    "fault": "lidar_stall",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T15:49:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "No laser scans arrived for 2 seconds; the base was halted for safety."
+    ]
+   }
+  },
+  {
+   "question_id": "wheel_slip/q2",
+   "split": "test",
+   "question": "C3's navigation failed. Did its wheels spin on a slippery floor?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0188",
+    "fault": "network_loss",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T16:56:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "Heartbeat messages from the fleet server stopped; the task was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "wheel_slip/q3",
+   "split": "test",
+   "question": "Why did D4's navigation fail after the base lost grip on the wet surface?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0189",
+    "fault": "wheel_slip",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T08:03:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "Wheel odometry diverged from the IMU; the wheels were slipping on a wet floor."
+    ]
+   }
+  },
+  {
+   "question_id": "wheel_slip/q3",
+   "split": "test",
+   "question": "Why did D4's navigation fail after the base lost grip on the wet surface?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0190",
+    "fault": "motor_overheat",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T09:10:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "Drive motor temperature reached 85 °C; the base speed was limited and then stopped."
+    ]
+   }
+  },
+  {
+   "question_id": "wheel_slip/q3",
+   "split": "test",
+   "question": "Why did D4's navigation fail after the base lost grip on the wet surface?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0191",
+    "fault": "lidar_stall",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T10:17:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "No laser scans arrived for 2 seconds; the base was halted for safety."
+    ]
+   }
+  },
+  {
+   "question_id": "wheel_slip/q3",
+   "split": "test",
+   "question": "Why did D4's navigation fail after the base lost grip on the wet surface?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0192",
+    "fault": "network_loss",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T11:24:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The connection to the fleet server timed out and the task was cancelled."
+    ]
+   }
+  },
+  {
+   "question_id": "motor_overheat/q1",
+   "split": "test",
+   "question": "Why did C3's navigation fail when the drive motor temperature hit 85 °C?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0193",
+    "fault": "motor_overheat",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T12:31:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "Thermal protection on the left drive motor shut the base down at 85 °C."
+    ]
+   }
+  },
+  {
+   "question_id": "motor_overheat/q1",
+   "split": "test",
+   "question": "Why did C3's navigation fail when the drive motor temperature hit 85 °C?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0194",
+    "fault": "wheel_slip",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T13:38:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "Commanded wheel speed was not matched by measured motion; traction was lost on the wet floor."
+    ]
+   }
+  },
+  {
+   "question_id": "motor_overheat/q1",
+   "split": "test",
+   "question": "Why did C3's navigation fail when the drive motor temperature hit 85 °C?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0195",
+    "fault": "estop",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T14:45:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The emergency stop button was pressed by the operator; all motion halted."
+    ]
+   }
+  },
+  {
+   "question_id": "motor_overheat/q1",
+   "split": "test",
+   "question": "Why did C3's navigation fail when the drive motor temperature hit 85 °C?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0196",
+    "fault": "lidar_stall",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T15:52:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "The lidar scan stalled and the navigation controller stopped the base."
+    ]
+   }
+  },
+  {
+   "question_id": "motor_overheat/q2",
+   "split": "test",
+   "question": "C3's navigation failed. Did the wheel motor overheat?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0197",
+    "fault": "motor_overheat",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T16:59:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "Drive motor temperature reached 85 °C; the base speed was limited and then stopped."
+    ]
+   }
+  },
+  {
+   "question_id": "motor_overheat/q2",
+   "split": "test",
+   "question": "C3's navigation failed. Did the wheel motor overheat?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0198",
+    "fault": "wheel_slip",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T08:06:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "Wheel odometry diverged from the IMU; the wheels were slipping on a wet floor."
+    ]
+   }
+  },
+  {
+   "question_id": "motor_overheat/q2",
+   "split": "test",
+   "question": "C3's navigation failed. Did the wheel motor overheat?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0199",
+    "fault": "estop",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T09:13:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "The emergency stop button was pressed by the operator; all motion halted."
+    ]
+   }
+  },
+  {
+   "question_id": "motor_overheat/q2",
+   "split": "test",
+   "question": "C3's navigation failed. Did the wheel motor overheat?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0200",
+    "fault": "network_loss",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T10:20:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The connection to the fleet server timed out and the task was cancelled."
+    ]
+   }
+  },
+  {
+   "question_id": "motor_overheat/q3",
+   "split": "test",
+   "question": "Why did D4's navigation fail because a motor got too hot?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0201",
+    "fault": "motor_overheat",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T11:27:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "Thermal protection on the left drive motor shut the base down at 85 °C."
+    ]
+   }
+  },
+  {
+   "question_id": "motor_overheat/q3",
+   "split": "test",
+   "question": "Why did D4's navigation fail because a motor got too hot?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0202",
+    "fault": "wheel_slip",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T12:34:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "Wheel odometry diverged from the IMU; the wheels were slipping on a wet floor."
+    ]
+   }
+  },
+  {
+   "question_id": "motor_overheat/q3",
+   "split": "test",
+   "question": "Why did D4's navigation fail because a motor got too hot?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0203",
+    "fault": "estop",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T13:41:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The emergency stop button was pressed by the operator; all motion halted."
+    ]
+   }
+  },
+  {
+   "question_id": "motor_overheat/q3",
+   "split": "test",
+   "question": "Why did D4's navigation fail because a motor got too hot?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0204",
+    "fault": "lidar_stall",
+    "robot": "D4",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T14:48:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "No laser scans arrived for 2 seconds; the base was halted for safety."
+    ]
+   }
+  },
+  {
+   "question_id": "bumper/q1",
+   "split": "dev",
+   "question": "Why did C3's navigation fail after the front bumper triggered?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0205",
+    "fault": "bumper",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T15:55:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "The front bumper contact switch triggered and the base halted."
+    ]
+   }
+  },
+  {
+   "question_id": "bumper/q1",
+   "split": "dev",
+   "question": "Why did C3's navigation fail after the front bumper triggered?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0206",
+    "fault": "path_blocked",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T16:02:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "The path planner found no collision-free path; a pallet blocked the aisle."
+    ]
+   }
+  },
+  {
+   "question_id": "bumper/q1",
+   "split": "dev",
+   "question": "Why did C3's navigation fail after the front bumper triggered?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0207",
+    "fault": "battery_low",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T08:09:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "Low battery: state of charge reached 4 percent and the robot entered safe stop."
+    ]
+   }
+  },
+  {
+   "question_id": "bumper/q1",
+   "split": "dev",
+   "question": "Why did C3's navigation fail after the front bumper triggered?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0208",
+    "fault": "localization_lost",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T09:16:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The particle filter diverged and the map pose became unreliable."
+    ]
+   }
+  },
+  {
+   "question_id": "bumper/q2",
+   "split": "dev",
+   "question": "B2's navigation failed. Did the base physically bump into something?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0209",
+    "fault": "bumper",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T10:23:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "A bumper hit was registered on the front of the base; motion stopped."
+    ]
+   }
+  },
+  {
+   "question_id": "bumper/q2",
+   "split": "dev",
+   "question": "B2's navigation failed. Did the base physically bump into something?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0210",
+    "fault": "path_blocked",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T11:30:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "A pallet occupied the corridor and every route to the goal was blocked."
+    ]
+   }
+  },
+  {
+   "question_id": "bumper/q2",
+   "split": "dev",
+   "question": "B2's navigation failed. Did the base physically bump into something?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0211",
+    "fault": "battery_low",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T12:37:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The battery voltage fell to 21.0 V and the power manager stopped all motion."
+    ]
+   }
+  },
+  {
+   "question_id": "bumper/q2",
+   "split": "dev",
+   "question": "B2's navigation failed. Did the base physically bump into something?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0212",
+    "fault": "localization_lost",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T13:44:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "Localization confidence dropped below 0.3; the robot stopped to relocalize."
+    ]
+   }
+  },
+  {
+   "question_id": "bumper/q3",
+   "split": "dev",
+   "question": "Why did F6's navigation fail when the robot ran into an object with its base?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0213",
+    "fault": "bumper",
+    "robot": "F6",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T14:51:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The front bumper contact switch triggered and the base halted."
+    ]
+   }
+  },
+  {
+   "question_id": "bumper/q3",
+   "split": "dev",
+   "question": "Why did F6's navigation fail when the robot ran into an object with its base?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0214",
+    "fault": "path_blocked",
+    "robot": "F6",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T15:58:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The path planner found no collision-free path; a pallet blocked the aisle."
+    ]
+   }
+  },
+  {
+   "question_id": "bumper/q3",
+   "split": "dev",
+   "question": "Why did F6's navigation fail when the robot ran into an object with its base?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0215",
+    "fault": "battery_low",
+    "robot": "F6",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T16:05:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "Low battery: state of charge reached 4 percent and the robot entered safe stop."
+    ]
+   }
+  },
+  {
+   "question_id": "bumper/q3",
+   "split": "dev",
+   "question": "Why did F6's navigation fail when the robot ran into an object with its base?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0216",
+    "fault": "software_crash",
+    "robot": "F6",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T08:12:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "The motion planner process crashed with a segmentation fault and was restarted."
+    ]
+   }
+  },
+  {
+   "question_id": "battery_low/q1",
+   "split": "dev",
+   "question": "Why did C3's grasp fail when the battery voltage dropped?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0217",
+    "fault": "battery_low",
+    "robot": "C3",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T09:19:00Z",
+    "observations": [
+     "The gripper approached the metal bracket on the table.",
+     "Low battery: state of charge reached 4 percent and the robot entered safe stop."
+    ]
+   }
+  },
+  {
+   "question_id": "battery_low/q1",
+   "split": "dev",
+   "question": "Why did C3's grasp fail when the battery voltage dropped?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0218",
+    "fault": "finger_overcurrent",
+    "robot": "C3",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T10:26:00Z",
+    "observations": [
+     "The gripper approached the red mug on the table.",
+     "The finger motor current exceeded its threshold; the driver shut down the gripper."
+    ]
+   }
+  },
+  {
+   "question_id": "battery_low/q1",
+   "split": "dev",
+   "question": "Why did C3's grasp fail when the battery voltage dropped?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0219",
+    "fault": "software_crash",
+    "robot": "C3",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T11:33:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the plastic bottle.",
+     "The motion planner process crashed with a segmentation fault and was restarted."
+    ]
+   }
+  },
+  {
+   "question_id": "battery_low/q1",
+   "split": "dev",
+   "question": "Why did C3's grasp fail when the battery voltage dropped?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0220",
+    "fault": "calibration",
+    "robot": "C3",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T12:40:00Z",
+    "observations": [
+     "The gripper approached the plastic bottle on the table.",
+     "The camera-to-arm transform check failed by 25 mm; execution stopped."
+    ]
+   }
+  },
+  {
+   "question_id": "battery_low/q2",
+   "split": "dev",
+   "question": "F6's placement failed. Did the battery run low so it shut down?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0221",
+    "fault": "battery_low",
+    "robot": "F6",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T13:47:00Z",
+    "observations": [
+     "The metal bracket was held above the target location.",
+     "Low battery: state of charge reached 4 percent and the robot entered safe stop."
+    ]
+   }
+  },
+  {
+   "question_id": "battery_low/q2",
+   "split": "dev",
+   "question": "F6's placement failed. Did the battery run low so it shut down?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0222",
+    "fault": "software_crash",
+    "robot": "F6",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T14:54:00Z",
+    "observations": [
+     "The metal bracket was held above the target location.",
+     "The motion planner process crashed with a segmentation fault and was restarted."
+    ]
+   }
+  },
+  {
+   "question_id": "battery_low/q2",
+   "split": "dev",
+   "question": "F6's placement failed. Did the battery run low so it shut down?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0223",
+    "fault": "arm_collision",
+    "robot": "F6",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T15:01:00Z",
+    "observations": [
+     "The metal bracket was held above the target location.",
+     "Unexpected forearm contact with the door frame triggered a collision stop."
+    ]
+   }
+  },
+  {
+   "question_id": "battery_low/q2",
+   "split": "dev",
+   "question": "F6's placement failed. Did the battery run low so it shut down?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0224",
+    "fault": "calibration",
+    "robot": "F6",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T16:08:00Z",
+    "observations": [
+     "The arm carried the plastic bottle towards the shelf.",
+     "The camera-to-arm transform check failed by 25 mm; execution stopped."
+    ]
+   }
+  },
+  {
+   "question_id": "battery_low/q3",
+   "split": "dev",
+   "question": "Why did B2's navigation fail because it ran out of power?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0225",
+    "fault": "battery_low",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T08:15:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "The battery voltage fell to 21.0 V and the power manager stopped all motion."
+    ]
+   }
+  },
+  {
+   "question_id": "battery_low/q3",
+   "split": "dev",
+   "question": "Why did B2's navigation fail because it ran out of power?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0226",
+    "fault": "software_crash",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T09:22:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The task executor exited unexpectedly with a segmentation fault."
+    ]
+   }
+  },
+  {
+   "question_id": "battery_low/q3",
+   "split": "dev",
+   "question": "Why did B2's navigation fail because it ran out of power?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0227",
+    "fault": "bumper",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T10:29:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "The front bumper contact switch triggered and the base halted."
+    ]
+   }
+  },
+  {
+   "question_id": "battery_low/q3",
+   "split": "dev",
+   "question": "Why did B2's navigation fail because it ran out of power?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0228",
+    "fault": "path_blocked",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T11:36:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "A pallet occupied the corridor and every route to the goal was blocked."
+    ]
+   }
+  },
+  {
+   "question_id": "estop/q1",
+   "split": "test",
+   "question": "Why did A1's grasp fail after the emergency stop was pressed?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0229",
+    "fault": "estop",
+    "robot": "A1",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T12:43:00Z",
+    "observations": [
+     "The gripper approached the metal bracket on the table.",
+     "The emergency stop button was pressed by the operator; all motion halted."
+    ]
+   }
+  },
+  {
+   "question_id": "estop/q1",
+   "split": "test",
+   "question": "Why did A1's grasp fail after the emergency stop was pressed?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0230",
+    "fault": "overgrip",
+    "robot": "A1",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T13:50:00Z",
+    "observations": [
+     "The gripper approached the red mug on the table.",
+     "The gripper closed with 55 N against a 40 N force limit; the object was crushed."
+    ]
+   }
+  },
+  {
+   "question_id": "estop/q1",
+   "split": "test",
+   "question": "Why did A1's grasp fail after the emergency stop was pressed?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0231",
+    "fault": "network_loss",
+    "robot": "A1",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T14:57:00Z",
+    "observations": [
+     "The gripper approached the plastic bottle on the table.",
+     "Heartbeat messages from the fleet server stopped; the task was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "estop/q1",
+   "split": "test",
+   "question": "Why did A1's grasp fail after the emergency stop was pressed?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0232",
+    "fault": "object_not_found",
+    "robot": "A1",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T15:04:00Z",
+    "observations": [
+     "The gripper approached the cardboard box on the table.",
+     "Perception found zero candidate detections of the requested object."
+    ]
+   }
+  },
+  {
+   "question_id": "estop/q2",
+   "split": "test",
+   "question": "C3's placement failed. Did someone hit the big red stop button?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0233",
+    "fault": "estop",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T16:11:00Z",
+    "observations": [
+     "The arm carried the plastic bottle towards the shelf.",
+     "An operator e-stop event cut motor power immediately."
+    ]
+   }
+  },
+  {
+   "question_id": "estop/q2",
+   "split": "test",
+   "question": "C3's placement failed. Did someone hit the big red stop button?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0234",
+    "fault": "workspace_limit",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T08:18:00Z",
+    "observations": [
+     "The arm carried the cardboard box towards the shelf.",
+     "The safety supervisor halted motion at the workspace boundary."
+    ]
+   }
+  },
+  {
+   "question_id": "estop/q2",
+   "split": "test",
+   "question": "C3's placement failed. Did someone hit the big red stop button?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0235",
+    "fault": "network_loss",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T09:25:00Z",
+    "observations": [
+     "The arm carried the plastic bottle towards the shelf.",
+     "Heartbeat messages from the fleet server stopped; the task was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "estop/q2",
+   "split": "test",
+   "question": "C3's placement failed. Did someone hit the big red stop button?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0236",
+    "fault": "camera_failure",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T10:32:00Z",
+    "observations": [
+     "The arm carried the metal bracket towards the shelf.",
+     "The wrist camera stream dropped frames for 4 seconds and perception paused."
+    ]
+   }
+  },
+  {
+   "question_id": "estop/q3",
+   "split": "test",
+   "question": "Why did B2's navigation fail when an operator stopped it manually?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0237",
+    "fault": "estop",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T11:39:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "An operator e-stop event cut motor power immediately."
+    ]
+   }
+  },
+  {
+   "question_id": "estop/q3",
+   "split": "test",
+   "question": "Why did B2's navigation fail when an operator stopped it manually?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0238",
+    "fault": "motor_overheat",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T12:46:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "Drive motor temperature reached 85 °C; the base speed was limited and then stopped."
+    ]
+   }
+  },
+  {
+   "question_id": "estop/q3",
+   "split": "test",
+   "question": "Why did B2's navigation fail when an operator stopped it manually?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0239",
+    "fault": "network_loss",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T13:53:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "Heartbeat messages from the fleet server stopped; the task was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "estop/q3",
+   "split": "test",
+   "question": "Why did B2's navigation fail when an operator stopped it manually?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0240",
+    "fault": "lidar_stall",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T14:00:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The lidar scan stalled and the navigation controller stopped the base."
+    ]
+   }
+  },
+  {
+   "question_id": "network_loss/q1",
+   "split": "test",
+   "question": "Why did A1's grasp fail when the fleet server connection timed out?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0241",
+    "fault": "network_loss",
+    "robot": "A1",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T15:07:00Z",
+    "observations": [
+     "The gripper approached the plastic bottle on the table.",
+     "Heartbeat messages from the fleet server stopped; the task was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "network_loss/q1",
+   "split": "test",
+   "question": "Why did A1's grasp fail when the fleet server connection timed out?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0242",
+    "fault": "camera_failure",
+    "robot": "A1",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T16:14:00Z",
+    "observations": [
+     "The gripper approached the plastic bottle on the table.",
+     "The wrist camera stream dropped frames for 4 seconds and perception paused."
+    ]
+   }
+  },
+  {
+   "question_id": "network_loss/q1",
+   "split": "test",
+   "question": "Why did A1's grasp fail when the fleet server connection timed out?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0243",
+    "fault": "estop",
+    "robot": "A1",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T08:21:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the cardboard box.",
+     "An operator e-stop event cut motor power immediately."
+    ]
+   }
+  },
+  {
+   "question_id": "network_loss/q1",
+   "split": "test",
+   "question": "Why did A1's grasp fail when the fleet server connection timed out?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0244",
+    "fault": "object_not_found",
+    "robot": "A1",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T09:28:00Z",
+    "observations": [
+     "The gripper approached the metal bracket on the table.",
+     "Perception found zero candidate detections of the requested object."
+    ]
+   }
+  },
+  {
+   "question_id": "network_loss/q2",
+   "split": "test",
+   "question": "F6's placement failed. Did it lose its network connection?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0245",
+    "fault": "network_loss",
+    "robot": "F6",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T10:35:00Z",
+    "observations": [
+     "The arm carried the metal bracket towards the shelf.",
+     "The connection to the fleet server timed out and the task was cancelled."
+    ]
+   }
+  },
+  {
+   "question_id": "network_loss/q2",
+   "split": "test",
+   "question": "F6's placement failed. Did it lose its network connection?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0246",
+    "fault": "camera_failure",
+    "robot": "F6",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T11:42:00Z",
+    "observations": [
+     "The tool case was held above the target location.",
+     "The wrist camera stream dropped frames for 4 seconds and perception paused."
+    ]
+   }
+  },
+  {
+   "question_id": "network_loss/q2",
+   "split": "test",
+   "question": "F6's placement failed. Did it lose its network connection?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0247",
+    "fault": "estop",
+    "robot": "F6",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T12:49:00Z",
+    "observations": [
+     "The arm carried the red mug towards the shelf.",
+     "The emergency stop button was pressed by the operator; all motion halted."
+    ]
+   }
+  },
+  {
+   "question_id": "network_loss/q2",
+   "split": "test",
+   "question": "F6's placement failed. Did it lose its network connection?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0248",
+    "fault": "drop_transport",
+    "robot": "F6",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T13:56:00Z",
+    "observations": [
+     "The arm carried the cardboard box towards the shelf.",
+     "The load cell reported the payload released mid-transfer; the item fell to the floor."
+    ]
+   }
+  },
+  {
+   "question_id": "network_loss/q3",
+   "split": "test",
+   "question": "Why did C3's navigation fail because the robot went offline?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0249",
+    "fault": "network_loss",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T14:03:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "Heartbeat messages from the fleet server stopped; the task was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "network_loss/q3",
+   "split": "test",
+   "question": "Why did C3's navigation fail because the robot went offline?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0250",
+    "fault": "camera_failure",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T15:10:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "No images arrived from the head camera; the vision pipeline timed out."
+    ]
+   }
+  },
+  {
+   "question_id": "network_loss/q3",
+   "split": "test",
+   "question": "Why did C3's navigation fail because the robot went offline?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0251",
+    "fault": "estop",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T16:17:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The emergency stop button was pressed by the operator; all motion halted."
+    ]
+   }
+  },
+  {
+   "question_id": "network_loss/q3",
+   "split": "test",
+   "question": "Why did C3's navigation fail because the robot went offline?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0252",
+    "fault": "lidar_stall",
+    "robot": "C3",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T08:24:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The lidar scan stalled and the navigation controller stopped the base."
+    ]
+   }
+  },
+  {
+   "question_id": "software_crash/q1",
+   "split": "dev",
+   "question": "Why did B2's grasp fail when the planner crashed with a segmentation fault?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0253",
+    "fault": "software_crash",
+    "robot": "B2",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T09:31:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the cardboard box.",
+     "The motion planner process crashed with a segmentation fault and was restarted."
+    ]
+   }
+  },
+  {
+   "question_id": "software_crash/q1",
+   "split": "dev",
+   "question": "Why did B2's grasp fail when the planner crashed with a segmentation fault?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0254",
+    "fault": "battery_low",
+    "robot": "B2",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T10:38:00Z",
+    "observations": [
+     "The gripper approached the tool case on the table.",
+     "Low battery: state of charge reached 4 percent and the robot entered safe stop."
+    ]
+   }
+  },
+  {
+   "question_id": "software_crash/q1",
+   "split": "dev",
+   "question": "Why did B2's grasp fail when the planner crashed with a segmentation fault?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0255",
+    "fault": "missed_grasp",
+    "robot": "B2",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T11:45:00Z",
+    "observations": [
+     "The gripper approached the plastic bottle on the table.",
+     "A depth error of 30 mm placed the grasp point next to the object; the gripper closed on empty space."
+    ]
+   }
+  },
+  {
+   "question_id": "software_crash/q1",
+   "split": "dev",
+   "question": "Why did B2's grasp fail when the planner crashed with a segmentation fault?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0256",
+    "fault": "finger_overcurrent",
+    "robot": "B2",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T12:52:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the tool case.",
+     "Overcurrent on the gripper motor tripped the driver and disabled the hand."
+    ]
+   }
+  },
+  {
+   "question_id": "software_crash/q2",
+   "split": "dev",
+   "question": "C3's placement failed. Did the planning software crash?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0257",
+    "fault": "software_crash",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T13:59:00Z",
+    "observations": [
+     "The red mug was held above the target location.",
+     "The motion planner process crashed with a segmentation fault and was restarted."
+    ]
+   }
+  },
+  {
+   "question_id": "software_crash/q2",
+   "split": "dev",
+   "question": "C3's placement failed. Did the planning software crash?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0258",
+    "fault": "battery_low",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T14:06:00Z",
+    "observations": [
+     "The arm carried the cardboard box towards the shelf.",
+     "Low battery: state of charge reached 4 percent and the robot entered safe stop."
+    ]
+   }
+  },
+  {
+   "question_id": "software_crash/q2",
+   "split": "dev",
+   "question": "C3's placement failed. Did the planning software crash?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0259",
+    "fault": "joint_limit",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T15:13:00Z",
+    "observations": [
+     "The tool case was held above the target location.",
+     "Inverse kinematics required an elbow angle beyond the joint limit."
+    ]
+   }
+  },
+  {
+   "question_id": "software_crash/q2",
+   "split": "dev",
+   "question": "C3's placement failed. Did the planning software crash?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0260",
+    "fault": "arm_collision",
+    "robot": "C3",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T16:20:00Z",
+    "observations": [
+     "The tool case was held above the target location.",
+     "The collision detector flagged contact between the forearm and the door frame; motion was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "software_crash/q3",
+   "split": "dev",
+   "question": "Why did A1's navigation fail because a program on the robot stopped unexpectedly?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0261",
+    "fault": "software_crash",
+    "robot": "A1",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T08:27:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "The motion planner process crashed with a segmentation fault and was restarted."
+    ]
+   }
+  },
+  {
+   "question_id": "software_crash/q3",
+   "split": "dev",
+   "question": "Why did A1's navigation fail because a program on the robot stopped unexpectedly?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0262",
+    "fault": "battery_low",
+    "robot": "A1",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T09:34:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "The battery voltage fell to 21.0 V and the power manager stopped all motion."
+    ]
+   }
+  },
+  {
+   "question_id": "software_crash/q3",
+   "split": "dev",
+   "question": "Why did A1's navigation fail because a program on the robot stopped unexpectedly?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0263",
+    "fault": "localization_lost",
+    "robot": "A1",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T10:41:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "Localization confidence dropped below 0.3; the robot stopped to relocalize."
+    ]
+   }
+  },
+  {
+   "question_id": "software_crash/q3",
+   "split": "dev",
+   "question": "Why did A1's navigation fail because a program on the robot stopped unexpectedly?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0264",
+    "fault": "calibration",
+    "robot": "A1",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T11:48:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The camera-to-arm transform check failed by 25 mm; execution stopped."
+    ]
+   }
+  },
+  {
+   "question_id": "camera_failure/q1",
+   "split": "test",
+   "question": "Why did A1's grasp fail when the camera stream dropped frames?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0265",
+    "fault": "camera_failure",
+    "robot": "A1",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T12:55:00Z",
+    "observations": [
+     "The gripper approached the metal bracket on the table.",
+     "The wrist camera stream dropped frames for 4 seconds and perception paused."
+    ]
+   }
+  },
+  {
+   "question_id": "camera_failure/q1",
+   "split": "test",
+   "question": "Why did A1's grasp fail when the camera stream dropped frames?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0266",
+    "fault": "encoder_dropout",
+    "robot": "A1",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T13:02:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the metal bracket.",
+     "A jaw encoder stopped reporting during closure; the controller logged an encoder timeout."
+    ]
+   }
+  },
+  {
+   "question_id": "camera_failure/q1",
+   "split": "test",
+   "question": "Why did A1's grasp fail when the camera stream dropped frames?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0267",
+    "fault": "network_loss",
+    "robot": "A1",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T14:09:00Z",
+    "observations": [
+     "The gripper approached the cardboard box on the table.",
+     "The connection to the fleet server timed out and the task was cancelled."
+    ]
+   }
+  },
+  {
+   "question_id": "camera_failure/q1",
+   "split": "test",
+   "question": "Why did A1's grasp fail when the camera stream dropped frames?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0268",
+    "fault": "estop",
+    "robot": "A1",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T15:16:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the cardboard box.",
+     "The emergency stop button was pressed by the operator; all motion halted."
+    ]
+   }
+  },
+  {
+   "question_id": "camera_failure/q2",
+   "split": "test",
+   "question": "A1's placement failed. Did its camera feed freeze?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0269",
+    "fault": "camera_failure",
+    "robot": "A1",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T16:23:00Z",
+    "observations": [
+     "The tool case was held above the target location.",
+     "No images arrived from the head camera; the vision pipeline timed out."
+    ]
+   }
+  },
+  {
+   "question_id": "camera_failure/q2",
+   "split": "test",
+   "question": "A1's placement failed. Did its camera feed freeze?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0270",
+    "fault": "marker_lost",
+    "robot": "A1",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T08:30:00Z",
+    "observations": [
+     "The tool case was held above the target location.",
+     "The pose estimator lost the fiducial marker before the arm descended."
+    ]
+   }
+  },
+  {
+   "question_id": "camera_failure/q2",
+   "split": "test",
+   "question": "A1's placement failed. Did its camera feed freeze?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0271",
+    "fault": "network_loss",
+    "robot": "A1",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T09:37:00Z",
+    "observations": [
+     "The arm carried the cardboard box towards the shelf.",
+     "The connection to the fleet server timed out and the task was cancelled."
+    ]
+   }
+  },
+  {
+   "question_id": "camera_failure/q2",
+   "split": "test",
+   "question": "A1's placement failed. Did its camera feed freeze?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0272",
+    "fault": "workspace_limit",
+    "robot": "A1",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T10:44:00Z",
+    "observations": [
+     "The arm carried the red mug towards the shelf.",
+     "The requested pose lay outside the allowed workspace; the supervisor stopped the arm."
+    ]
+   }
+  },
+  {
+   "question_id": "camera_failure/q3",
+   "split": "test",
+   "question": "Why did B2's navigation fail because the robot stopped getting pictures from its camera?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0273",
+    "fault": "camera_failure",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T11:51:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "The wrist camera stream dropped frames for 4 seconds and perception paused."
+    ]
+   }
+  },
+  {
+   "question_id": "camera_failure/q3",
+   "split": "test",
+   "question": "Why did B2's navigation fail because the robot stopped getting pictures from its camera?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0274",
+    "fault": "lidar_stall",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T12:58:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "No laser scans arrived for 2 seconds; the base was halted for safety."
+    ]
+   }
+  },
+  {
+   "question_id": "camera_failure/q3",
+   "split": "test",
+   "question": "Why did B2's navigation fail because the robot stopped getting pictures from its camera?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0275",
+    "fault": "network_loss",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T13:05:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "Heartbeat messages from the fleet server stopped; the task was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "camera_failure/q3",
+   "split": "test",
+   "question": "Why did B2's navigation fail because the robot stopped getting pictures from its camera?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0276",
+    "fault": "estop",
+    "robot": "B2",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T14:12:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "The emergency stop button was pressed by the operator; all motion halted."
+    ]
+   }
+  },
+  {
+   "question_id": "calibration/q1",
+   "split": "dev",
+   "question": "Why did D4's grasp fail when the hand-eye calibration error was detected?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0277",
+    "fault": "calibration",
+    "robot": "D4",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T15:19:00Z",
+    "observations": [
+     "The gripper approached the plastic bottle on the table.",
+     "A hand-eye calibration error of 2.5 cm was detected and the task was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "calibration/q1",
+   "split": "dev",
+   "question": "Why did D4's grasp fail when the hand-eye calibration error was detected?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0278",
+    "fault": "software_crash",
+    "robot": "D4",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T16:26:00Z",
+    "observations": [
+     "The arm moved to the pre-grasp pose above the red mug.",
+     "The motion planner process crashed with a segmentation fault and was restarted."
+    ]
+   }
+  },
+  {
+   "question_id": "calibration/q1",
+   "split": "dev",
+   "question": "Why did D4's grasp fail when the hand-eye calibration error was detected?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0279",
+    "fault": "finger_overcurrent",
+    "robot": "D4",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T08:33:00Z",
+    "observations": [
+     "The gripper approached the red mug on the table.",
+     "Overcurrent on the gripper motor tripped the driver and disabled the hand."
+    ]
+   }
+  },
+  {
+   "question_id": "calibration/q1",
+   "split": "dev",
+   "question": "Why did D4's grasp fail when the hand-eye calibration error was detected?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0280",
+    "fault": "slip",
+    "robot": "D4",
+    "action": "grasp",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T09:40:00Z",
+    "observations": [
+     "The gripper approached the metal bracket on the table.",
+     "Grip contact was lost while lifting; the object slid out between the fingers."
+    ]
+   }
+  },
+  {
+   "question_id": "calibration/q2",
+   "split": "dev",
+   "question": "F6's placement failed. Were its camera and arm out of alignment?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0281",
+    "fault": "calibration",
+    "robot": "F6",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T10:47:00Z",
+    "observations": [
+     "The arm carried the red mug towards the shelf.",
+     "The camera-to-arm transform check failed by 25 mm; execution stopped."
+    ]
+   }
+  },
+  {
+   "question_id": "calibration/q2",
+   "split": "dev",
+   "question": "F6's placement failed. Were its camera and arm out of alignment?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0282",
+    "fault": "software_crash",
+    "robot": "F6",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-03T11:54:00Z",
+    "observations": [
+     "The arm carried the cardboard box towards the shelf.",
+     "The motion planner process crashed with a segmentation fault and was restarted."
+    ]
+   }
+  },
+  {
+   "question_id": "calibration/q2",
+   "split": "dev",
+   "question": "F6's placement failed. Were its camera and arm out of alignment?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0283",
+    "fault": "battery_low",
+    "robot": "F6",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-04T12:01:00Z",
+    "observations": [
+     "The arm carried the metal bracket towards the shelf.",
+     "Low battery: state of charge reached 4 percent and the robot entered safe stop."
+    ]
+   }
+  },
+  {
+   "question_id": "calibration/q2",
+   "split": "dev",
+   "question": "F6's placement failed. Were its camera and arm out of alignment?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0284",
+    "fault": "joint_limit",
+    "robot": "F6",
+    "action": "place",
+    "outcome": "failed",
+    "timestamp": "2027-02-05T13:08:00Z",
+    "observations": [
+     "The arm carried the metal bracket towards the shelf.",
+     "Inverse kinematics required an elbow angle beyond the joint limit."
+    ]
+   }
+  },
+  {
+   "question_id": "calibration/q3",
+   "split": "dev",
+   "question": "Why did F6's navigation fail because the camera position no longer matched the arm?",
+   "kind": "match",
+   "label": true,
+   "record": {
+    "id": "V0285",
+    "fault": "calibration",
+    "robot": "F6",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-06T14:15:00Z",
+    "observations": [
+     "The robot drove along the main aisle.",
+     "A hand-eye calibration error of 2.5 cm was detected and the task was aborted."
+    ]
+   }
+  },
+  {
+   "question_id": "calibration/q3",
+   "split": "dev",
+   "question": "Why did F6's navigation fail because the camera position no longer matched the arm?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0286",
+    "fault": "software_crash",
+    "robot": "F6",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-07T15:22:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "The motion planner process crashed with a segmentation fault and was restarted."
+    ]
+   }
+  },
+  {
+   "question_id": "calibration/q3",
+   "split": "dev",
+   "question": "Why did F6's navigation fail because the camera position no longer matched the arm?",
+   "kind": "near",
+   "label": false,
+   "record": {
+    "id": "V0287",
+    "fault": "battery_low",
+    "robot": "F6",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-01T16:29:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "The battery voltage fell to 21.0 V and the power manager stopped all motion."
+    ]
+   }
+  },
+  {
+   "question_id": "calibration/q3",
+   "split": "dev",
+   "question": "Why did F6's navigation fail because the camera position no longer matched the arm?",
+   "kind": "random",
+   "label": false,
+   "record": {
+    "id": "V0288",
+    "fault": "localization_lost",
+    "robot": "F6",
+    "action": "navigate",
+    "outcome": "failed",
+    "timestamp": "2027-02-02T08:36:00Z",
+    "observations": [
+     "The base left the charging dock towards the packing area.",
+     "Localization confidence dropped below 0.3; the robot stopped to relocalize."
+    ]
+   }
+  }
+ ]
+}

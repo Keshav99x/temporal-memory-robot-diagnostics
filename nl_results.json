@@ -27,7 +27,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 1.38,
+    "parse_seconds": 1.43,
     "runs": {
       "oracle": {
         "question": "Why did R7's grasp fail with a gripper encoder timeout near the blue tray?",
@@ -52,8 +52,9 @@
           "E03"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.01,
+        "seconds": 0.06,
         "llm_calls": 0
       },
       "oracle+verify": {
@@ -77,8 +78,35 @@
           "E03"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.86,
+        "seconds": 0.94,
+        "llm_calls": 1
+      },
+      "oracle+check": {
+        "question": "Why did R7's grasp fail with a gripper encoder timeout near the blue tray?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "gripper encoder timeout retry blue tray"
+        },
+        "status": "answered",
+        "episode": "E01",
+        "answer": "",
+        "citations": [
+          "E01/obs-2"
+        ],
+        "candidates": [
+          "E01",
+          "E04",
+          "E03"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 1.92,
         "llm_calls": 1
       },
       "llm": {
@@ -104,8 +132,9 @@
           "E03"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.02,
+        "seconds": 0.06,
         "llm_calls": 0
       },
       "llm+verify": {
@@ -130,12 +159,40 @@
           "E03"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 3.28,
+        "seconds": 3.5,
+        "llm_calls": 2
+      },
+      "llm+check": {
+        "question": "Why did R7's grasp fail with a gripper encoder timeout near the blue tray?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "gripper encoder timeout near the blue tray"
+        },
+        "status": "answered",
+        "episode": "E01",
+        "answer": "At 2027-01-10T09:00:00Z, the jaw encoder stopped reporting during closure, and the controller logged an encoder timeout [E01/obs-2]. The grasp failed at 2027-01-10T09:00:00Z [E01/obs-1]. The recorded observations do not state why the grasp failed.",
+        "citations": [
+          "E01/obs-1",
+          "E01/obs-2"
+        ],
+        "candidates": [
+          "E01",
+          "E04",
+          "E03"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 4.38,
         "llm_calls": 2
       }
     },
-    "total_calls": 4
+    "total_calls": 7
   },
   {
     "id": "Q02",
@@ -165,7 +222,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 1.02,
+    "parse_seconds": 1.03,
     "runs": {
       "oracle": {
         "question": "What happened when R8 failed to grasp the blue tray after an encoder timeout?",
@@ -187,8 +244,9 @@
           "E05"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.06,
+        "seconds": 0.05,
         "llm_calls": 0
       },
       "oracle+verify": {
@@ -211,8 +269,33 @@
           "E05"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 1.05,
+        "seconds": 1.1,
+        "llm_calls": 1
+      },
+      "oracle+check": {
+        "question": "What happened when R8 failed to grasp the blue tray after an encoder timeout?",
+        "parsed": {
+          "subject": "R8",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "encoder timeout blue tray"
+        },
+        "status": "answered",
+        "episode": "E05",
+        "answer": "",
+        "citations": [
+          "E05/obs-2"
+        ],
+        "candidates": [
+          "E05"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 1.92,
         "llm_calls": 1
       },
       "llm": {
@@ -235,8 +318,9 @@
           "E05"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.04,
+        "seconds": 0.06,
         "llm_calls": 0
       },
       "llm+verify": {
@@ -259,12 +343,38 @@
           "E05"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 3.08,
+        "seconds": 3.27,
+        "llm_calls": 2
+      },
+      "llm+check": {
+        "question": "What happened when R8 failed to grasp the blue tray after an encoder timeout?",
+        "parsed": {
+          "subject": "R8",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "blue tray after an encoder timeout"
+        },
+        "status": "answered",
+        "episode": "E05",
+        "answer": "At 2027-01-10T09:25:00Z, robot R8 failed to grasp. An encoder timeout was logged at the gripper at [E05/obs-1]. A second encoder timeout ended the approach to the blue tray at [E05/obs-2].",
+        "citations": [
+          "E05/obs-1",
+          "E05/obs-2"
+        ],
+        "candidates": [
+          "E05"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 4.16,
         "llm_calls": 2
       }
     },
-    "total_calls": 4
+    "total_calls": 7
   },
   {
     "id": "Q03",
@@ -294,7 +404,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 1.02,
+    "parse_seconds": 1.08,
     "runs": {
       "oracle": {
         "question": "R7 failed to place an item on the shelf. Did it hit a force-torque contact limit?",
@@ -316,8 +426,9 @@
           "E09"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.07,
+        "seconds": 0.06,
         "llm_calls": 0
       },
       "oracle+verify": {
@@ -339,8 +450,33 @@
           "E09"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.9,
+        "seconds": 0.93,
+        "llm_calls": 1
+      },
+      "oracle+check": {
+        "question": "R7 failed to place an item on the shelf. Did it hit a force-torque contact limit?",
+        "parsed": {
+          "subject": "R7",
+          "action": "place",
+          "outcome": "failed",
+          "before": null,
+          "text": "force torque shelf contact limit"
+        },
+        "status": "answered",
+        "episode": "E09",
+        "answer": "",
+        "citations": [
+          "E09/obs-2"
+        ],
+        "candidates": [
+          "E09"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 2.02,
         "llm_calls": 1
       },
       "llm": {
@@ -363,8 +499,9 @@
           "E09"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.06,
+        "seconds": 0.05,
         "llm_calls": 0
       },
       "llm+verify": {
@@ -387,12 +524,38 @@
           "E09"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 2.75,
+        "seconds": 2.89,
+        "llm_calls": 2
+      },
+      "llm+check": {
+        "question": "R7 failed to place an item on the shelf. Did it hit a force-torque contact limit?",
+        "parsed": {
+          "subject": "R7",
+          "action": "place",
+          "outcome": "failed",
+          "before": null,
+          "text": "hit a force-torque contact limit"
+        },
+        "status": "answered",
+        "episode": "E09",
+        "answer": "At 2027-01-10T10:05:00Z, robot R7 failed to place an item (E09). The controller recorded a contact limit and stopped the wrist at this time (E09/obs-2).",
+        "citations": [
+          "E09/obs-2",
+          "E09/obs-1"
+        ],
+        "candidates": [
+          "E09"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 3.8,
         "llm_calls": 2
       }
     },
-    "total_calls": 4
+    "total_calls": 7
   },
   {
     "id": "Q04",
@@ -422,7 +585,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 1.01,
+    "parse_seconds": 1.06,
     "runs": {
       "oracle": {
         "question": "Why did R9 fail to place the cup? Did the pose estimator lose the reference marker?",
@@ -444,8 +607,9 @@
           "E14"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.07,
+        "seconds": 0.05,
         "llm_calls": 0
       },
       "oracle+verify": {
@@ -467,8 +631,33 @@
           "E14"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.89,
+        "seconds": 0.88,
+        "llm_calls": 1
+      },
+      "oracle+check": {
+        "question": "Why did R9 fail to place the cup? Did the pose estimator lose the reference marker?",
+        "parsed": {
+          "subject": "R9",
+          "action": "place",
+          "outcome": "failed",
+          "before": null,
+          "text": "pose estimator lost reference marker"
+        },
+        "status": "answered",
+        "episode": "E14",
+        "answer": "",
+        "citations": [
+          "E14/obs-2"
+        ],
+        "candidates": [
+          "E14"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 1.8,
         "llm_calls": 1
       },
       "llm": {
@@ -491,6 +680,7 @@
           "E14"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.05,
         "llm_calls": 0
@@ -515,12 +705,38 @@
           "E14"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 2.72,
+        "seconds": 2.77,
+        "llm_calls": 2
+      },
+      "llm+check": {
+        "question": "Why did R9 fail to place the cup? Did the pose estimator lose the reference marker?",
+        "parsed": {
+          "subject": "R9",
+          "action": "place",
+          "outcome": "failed",
+          "before": null,
+          "text": "pose estimator lose the reference marker"
+        },
+        "status": "answered",
+        "episode": "E14",
+        "answer": "At 2027-01-10T10:45:00Z, robot R9 failed to place the cup (E14/obs-1). The pose estimator lost the reference marker before the arm descended (E14/obs-2).",
+        "citations": [
+          "E14/obs-1",
+          "E14/obs-2"
+        ],
+        "candidates": [
+          "E14"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 3.63,
         "llm_calls": 2
       }
     },
-    "total_calls": 4
+    "total_calls": 7
   },
   {
     "id": "Q05",
@@ -550,7 +766,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 1.08,
+    "parse_seconds": 1.13,
     "runs": {
       "oracle": {
         "question": "Why did R9's grasp fail when the wrist camera's depth estimate jumped on the reflective cup?",
@@ -572,8 +788,9 @@
           "E11"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.05,
+        "seconds": 0.06,
         "llm_calls": 0
       },
       "oracle+verify": {
@@ -595,8 +812,33 @@
           "E11"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.83,
+        "seconds": 0.91,
+        "llm_calls": 1
+      },
+      "oracle+check": {
+        "question": "Why did R9's grasp fail when the wrist camera's depth estimate jumped on the reflective cup?",
+        "parsed": {
+          "subject": "R9",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "wrist camera reflective cup depth estimate jumped"
+        },
+        "status": "answered",
+        "episode": "E11",
+        "answer": "",
+        "citations": [
+          "E11/obs-2"
+        ],
+        "candidates": [
+          "E11"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 1.86,
         "llm_calls": 1
       },
       "llm": {
@@ -619,6 +861,7 @@
           "E11"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.05,
         "llm_calls": 0
@@ -643,12 +886,38 @@
           "E11"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 3.21,
+        "seconds": 3.23,
+        "llm_calls": 2
+      },
+      "llm+check": {
+        "question": "Why did R9's grasp fail when the wrist camera's depth estimate jumped on the reflective cup?",
+        "parsed": {
+          "subject": "R9",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "wrist camera's depth estimate jumped on the reflective cup"
+        },
+        "status": "answered",
+        "episode": "E11",
+        "answer": "The depth estimate jumped at the reflective surface at 2027-01-10T10:15:00Z [E11/obs-2]. The grasp failed at 2027-01-10T10:15:00Z [E11/obs-1]. The observations do not state why the grasp failed due to the depth estimate jump.",
+        "citations": [
+          "E11/obs-1",
+          "E11/obs-2"
+        ],
+        "candidates": [
+          "E11"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 5.7,
         "llm_calls": 2
       }
     },
-    "total_calls": 4
+    "total_calls": 7
   },
   {
     "id": "Q06",
@@ -678,7 +947,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 1.08,
+    "parse_seconds": 1.42,
     "runs": {
       "oracle": {
         "question": "Why did R7's navigation fail when the lidar scan stalled in the loading corridor?",
@@ -700,6 +969,7 @@
           "E07"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.05,
         "llm_calls": 0
@@ -723,8 +993,33 @@
           "E07"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.84,
+        "seconds": 1.06,
+        "llm_calls": 1
+      },
+      "oracle+check": {
+        "question": "Why did R7's navigation fail when the lidar scan stalled in the loading corridor?",
+        "parsed": {
+          "subject": "R7",
+          "action": "navigate",
+          "outcome": "failed",
+          "before": null,
+          "text": "lidar scan stalled loading corridor"
+        },
+        "status": "answered",
+        "episode": "E07",
+        "answer": "",
+        "citations": [
+          "E07/obs-2"
+        ],
+        "candidates": [
+          "E07"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 2.62,
         "llm_calls": 1
       },
       "llm": {
@@ -747,8 +1042,9 @@
           "E07"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.04,
+        "seconds": 0.05,
         "llm_calls": 0
       },
       "llm+verify": {
@@ -771,12 +1067,38 @@
           "E07"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 2.86,
+        "seconds": 3.8,
+        "llm_calls": 2
+      },
+      "llm+check": {
+        "question": "Why did R7's navigation fail when the lidar scan stalled in the loading corridor?",
+        "parsed": {
+          "subject": "R7",
+          "action": "navigate",
+          "outcome": "failed",
+          "before": null,
+          "text": "lidar scan stalled in the loading corridor"
+        },
+        "status": "answered",
+        "episode": "E07",
+        "answer": "At 2027-01-10T09:45:00Z, robot R7's navigation failed (E07/obs-1, E07/obs-2). The lidar scan stalled and the navigation controller stopped the base (E07/obs-2).",
+        "citations": [
+          "E07/obs-1",
+          "E07/obs-2"
+        ],
+        "candidates": [
+          "E07"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 4.79,
         "llm_calls": 2
       }
     },
-    "total_calls": 4
+    "total_calls": 7
   },
   {
     "id": "Q07",
@@ -806,7 +1128,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 1.0,
+    "parse_seconds": 1.24,
     "runs": {
       "oracle": {
         "question": "How did R8 successfully navigate the loading corridor to the waypoint while avoiding a cart?",
@@ -828,6 +1150,7 @@
           "E08"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.05,
         "llm_calls": 0
@@ -851,8 +1174,33 @@
           "E08"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.87,
+        "seconds": 1.04,
+        "llm_calls": 1
+      },
+      "oracle+check": {
+        "question": "How did R8 successfully navigate the loading corridor to the waypoint while avoiding a cart?",
+        "parsed": {
+          "subject": "R8",
+          "action": "navigate",
+          "outcome": "success",
+          "before": null,
+          "text": "loading corridor waypoint avoiding a cart"
+        },
+        "status": "answered",
+        "episode": "E08",
+        "answer": "",
+        "citations": [
+          "E08/obs-2"
+        ],
+        "candidates": [
+          "E08"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 2.23,
         "llm_calls": 1
       },
       "llm": {
@@ -875,8 +1223,9 @@
           "E08"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.04,
+        "seconds": 0.06,
         "llm_calls": 0
       },
       "llm+verify": {
@@ -899,12 +1248,38 @@
           "E08"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 2.69,
+        "seconds": 3.35,
+        "llm_calls": 2
+      },
+      "llm+check": {
+        "question": "How did R8 successfully navigate the loading corridor to the waypoint while avoiding a cart?",
+        "parsed": {
+          "subject": "R8",
+          "action": "navigate",
+          "outcome": "success",
+          "before": null,
+          "text": "avoiding a cart"
+        },
+        "status": "answered",
+        "episode": "E08",
+        "answer": "The base reached the waypoint after avoiding a cart at 2027-01-10T10:00:00Z [E08/obs-2]. The lidar scan updated throughout the loading corridor [E08/obs-1].",
+        "citations": [
+          "E08/obs-1",
+          "E08/obs-2"
+        ],
+        "candidates": [
+          "E08"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 4.42,
         "llm_calls": 2
       }
     },
-    "total_calls": 4
+    "total_calls": 7
   },
   {
     "id": "Q08",
@@ -934,7 +1309,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 1.09,
+    "parse_seconds": 1.34,
     "runs": {
       "oracle": {
         "question": "Why couldn't R8 navigate? Did the planner find no collision-free path around the cart?",
@@ -956,6 +1331,7 @@
           "E13"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.04,
         "llm_calls": 0
@@ -979,8 +1355,34 @@
           "E13"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.84,
+        "seconds": 1.02,
+        "llm_calls": 1
+      },
+      "oracle+check": {
+        "question": "Why couldn't R8 navigate? Did the planner find no collision-free path around the cart?",
+        "parsed": {
+          "subject": "R8",
+          "action": "navigate",
+          "outcome": "failed",
+          "before": null,
+          "text": "cart planner no collision-free path"
+        },
+        "status": "answered",
+        "episode": "E13",
+        "answer": "",
+        "citations": [
+          "E13/obs-1",
+          "E13/obs-2"
+        ],
+        "candidates": [
+          "E13"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 2.54,
         "llm_calls": 1
       },
       "llm": {
@@ -1003,6 +1405,7 @@
           "E13"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.05,
         "llm_calls": 0
@@ -1027,12 +1430,38 @@
           "E13"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 3.0,
+        "seconds": 3.78,
+        "llm_calls": 2
+      },
+      "llm+check": {
+        "question": "Why couldn't R8 navigate? Did the planner find no collision-free path around the cart?",
+        "parsed": {
+          "subject": "R8",
+          "action": "navigate",
+          "outcome": "failed",
+          "before": null,
+          "text": "planner find no collision-free path around the cart"
+        },
+        "status": "answered",
+        "episode": "E13",
+        "answer": "At 2027-01-10T10:35:00Z, robot R8 failed to navigate (E13/obs-1). A wheeled cart blocked the planned route (E13/obs-1). The path planner reported that no collision-free path was available (E13/obs-2).",
+        "citations": [
+          "E13/obs-1",
+          "E13/obs-2"
+        ],
+        "candidates": [
+          "E13"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 5.1,
         "llm_calls": 2
       }
     },
-    "total_calls": 4
+    "total_calls": 7
   },
   {
     "id": "Q09",
@@ -1062,7 +1491,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 1.21,
+    "parse_seconds": 1.51,
     "runs": {
       "oracle": {
         "question": "What was R7's most recent failed grasp before 09:35 UTC?",
@@ -1085,6 +1514,7 @@
           "E01"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -1110,6 +1540,33 @@
           "E01"
         ],
         "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 0.0,
+        "llm_calls": 0
+      },
+      "oracle+check": {
+        "question": "What was R7's most recent failed grasp before 09:35 UTC?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": "2027-01-10T09:35:00Z",
+          "text": ""
+        },
+        "status": "answered",
+        "episode": "E03",
+        "answer": "",
+        "citations": [
+          "E03/obs-1",
+          "E03/obs-2"
+        ],
+        "candidates": [
+          "E03",
+          "E01"
+        ],
+        "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -1135,6 +1592,7 @@
           "E01"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -1160,12 +1618,39 @@
           "E01"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 2.0,
+        "seconds": 2.51,
+        "llm_calls": 1
+      },
+      "llm+check": {
+        "question": "What was R7's most recent failed grasp before 09:35 UTC?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": "2027-01-10T09:35:00Z",
+          "text": ""
+        },
+        "status": "answered",
+        "episode": "E03",
+        "answer": "A failed grasp by robot R7 was recorded at 09:20:00Z. The observation noted the robot closed its gripper around a foam block (E03/obs-1). Tactile sensors reported decreasing contact force, and the foam block slipped during lift (E03/obs-2).",
+        "citations": [
+          "E03/obs-1",
+          "E03/obs-2"
+        ],
+        "candidates": [
+          "E03",
+          "E01"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 2.48,
         "llm_calls": 1
       }
     },
-    "total_calls": 2
+    "total_calls": 3
   },
   {
     "id": "Q10",
@@ -1195,7 +1680,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 1.2,
+    "parse_seconds": 1.55,
     "runs": {
       "oracle": {
         "question": "What was R7's most recent failed grasp before 09:20 UTC?",
@@ -1218,6 +1703,7 @@
           "E01"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -1243,6 +1729,33 @@
           "E01"
         ],
         "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 0.0,
+        "llm_calls": 0
+      },
+      "oracle+check": {
+        "question": "What was R7's most recent failed grasp before 09:20 UTC?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": "2027-01-10T09:20:00Z",
+          "text": ""
+        },
+        "status": "answered",
+        "episode": "E01",
+        "answer": "",
+        "citations": [
+          "E01/obs-1",
+          "E01/obs-2",
+          "E01/obs-3"
+        ],
+        "candidates": [
+          "E01"
+        ],
+        "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -1268,6 +1781,7 @@
           "E01"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -1292,12 +1806,38 @@
           "E01"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 1.9,
+        "seconds": 2.37,
+        "llm_calls": 1
+      },
+      "llm+check": {
+        "question": "What was R7's most recent failed grasp before 09:20 UTC?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": "2027-01-10T09:20:00Z",
+          "text": ""
+        },
+        "status": "answered",
+        "episode": "E01",
+        "answer": "A failed grasp by robot R7 was recorded at 09:00:00Z. This observation noted a jaw encoder stopping during closure (E01/obs-2). The operator subsequently aborted the grasp (E01/obs-3).",
+        "citations": [
+          "E01/obs-2",
+          "E01/obs-3"
+        ],
+        "candidates": [
+          "E01"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 2.18,
         "llm_calls": 1
       }
     },
-    "total_calls": 2
+    "total_calls": 3
   },
   {
     "id": "Q11",
@@ -1327,7 +1867,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 0.98,
+    "parse_seconds": 1.23,
     "runs": {
       "oracle": {
         "question": "What was R7's latest failed grasp?",
@@ -1351,6 +1891,7 @@
           "E01"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -1377,6 +1918,34 @@
           "E01"
         ],
         "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 0.0,
+        "llm_calls": 0
+      },
+      "oracle+check": {
+        "question": "What was R7's latest failed grasp?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": ""
+        },
+        "status": "answered",
+        "episode": "E04",
+        "answer": "",
+        "citations": [
+          "E04/obs-1",
+          "E04/obs-2"
+        ],
+        "candidates": [
+          "E04",
+          "E03",
+          "E01"
+        ],
+        "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -1403,6 +1972,7 @@
           "E01"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -1429,12 +1999,40 @@
           "E01"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 1.85,
+        "seconds": 2.29,
+        "llm_calls": 1
+      },
+      "llm+check": {
+        "question": "What was R7's latest failed grasp?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": ""
+        },
+        "status": "answered",
+        "episode": "E04",
+        "answer": "R7's grasp failed at 2027-01-10T09:35:00Z [E04]. The safety supervisor logged a workspace limit and halted motion before contact [E04/obs-2].",
+        "citations": [
+          "E04/obs-1",
+          "E04/obs-2"
+        ],
+        "candidates": [
+          "E04",
+          "E03",
+          "E01"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 2.23,
         "llm_calls": 1
       }
     },
-    "total_calls": 2
+    "total_calls": 3
   },
   {
     "id": "Q12",
@@ -1464,7 +2062,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 0.86,
+    "parse_seconds": 1.11,
     "runs": {
       "oracle": {
         "question": "What was R7's most recent grasp attempt, whatever the outcome?",
@@ -1488,6 +2086,7 @@
           "E03"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -1514,6 +2113,34 @@
           "E03"
         ],
         "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 0.0,
+        "llm_calls": 0
+      },
+      "oracle+check": {
+        "question": "What was R7's most recent grasp attempt, whatever the outcome?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": null,
+          "before": null,
+          "text": ""
+        },
+        "status": "answered",
+        "episode": "E12",
+        "answer": "",
+        "citations": [
+          "E12/obs-1",
+          "E12/obs-2"
+        ],
+        "candidates": [
+          "E12",
+          "E04",
+          "E03"
+        ],
+        "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -1540,6 +2167,7 @@
           "E03"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -1566,12 +2194,40 @@
           "E03"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 1.89,
+        "seconds": 2.31,
+        "llm_calls": 1
+      },
+      "llm+check": {
+        "question": "What was R7's most recent grasp attempt, whatever the outcome?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": null,
+          "before": null,
+          "text": ""
+        },
+        "status": "answered",
+        "episode": "E12",
+        "answer": "A grasp attempt by robot R7 was recorded at 2027-01-10T10:30:00Z. This attempt was a success. (E12/obs-1, E12/obs-2)",
+        "citations": [
+          "E12/obs-1",
+          "E12/obs-2"
+        ],
+        "candidates": [
+          "E12",
+          "E04",
+          "E03"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 2.21,
         "llm_calls": 1
       }
     },
-    "total_calls": 2
+    "total_calls": 3
   },
   {
     "id": "Q13",
@@ -1601,7 +2257,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 1.19,
+    "parse_seconds": 1.49,
     "runs": {
       "oracle": {
         "question": "What was R8's last navigation before 10:30 UTC?",
@@ -1623,6 +2279,7 @@
           "E08"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -1647,6 +2304,32 @@
           "E08"
         ],
         "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 0.0,
+        "llm_calls": 0
+      },
+      "oracle+check": {
+        "question": "What was R8's last navigation before 10:30 UTC?",
+        "parsed": {
+          "subject": "R8",
+          "action": "navigate",
+          "outcome": null,
+          "before": "2027-01-10T10:30:00Z",
+          "text": ""
+        },
+        "status": "answered",
+        "episode": "E08",
+        "answer": "",
+        "citations": [
+          "E08/obs-1",
+          "E08/obs-2"
+        ],
+        "candidates": [
+          "E08"
+        ],
+        "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -1671,6 +2354,7 @@
           "E08"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -1695,12 +2379,38 @@
           "E08"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 1.79,
+        "seconds": 2.22,
+        "llm_calls": 1
+      },
+      "llm+check": {
+        "question": "What was R8's last navigation before 10:30 UTC?",
+        "parsed": {
+          "subject": "R8",
+          "action": "navigate",
+          "outcome": null,
+          "before": "2027-01-10T10:30:00Z",
+          "text": ""
+        },
+        "status": "answered",
+        "episode": "E08",
+        "answer": "At 10:00:00Z, robot R8 navigated successfully (E08/obs-1, E08/obs-2). The base reached the waypoint after avoiding a cart (E08/obs-2).",
+        "citations": [
+          "E08/obs-1",
+          "E08/obs-2"
+        ],
+        "candidates": [
+          "E08"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 2.15,
         "llm_calls": 1
       }
     },
-    "total_calls": 2
+    "total_calls": 3
   },
   {
     "id": "Q14",
@@ -1730,7 +2440,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 1.28,
+    "parse_seconds": 1.61,
     "runs": {
       "oracle": {
         "question": "What was R9's last grasp before 12:00 Central European Time (UTC+01:00)?",
@@ -1752,6 +2462,7 @@
           "E11"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -1776,6 +2487,32 @@
           "E11"
         ],
         "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 0.0,
+        "llm_calls": 0
+      },
+      "oracle+check": {
+        "question": "What was R9's last grasp before 12:00 Central European Time (UTC+01:00)?",
+        "parsed": {
+          "subject": "R9",
+          "action": "grasp",
+          "outcome": null,
+          "before": "2027-01-10T12:00:00+01:00",
+          "text": ""
+        },
+        "status": "answered",
+        "episode": "E11",
+        "answer": "",
+        "citations": [
+          "E11/obs-1",
+          "E11/obs-2"
+        ],
+        "candidates": [
+          "E11"
+        ],
+        "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -1800,6 +2537,7 @@
           "E11"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -1823,12 +2561,37 @@
           "E11"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 1.5,
+        "seconds": 1.85,
+        "llm_calls": 1
+      },
+      "llm+check": {
+        "question": "What was R9's last grasp before 12:00 Central European Time (UTC+01:00)?",
+        "parsed": {
+          "subject": "R9",
+          "action": "grasp",
+          "outcome": null,
+          "before": "2027-01-10T12:00:00+01:00",
+          "text": ""
+        },
+        "status": "answered",
+        "episode": "E11",
+        "answer": "A grasp by robot R9 was recorded at 2027-01-10T10:15:00Z. This grasp was a failure. (E11/obs-2)",
+        "citations": [
+          "E11/obs-2"
+        ],
+        "candidates": [
+          "E11"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 1.82,
         "llm_calls": 1
       }
     },
-    "total_calls": 2
+    "total_calls": 3
   },
   {
     "id": "Q15",
@@ -1858,7 +2621,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 1.23,
+    "parse_seconds": 1.54,
     "runs": {
       "oracle": {
         "question": "When did R7 last grasp something successfully before 10:00 UTC?",
@@ -1880,6 +2643,7 @@
           "E02"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -1904,6 +2668,32 @@
           "E02"
         ],
         "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 0.0,
+        "llm_calls": 0
+      },
+      "oracle+check": {
+        "question": "When did R7 last grasp something successfully before 10:00 UTC?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "success",
+          "before": "2027-01-10T10:00:00Z",
+          "text": ""
+        },
+        "status": "answered",
+        "episode": "E02",
+        "answer": "",
+        "citations": [
+          "E02/obs-1",
+          "E02/obs-2"
+        ],
+        "candidates": [
+          "E02"
+        ],
+        "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -1928,6 +2718,7 @@
           "E02"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -1951,12 +2742,37 @@
           "E02"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 1.27,
+        "seconds": 1.58,
+        "llm_calls": 1
+      },
+      "llm+check": {
+        "question": "When did R7 last grasp something successfully before 10:00 UTC?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "success",
+          "before": "2027-01-10T10:00:00Z",
+          "text": ""
+        },
+        "status": "answered",
+        "episode": "E02",
+        "answer": "R7 successfully grasped something at 09:07:00Z. This was recorded in observation [E02/obs-2].",
+        "citations": [
+          "E02/obs-2"
+        ],
+        "candidates": [
+          "E02"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 1.52,
         "llm_calls": 1
       }
     },
-    "total_calls": 2
+    "total_calls": 3
   },
   {
     "id": "Q16",
@@ -1986,7 +2802,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 0.84,
+    "parse_seconds": 1.09,
     "runs": {
       "oracle": {
         "question": "Which robot had the most recent failed navigation?",
@@ -2009,6 +2825,7 @@
           "E07"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2034,6 +2851,33 @@
           "E07"
         ],
         "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 0.0,
+        "llm_calls": 0
+      },
+      "oracle+check": {
+        "question": "Which robot had the most recent failed navigation?",
+        "parsed": {
+          "subject": null,
+          "action": "navigate",
+          "outcome": "failed",
+          "before": null,
+          "text": ""
+        },
+        "status": "answered",
+        "episode": "E13",
+        "answer": "",
+        "citations": [
+          "E13/obs-1",
+          "E13/obs-2"
+        ],
+        "candidates": [
+          "E13",
+          "E07"
+        ],
+        "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2059,6 +2903,7 @@
           "E07"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2084,12 +2929,39 @@
           "E07"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 1.78,
+        "seconds": 2.28,
+        "llm_calls": 1
+      },
+      "llm+check": {
+        "question": "Which robot had the most recent failed navigation?",
+        "parsed": {
+          "subject": null,
+          "action": "navigate",
+          "outcome": "failed",
+          "before": null,
+          "text": ""
+        },
+        "status": "answered",
+        "episode": "E13",
+        "answer": "Robot R8 failed navigation at 2027-01-10T10:35:00Z. This was recorded in observation [E13/obs-1] and [E13/obs-2].",
+        "citations": [
+          "E13/obs-1",
+          "E13/obs-2"
+        ],
+        "candidates": [
+          "E13",
+          "E07"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 2.17,
         "llm_calls": 1
       }
     },
-    "total_calls": 2
+    "total_calls": 3
   },
   {
     "id": "Q17",
@@ -2119,7 +2991,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 0.99,
+    "parse_seconds": 1.26,
     "runs": {
       "oracle": {
         "question": "R7 failed a grasp because it lost hold of a soft object. What happened?",
@@ -2143,8 +3015,9 @@
           "E01"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.04,
+        "seconds": 0.05,
         "llm_calls": 0
       },
       "oracle+verify": {
@@ -2168,8 +3041,35 @@
           "E01"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.87,
+        "seconds": 1.03,
+        "llm_calls": 1
+      },
+      "oracle+check": {
+        "question": "R7 failed a grasp because it lost hold of a soft object. What happened?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "lost hold soft object"
+        },
+        "status": "answered",
+        "episode": "E03",
+        "answer": "",
+        "citations": [
+          "E03/obs-2"
+        ],
+        "candidates": [
+          "E03",
+          "E04",
+          "E01"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 2.04,
         "llm_calls": 1
       },
       "llm": {
@@ -2195,8 +3095,9 @@
           "E04"
         ],
         "rejected": [],
+        "scores": {},
         "correct": false,
-        "seconds": 0.05,
+        "seconds": 0.04,
         "llm_calls": 0
       },
       "llm+verify": {
@@ -2223,12 +3124,42 @@
         "rejected": [
           "E01"
         ],
+        "scores": {},
         "correct": true,
-        "seconds": 3.43,
+        "seconds": 4.25,
+        "llm_calls": 3
+      },
+      "llm+check": {
+        "question": "R7 failed a grasp because it lost hold of a soft object. What happened?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "lost hold of a soft object"
+        },
+        "status": "answered",
+        "episode": "E03",
+        "answer": "At 2027-01-10T09:20:00Z, robot R7's grasp failed (E03/obs-1). Tactile sensors reported decreasing contact force, and the foam block slipped during lift (E03/obs-2).",
+        "citations": [
+          "E03/obs-1",
+          "E03/obs-2"
+        ],
+        "candidates": [
+          "E01",
+          "E03",
+          "E04"
+        ],
+        "rejected": [
+          "E01"
+        ],
+        "scores": {},
+        "correct": true,
+        "seconds": 6.11,
         "llm_calls": 3
       }
     },
-    "total_calls": 5
+    "total_calls": 9
   },
   {
     "id": "Q18",
@@ -2258,7 +3189,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 1.03,
+    "parse_seconds": 1.26,
     "runs": {
       "oracle": {
         "question": "R7's grasp failed when it stopped at the edge of its allowed reach. What was recorded?",
@@ -2280,8 +3211,9 @@
           "E04"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.04,
+        "seconds": 0.06,
         "llm_calls": 0
       },
       "oracle+verify": {
@@ -2303,8 +3235,33 @@
         "rejected": [
           "E04"
         ],
+        "scores": {},
         "correct": false,
-        "seconds": 0.63,
+        "seconds": 0.72,
+        "llm_calls": 1
+      },
+      "oracle+check": {
+        "question": "R7's grasp failed when it stopped at the edge of its allowed reach. What was recorded?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "edge allowed reach boundary"
+        },
+        "status": "answered",
+        "episode": "E04",
+        "answer": "",
+        "citations": [
+          "E04/obs-2"
+        ],
+        "candidates": [
+          "E04"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 1.73,
         "llm_calls": 1
       },
       "llm": {
@@ -2328,6 +3285,7 @@
           "E03"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.04,
         "llm_calls": 0
@@ -2355,12 +3313,39 @@
         "rejected": [
           "E04"
         ],
+        "scores": {},
         "correct": false,
-        "seconds": 3.32,
+        "seconds": 3.48,
         "llm_calls": 3
+      },
+      "llm+check": {
+        "question": "R7's grasp failed when it stopped at the edge of its allowed reach. What was recorded?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "at the edge of its allowed reach"
+        },
+        "status": "answered",
+        "episode": "E04",
+        "answer": "At 2027-01-10T09:35:00Z, robot R7's grasp failed (E04/obs-1). The safety supervisor logged a workspace limit and halted motion before contact (E04/obs-2).",
+        "citations": [
+          "E04/obs-1",
+          "E04/obs-2"
+        ],
+        "candidates": [
+          "E04",
+          "E03"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 3.66,
+        "llm_calls": 2
       }
     },
-    "total_calls": 5
+    "total_calls": 8
   },
   {
     "id": "Q19",
@@ -2388,7 +3373,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 0.91,
+    "parse_seconds": 0.93,
     "runs": {
       "oracle": {
         "question": "Why did robot R2 fail its grasp with a gripper encoder timeout?",
@@ -2405,6 +3390,7 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2424,6 +3410,27 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 0.0,
+        "llm_calls": 0
+      },
+      "oracle+check": {
+        "question": "Why did robot R2 fail its grasp with a gripper encoder timeout?",
+        "parsed": {
+          "subject": "UNKNOWN",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "gripper encoder timeout"
+        },
+        "status": "unknown_entity",
+        "episode": null,
+        "answer": "The memory has no record of that robot or activity.",
+        "citations": [],
+        "candidates": [],
+        "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2443,6 +3450,7 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2462,6 +3470,27 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 0.0,
+        "llm_calls": 0
+      },
+      "llm+check": {
+        "question": "Why did robot R2 fail its grasp with a gripper encoder timeout?",
+        "parsed": {
+          "subject": "UNKNOWN",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "gripper encoder timeout"
+        },
+        "status": "unknown_entity",
+        "episode": null,
+        "answer": "The memory has no record of that robot or activity.",
+        "citations": [],
+        "candidates": [],
+        "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2512,8 +3541,9 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.04,
+        "seconds": 0.07,
         "llm_calls": 0
       },
       "oracle+verify": {
@@ -2531,8 +3561,29 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.04,
+        "seconds": 0.05,
+        "llm_calls": 0
+      },
+      "oracle+check": {
+        "question": "How did R9 successfully navigate to the loading corridor waypoint?",
+        "parsed": {
+          "subject": "R9",
+          "action": "navigate",
+          "outcome": "success",
+          "before": null,
+          "text": "loading corridor waypoint"
+        },
+        "status": "abstained",
+        "episode": null,
+        "answer": "No recorded episode supports this question.",
+        "citations": [],
+        "candidates": [],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 0.05,
         "llm_calls": 0
       },
       "llm": {
@@ -2550,8 +3601,9 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.04,
+        "seconds": 0.06,
         "llm_calls": 0
       },
       "llm+verify": {
@@ -2569,8 +3621,29 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.04,
+        "seconds": 0.06,
+        "llm_calls": 0
+      },
+      "llm+check": {
+        "question": "How did R9 successfully navigate to the loading corridor waypoint?",
+        "parsed": {
+          "subject": "R9",
+          "action": "navigate",
+          "outcome": "success",
+          "before": null,
+          "text": "to the loading corridor waypoint"
+        },
+        "status": "abstained",
+        "episode": null,
+        "answer": "No recorded episode supports this question.",
+        "citations": [],
+        "candidates": [],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 0.05,
         "llm_calls": 0
       }
     },
@@ -2602,7 +3675,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 0.87,
+    "parse_seconds": 0.91,
     "runs": {
       "oracle": {
         "question": "When did R7 last successfully place an item?",
@@ -2619,6 +3692,7 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2638,6 +3712,27 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 0.0,
+        "llm_calls": 0
+      },
+      "oracle+check": {
+        "question": "When did R7 last successfully place an item?",
+        "parsed": {
+          "subject": "R7",
+          "action": "place",
+          "outcome": "success",
+          "before": null,
+          "text": ""
+        },
+        "status": "abstained",
+        "episode": null,
+        "answer": "No recorded episode supports this question.",
+        "citations": [],
+        "candidates": [],
+        "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2657,6 +3752,7 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2676,6 +3772,27 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 0.0,
+        "llm_calls": 0
+      },
+      "llm+check": {
+        "question": "When did R7 last successfully place an item?",
+        "parsed": {
+          "subject": "R7",
+          "action": "place",
+          "outcome": "success",
+          "before": null,
+          "text": ""
+        },
+        "status": "abstained",
+        "episode": null,
+        "answer": "No recorded episode supports this question.",
+        "citations": [],
+        "candidates": [],
+        "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2709,7 +3826,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 1.21,
+    "parse_seconds": 1.23,
     "runs": {
       "oracle": {
         "question": "Did R7 have a failed grasp before 09:00 UTC?",
@@ -2726,6 +3843,7 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2745,6 +3863,27 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 0.0,
+        "llm_calls": 0
+      },
+      "oracle+check": {
+        "question": "Did R7 have a failed grasp before 09:00 UTC?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": "2027-01-10T09:00:00Z",
+          "text": ""
+        },
+        "status": "abstained",
+        "episode": null,
+        "answer": "No recorded episode supports this question.",
+        "citations": [],
+        "candidates": [],
+        "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2764,6 +3903,7 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2783,6 +3923,27 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 0.0,
+        "llm_calls": 0
+      },
+      "llm+check": {
+        "question": "Did R7 have a failed grasp before 09:00 UTC?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": "2027-01-10T09:00:00Z",
+          "text": ""
+        },
+        "status": "abstained",
+        "episode": null,
+        "answer": "No recorded episode supports this question.",
+        "citations": [],
+        "candidates": [],
+        "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2816,7 +3977,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 1.03,
+    "parse_seconds": 1.01,
     "runs": {
       "oracle": {
         "question": "Why did R7's drilling operation fail at the contact limit?",
@@ -2833,6 +3994,7 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2852,6 +4014,27 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 0.0,
+        "llm_calls": 0
+      },
+      "oracle+check": {
+        "question": "Why did R7's drilling operation fail at the contact limit?",
+        "parsed": {
+          "subject": "R7",
+          "action": "UNKNOWN",
+          "outcome": "failed",
+          "before": null,
+          "text": "contact limit"
+        },
+        "status": "unknown_entity",
+        "episode": null,
+        "answer": "The memory has no record of that robot or activity.",
+        "citations": [],
+        "candidates": [],
+        "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2871,6 +4054,7 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2890,6 +4074,27 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 0.0,
+        "llm_calls": 0
+      },
+      "llm+check": {
+        "question": "Why did R7's drilling operation fail at the contact limit?",
+        "parsed": {
+          "subject": "R7",
+          "action": "UNKNOWN",
+          "outcome": "failed",
+          "before": null,
+          "text": "drilling operation at the contact limit"
+        },
+        "status": "unknown_entity",
+        "episode": null,
+        "answer": "The memory has no record of that robot or activity.",
+        "citations": [],
+        "candidates": [],
+        "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2923,7 +4128,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 1.22,
+    "parse_seconds": 1.2,
     "runs": {
       "oracle": {
         "question": "Did R8 fail any navigation before 10:30 UTC?",
@@ -2940,6 +4145,7 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2959,6 +4165,27 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 0.0,
+        "llm_calls": 0
+      },
+      "oracle+check": {
+        "question": "Did R8 fail any navigation before 10:30 UTC?",
+        "parsed": {
+          "subject": "R8",
+          "action": "navigate",
+          "outcome": "failed",
+          "before": "2027-01-10T10:30:00Z",
+          "text": ""
+        },
+        "status": "abstained",
+        "episode": null,
+        "answer": "No recorded episode supports this question.",
+        "citations": [],
+        "candidates": [],
+        "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2978,6 +4205,7 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -2997,6 +4225,27 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 0.0,
+        "llm_calls": 0
+      },
+      "llm+check": {
+        "question": "Did R8 fail any navigation before 10:30 UTC?",
+        "parsed": {
+          "subject": "R8",
+          "action": "navigate",
+          "outcome": "failed",
+          "before": "2027-01-10T10:30:00Z",
+          "text": ""
+        },
+        "status": "abstained",
+        "episode": null,
+        "answer": "No recorded episode supports this question.",
+        "citations": [],
+        "candidates": [],
+        "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.0,
         "llm_calls": 0
@@ -3056,8 +4305,9 @@
           "E01"
         ],
         "rejected": [],
+        "scores": {},
         "correct": false,
-        "seconds": 0.05,
+        "seconds": 0.06,
         "llm_calls": 0
       },
       "oracle+verify": {
@@ -3083,9 +4333,38 @@
           "E03",
           "E01"
         ],
+        "scores": {},
         "correct": false,
-        "seconds": 1.88,
+        "seconds": 1.96,
         "llm_calls": 3
+      },
+      "oracle+check": {
+        "question": "Why did R7's grasp fail when the item was squeezed out of the fingers while raising it?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "item squeezed out of the fingers while raising it"
+        },
+        "status": "answered",
+        "episode": "E03",
+        "answer": "",
+        "citations": [
+          "E03/obs-2"
+        ],
+        "candidates": [
+          "E04",
+          "E03",
+          "E01"
+        ],
+        "rejected": [
+          "E04"
+        ],
+        "scores": {},
+        "correct": true,
+        "seconds": 3.12,
+        "llm_calls": 2
       },
       "llm": {
         "question": "Why did R7's grasp fail when the item was squeezed out of the fingers while raising it?",
@@ -3109,8 +4388,9 @@
           "E03"
         ],
         "rejected": [],
+        "scores": {},
         "correct": false,
-        "seconds": 0.04,
+        "seconds": 0.05,
         "llm_calls": 0
       },
       "llm+verify": {
@@ -3136,12 +4416,42 @@
           "E01",
           "E03"
         ],
+        "scores": {},
         "correct": false,
-        "seconds": 1.86,
+        "seconds": 1.9,
         "llm_calls": 3
+      },
+      "llm+check": {
+        "question": "Why did R7's grasp fail when the item was squeezed out of the fingers while raising it?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "item was squeezed out of the fingers while raising it"
+        },
+        "status": "answered",
+        "episode": "E03",
+        "answer": "At 2027-01-10T09:20:00Z, the robot R7's grasp failed (E03/obs-2). Tactile sensors reported decreasing contact force, and the foam block slipped during lift (E03/obs-2).",
+        "citations": [
+          "E03/obs-2"
+        ],
+        "candidates": [
+          "E04",
+          "E01",
+          "E03"
+        ],
+        "rejected": [
+          "E04",
+          "E01"
+        ],
+        "scores": {},
+        "correct": true,
+        "seconds": 6.28,
+        "llm_calls": 4
       }
     },
-    "total_calls": 7
+    "total_calls": 13
   },
   {
     "id": "Q26",
@@ -3193,8 +4503,9 @@
           "E07"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.04,
+        "seconds": 0.05,
         "llm_calls": 0
       },
       "oracle+verify": {
@@ -3216,8 +4527,33 @@
           "E07"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.88,
+        "seconds": 0.9,
+        "llm_calls": 1
+      },
+      "oracle+check": {
+        "question": "R7's navigation failed. Did its range sensor freeze and the platform halt?",
+        "parsed": {
+          "subject": "R7",
+          "action": "navigate",
+          "outcome": "failed",
+          "before": null,
+          "text": "range sensor froze and the platform halted"
+        },
+        "status": "answered",
+        "episode": "E07",
+        "answer": "",
+        "citations": [
+          "E07/obs-2"
+        ],
+        "candidates": [
+          "E07"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 1.86,
         "llm_calls": 1
       },
       "llm": {
@@ -3240,8 +4576,9 @@
           "E07"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.04,
+        "seconds": 0.05,
         "llm_calls": 0
       },
       "llm+verify": {
@@ -3263,12 +4600,37 @@
           "E07"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 2.66,
+        "seconds": 2.65,
+        "llm_calls": 2
+      },
+      "llm+check": {
+        "question": "R7's navigation failed. Did its range sensor freeze and the platform halt?",
+        "parsed": {
+          "subject": "R7",
+          "action": "navigate",
+          "outcome": "failed",
+          "before": null,
+          "text": "range sensor freeze and the platform halt"
+        },
+        "status": "answered",
+        "episode": "E07",
+        "answer": "The lidar scan stalled at 2027-01-10T09:45:00Z. The navigation controller stopped the base at 2027-01-10T09:45:00Z. (E07/obs-2)",
+        "citations": [
+          "E07/obs-2"
+        ],
+        "candidates": [
+          "E07"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 3.59,
         "llm_calls": 2
       }
     },
-    "total_calls": 4
+    "total_calls": 7
   },
   {
     "id": "Q27",
@@ -3298,7 +4660,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 0.98,
+    "parse_seconds": 1.04,
     "runs": {
       "oracle": {
         "question": "Why did R9's grasp fail? Was it fooled by a shiny material confusing the range measurement?",
@@ -3320,8 +4682,9 @@
           "E11"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.04,
+        "seconds": 0.05,
         "llm_calls": 0
       },
       "oracle+verify": {
@@ -3343,8 +4706,33 @@
           "E11"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.85,
+        "seconds": 0.92,
+        "llm_calls": 1
+      },
+      "oracle+check": {
+        "question": "Why did R9's grasp fail? Was it fooled by a shiny material confusing the range measurement?",
+        "parsed": {
+          "subject": "R9",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "shiny material fooled the range measurement"
+        },
+        "status": "answered",
+        "episode": "E11",
+        "answer": "",
+        "citations": [
+          "E11/obs-2"
+        ],
+        "candidates": [
+          "E11"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 1.81,
         "llm_calls": 1
       },
       "llm": {
@@ -3367,6 +4755,7 @@
           "E11"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.05,
         "llm_calls": 0
@@ -3391,12 +4780,38 @@
           "E11"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 2.85,
+        "seconds": 2.86,
+        "llm_calls": 2
+      },
+      "llm+check": {
+        "question": "Why did R9's grasp fail? Was it fooled by a shiny material confusing the range measurement?",
+        "parsed": {
+          "subject": "R9",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "shiny material confusing the range measurement"
+        },
+        "status": "answered",
+        "episode": "E11",
+        "answer": "At 2027-01-10T10:15:00Z, robot R9's grasp failed (E11/obs-1). The depth estimate jumped at the reflective surface (E11/obs-2). The observations do not state why the grasp failed.",
+        "citations": [
+          "E11/obs-1",
+          "E11/obs-2"
+        ],
+        "candidates": [
+          "E11"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 3.7,
         "llm_calls": 2
       }
     },
-    "total_calls": 4
+    "total_calls": 7
   },
   {
     "id": "Q28",
@@ -3426,7 +4841,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 1.0,
+    "parse_seconds": 1.02,
     "runs": {
       "oracle": {
         "question": "Why did R8's grasp fail when the hand position sensor stopped responding?",
@@ -3448,8 +4863,9 @@
           "E05"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
-        "seconds": 0.04,
+        "seconds": 0.05,
         "llm_calls": 0
       },
       "oracle+verify": {
@@ -3471,8 +4887,34 @@
         "rejected": [
           "E05"
         ],
+        "scores": {},
         "correct": false,
-        "seconds": 0.64,
+        "seconds": 0.68,
+        "llm_calls": 1
+      },
+      "oracle+check": {
+        "question": "Why did R8's grasp fail when the hand position sensor stopped responding?",
+        "parsed": {
+          "subject": "R8",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "hand position sensor stopped responding"
+        },
+        "status": "answered",
+        "episode": "E05",
+        "answer": "",
+        "citations": [
+          "E05/obs-1",
+          "E05/obs-2"
+        ],
+        "candidates": [
+          "E05"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 1.96,
         "llm_calls": 1
       },
       "llm": {
@@ -3495,6 +4937,7 @@
           "E05"
         ],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.05,
         "llm_calls": 0
@@ -3518,12 +4961,38 @@
         "rejected": [
           "E05"
         ],
+        "scores": {},
         "correct": false,
-        "seconds": 0.61,
+        "seconds": 0.62,
         "llm_calls": 1
+      },
+      "llm+check": {
+        "question": "Why did R8's grasp fail when the hand position sensor stopped responding?",
+        "parsed": {
+          "subject": "R8",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "hand position sensor stopped responding"
+        },
+        "status": "answered",
+        "episode": "E05",
+        "answer": "At 2027-01-10T09:25:00Z, robot R8's grasp failed (E05/obs-1). An encoder timeout and intermittent encoder feedback were logged at the gripper (E05/obs-1). A second encoder timeout ended the approach to the blue tray (E05/obs-2).",
+        "citations": [
+          "E05/obs-1",
+          "E05/obs-2"
+        ],
+        "candidates": [
+          "E05"
+        ],
+        "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 4.16,
+        "llm_calls": 2
       }
     },
-    "total_calls": 3
+    "total_calls": 6
   },
   {
     "id": "Q29",
@@ -3551,7 +5020,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 1.06,
+    "parse_seconds": 1.01,
     "runs": {
       "oracle": {
         "question": "Why did R7's grasp fail when the battery voltage dropped and the robot shut down?",
@@ -3575,6 +5044,7 @@
           "E04"
         ],
         "rejected": [],
+        "scores": {},
         "correct": false,
         "seconds": 0.05,
         "llm_calls": 0
@@ -3602,9 +5072,38 @@
         "rejected": [
           "E03"
         ],
+        "scores": {},
         "correct": false,
-        "seconds": 1.47,
+        "seconds": 1.45,
         "llm_calls": 2
+      },
+      "oracle+check": {
+        "question": "Why did R7's grasp fail when the battery voltage dropped and the robot shut down?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "battery voltage dropped and the robot shut down"
+        },
+        "status": "abstained",
+        "episode": null,
+        "answer": "No recorded episode supports this question.",
+        "citations": [],
+        "candidates": [
+          "E03",
+          "E01",
+          "E04"
+        ],
+        "rejected": [
+          "E03",
+          "E01",
+          "E04"
+        ],
+        "scores": {},
+        "correct": true,
+        "seconds": 4.54,
+        "llm_calls": 3
       },
       "llm": {
         "question": "Why did R7's grasp fail when the battery voltage dropped and the robot shut down?",
@@ -3628,8 +5127,9 @@
           "E04"
         ],
         "rejected": [],
+        "scores": {},
         "correct": false,
-        "seconds": 0.07,
+        "seconds": 0.04,
         "llm_calls": 0
       },
       "llm+verify": {
@@ -3657,12 +5157,41 @@
         "rejected": [
           "E03"
         ],
+        "scores": {},
         "correct": false,
-        "seconds": 4.1,
+        "seconds": 4.19,
+        "llm_calls": 3
+      },
+      "llm+check": {
+        "question": "Why did R7's grasp fail when the battery voltage dropped and the robot shut down?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "battery voltage dropped and the robot shut down"
+        },
+        "status": "abstained",
+        "episode": null,
+        "answer": "No recorded episode supports this question.",
+        "citations": [],
+        "candidates": [
+          "E03",
+          "E01",
+          "E04"
+        ],
+        "rejected": [
+          "E03",
+          "E01",
+          "E04"
+        ],
+        "scores": {},
+        "correct": true,
+        "seconds": 4.59,
         "llm_calls": 3
       }
     },
-    "total_calls": 6
+    "total_calls": 12
   },
   {
     "id": "Q30",
@@ -3690,7 +5219,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 1.02,
+    "parse_seconds": 0.98,
     "runs": {
       "oracle": {
         "question": "Why did R9's grasp fail after the gripper finger broke off?",
@@ -3712,8 +5241,9 @@
           "E11"
         ],
         "rejected": [],
+        "scores": {},
         "correct": false,
-        "seconds": 0.06,
+        "seconds": 0.04,
         "llm_calls": 0
       },
       "oracle+verify": {
@@ -3735,8 +5265,33 @@
         "rejected": [
           "E11"
         ],
+        "scores": {},
         "correct": true,
-        "seconds": 0.69,
+        "seconds": 0.63,
+        "llm_calls": 1
+      },
+      "oracle+check": {
+        "question": "Why did R9's grasp fail after the gripper finger broke off?",
+        "parsed": {
+          "subject": "R9",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "the gripper finger broke off"
+        },
+        "status": "abstained",
+        "episode": null,
+        "answer": "No recorded episode supports this question.",
+        "citations": [],
+        "candidates": [
+          "E11"
+        ],
+        "rejected": [
+          "E11"
+        ],
+        "scores": {},
+        "correct": true,
+        "seconds": 1.3,
         "llm_calls": 1
       },
       "llm": {
@@ -3759,8 +5314,9 @@
           "E11"
         ],
         "rejected": [],
+        "scores": {},
         "correct": false,
-        "seconds": 0.06,
+        "seconds": 0.04,
         "llm_calls": 0
       },
       "llm+verify": {
@@ -3782,12 +5338,37 @@
         "rejected": [
           "E11"
         ],
+        "scores": {},
         "correct": true,
-        "seconds": 0.62,
+        "seconds": 0.6,
+        "llm_calls": 1
+      },
+      "llm+check": {
+        "question": "Why did R9's grasp fail after the gripper finger broke off?",
+        "parsed": {
+          "subject": "R9",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "gripper finger broke off"
+        },
+        "status": "abstained",
+        "episode": null,
+        "answer": "No recorded episode supports this question.",
+        "citations": [],
+        "candidates": [
+          "E11"
+        ],
+        "rejected": [
+          "E11"
+        ],
+        "scores": {},
+        "correct": true,
+        "seconds": 1.27,
         "llm_calls": 1
       }
     },
-    "total_calls": 3
+    "total_calls": 5
   },
   {
     "id": "Q31",
@@ -3815,7 +5396,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 1.01,
+    "parse_seconds": 0.99,
     "runs": {
       "oracle": {
         "question": "R8's navigation failed. Was it because the wheel motor overheated?",
@@ -3837,6 +5418,7 @@
           "E13"
         ],
         "rejected": [],
+        "scores": {},
         "correct": false,
         "seconds": 0.04,
         "llm_calls": 0
@@ -3860,8 +5442,33 @@
         "rejected": [
           "E13"
         ],
+        "scores": {},
         "correct": true,
-        "seconds": 0.64,
+        "seconds": 0.66,
+        "llm_calls": 1
+      },
+      "oracle+check": {
+        "question": "R8's navigation failed. Was it because the wheel motor overheated?",
+        "parsed": {
+          "subject": "R8",
+          "action": "navigate",
+          "outcome": "failed",
+          "before": null,
+          "text": "wheel motor overheated"
+        },
+        "status": "abstained",
+        "episode": null,
+        "answer": "No recorded episode supports this question.",
+        "citations": [],
+        "candidates": [
+          "E13"
+        ],
+        "rejected": [
+          "E13"
+        ],
+        "scores": {},
+        "correct": true,
+        "seconds": 1.61,
         "llm_calls": 1
       },
       "llm": {
@@ -3884,8 +5491,9 @@
           "E13"
         ],
         "rejected": [],
+        "scores": {},
         "correct": false,
-        "seconds": 0.05,
+        "seconds": 0.04,
         "llm_calls": 0
       },
       "llm+verify": {
@@ -3907,12 +5515,37 @@
         "rejected": [
           "E13"
         ],
+        "scores": {},
         "correct": true,
-        "seconds": 0.59,
+        "seconds": 0.61,
+        "llm_calls": 1
+      },
+      "llm+check": {
+        "question": "R8's navigation failed. Was it because the wheel motor overheated?",
+        "parsed": {
+          "subject": "R8",
+          "action": "navigate",
+          "outcome": "failed",
+          "before": null,
+          "text": "wheel motor overheated"
+        },
+        "status": "abstained",
+        "episode": null,
+        "answer": "No recorded episode supports this question.",
+        "citations": [],
+        "candidates": [
+          "E13"
+        ],
+        "rejected": [
+          "E13"
+        ],
+        "scores": {},
+        "correct": true,
+        "seconds": 1.6,
         "llm_calls": 1
       }
     },
-    "total_calls": 3
+    "total_calls": 5
   },
   {
     "id": "Q32",
@@ -3963,8 +5596,9 @@
           "E01"
         ],
         "rejected": [],
+        "scores": {},
         "correct": false,
-        "seconds": 0.04,
+        "seconds": 0.05,
         "llm_calls": 0
       },
       "oracle+verify": {
@@ -3986,8 +5620,33 @@
         "rejected": [
           "E01"
         ],
+        "scores": {},
         "correct": true,
-        "seconds": 0.65,
+        "seconds": 0.63,
+        "llm_calls": 1
+      },
+      "oracle+check": {
+        "question": "Did R7's grasp fail because the network connection to the operator was lost?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "network connection to the operator was lost"
+        },
+        "status": "abstained",
+        "episode": null,
+        "answer": "No recorded episode supports this question.",
+        "citations": [],
+        "candidates": [
+          "E01"
+        ],
+        "rejected": [
+          "E01"
+        ],
+        "scores": {},
+        "correct": true,
+        "seconds": 1.44,
         "llm_calls": 1
       },
       "llm": {
@@ -4011,8 +5670,9 @@
           "E01"
         ],
         "rejected": [],
+        "scores": {},
         "correct": false,
-        "seconds": 0.05,
+        "seconds": 0.04,
         "llm_calls": 0
       },
       "llm+verify": {
@@ -4034,12 +5694,37 @@
         "rejected": [
           "E01"
         ],
+        "scores": {},
         "correct": true,
-        "seconds": 0.64,
+        "seconds": 0.6,
+        "llm_calls": 1
+      },
+      "llm+check": {
+        "question": "Did R7's grasp fail because the network connection to the operator was lost?",
+        "parsed": {
+          "subject": "R7",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "network connection to the operator was lost"
+        },
+        "status": "abstained",
+        "episode": null,
+        "answer": "No recorded episode supports this question.",
+        "citations": [],
+        "candidates": [
+          "E01"
+        ],
+        "rejected": [
+          "E01"
+        ],
+        "scores": {},
+        "correct": true,
+        "seconds": 1.35,
         "llm_calls": 1
       }
     },
-    "total_calls": 3
+    "total_calls": 5
   },
   {
     "id": "Q33",
@@ -4067,7 +5752,7 @@
       "before": true,
       "has_text": true
     },
-    "parse_seconds": 0.96,
+    "parse_seconds": 1.0,
     "runs": {
       "oracle": {
         "question": "R8 failed a grasp. Did it drop the object because the vacuum seal leaked?",
@@ -4089,6 +5774,7 @@
           "E05"
         ],
         "rejected": [],
+        "scores": {},
         "correct": false,
         "seconds": 0.04,
         "llm_calls": 0
@@ -4112,8 +5798,33 @@
         "rejected": [
           "E05"
         ],
+        "scores": {},
         "correct": true,
-        "seconds": 0.65,
+        "seconds": 0.63,
+        "llm_calls": 1
+      },
+      "oracle+check": {
+        "question": "R8 failed a grasp. Did it drop the object because the vacuum seal leaked?",
+        "parsed": {
+          "subject": "R8",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "the object was dropped because the vacuum seal leaked"
+        },
+        "status": "abstained",
+        "episode": null,
+        "answer": "No recorded episode supports this question.",
+        "citations": [],
+        "candidates": [
+          "E05"
+        ],
+        "rejected": [
+          "E05"
+        ],
+        "scores": {},
+        "correct": true,
+        "seconds": 1.4,
         "llm_calls": 1
       },
       "llm": {
@@ -4131,6 +5842,7 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.05,
         "llm_calls": 0
@@ -4150,11 +5862,32 @@
         "citations": [],
         "candidates": [],
         "rejected": [],
+        "scores": {},
+        "correct": true,
+        "seconds": 0.04,
+        "llm_calls": 0
+      },
+      "llm+check": {
+        "question": "R8 failed a grasp. Did it drop the object because the vacuum seal leaked?",
+        "parsed": {
+          "subject": "R8",
+          "action": "grasp",
+          "outcome": "failed",
+          "before": null,
+          "text": "vacuum seal leaked"
+        },
+        "status": "abstained",
+        "episode": null,
+        "answer": "No recorded episode supports this question.",
+        "citations": [],
+        "candidates": [],
+        "rejected": [],
+        "scores": {},
         "correct": true,
         "seconds": 0.04,
         "llm_calls": 0
       }
     },
-    "total_calls": 2
+    "total_calls": 3
   }
 ]

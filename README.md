@@ -82,36 +82,55 @@ Every LLM call uses JSON-schema constrained decoding, so the model can only retu
 llama-server -m Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf --alias local -c 8192 -ngl 999 --jinja --reasoning-budget 0 --port 8080
 python ask.py "Why did R7's grasp fail with a gripper encoder timeout near the blue tray?"
 python nl_benchmark.py --model-label "Nemotron-3.5-Bolt-E4B Q4_K_M"   # writes NL_BENCHMARK.md
+python verifier_benchmark.py --split dev    # compare verifier designs, fix the choice
+python verifier_benchmark.py --split test   # run once on held-out fault types
+python verifier_benchmark.py --report       # writes VERIFIER_BENCHMARK.md
 ```
 
 `--reasoning-budget 0` matters: without it the model sometimes spends its token budget on hidden reasoning and returns no JSON. The client also retries once with a larger budget.
 
-**Results** on the 33 fixture questions (full report in `NL_BENCHMARK.md`):
+### Making a 4B model a reliable evidence checker
 
-| Group | Gold fields, no check | Gold fields + LLM check | LLM-parsed, no check | **Full system** |
+The first evidence check asked the model one question ("does this record support the question?") and it answered `supported: true/false` in its first output token. It matched on vague similarity: "battery voltage dropped and the robot shut down" was accepted for "a jaw encoder stopped reporting". To improve it without a bigger model, five designs were compared on a **separate labelled dataset** (`verifier_data.json`, built by `make_verifier_data.py`): 24 fault types split by type into dev and test halves, 144 question–record pairs each, where every question is paired with its true record, two deliberately similar "near" faults and one random fault.
+
+| Design (see `verifier.py`) | Dev: wrong record accepted | **Test: true record accepted** | **Test: wrong record accepted** | Test: selection accuracy |
 | --- | ---: | ---: | ---: | ---: |
-| Identity | 8/8 | 8/8 | 8/8 | 8/8 |
-| Time and outcome | 8/8 | 8/8 | 8/8 | 8/8 |
-| Sparse wording | 2/2 | 1/2 | 1/2 | 1/2 |
-| Missing evidence | 6/6 | 6/6 | 6/6 | 6/6 |
-| Paraphrase | 3/4 | 2/4 | 3/4 | 2/4 |
-| Unrecorded symptom | 0/5 | 4/5 | 1/5 | 4/5 |
-| **All** | 27/33 | 29/33 | 27/33 | **29/33** |
+| baseline: decide immediately | 25/108 | 25/36 | 30/108 | 0.58 |
+| compare: describe both events, then decide | 35/108 | 27/36 | 38/108 | 0.54 |
+| claims: link each symptom to a line or "none" | 34/108 | 34/36 | 40/108 | 0.60 |
+| glossary: compare + definitions of terms in the record | 19/108 | 28/36 | 13/108 | 0.72 |
+| **fewshot: compare + four worked examples** | **2/108** | **32/36** | **0/108** | **0.94** |
 
-Median 2.9 s per question (parse + verify + answer), about 2.3 LLM calls.
+Selection accuracy is how `ask.py` uses the checker: for each question, pick the true record from three candidates, or abstain when it is not among them. The design was chosen on dev by a rule fixed beforehand (best dev selection accuracy) and then run once on the 12 held-out fault types. Full tables, including confidence-threshold policies and two combined designs, are in `VERIFIER_BENCHMARK.md`.
 
 What it shows:
 
-- **Parsing is reliable here.** After two prompt fixes, all 33 questions parse to the gold fields, including the UTC+01:00 cutoff and the two unknown entities. The first run scored 30/33: the model put "latest" into the symptom text twice and converted a time zone but kept the old offset. The fixes (a prompt rule and a code guard that drops recency-only words) were made on these same questions, so 33/33 is optimistic.
-- **The LLM check addresses the weakness the retrieval benchmark found.** On symptoms that were never recorded it abstains in 4/5 cases, against 0–1/5 without it.
-- **It is not a reliable judge at 4B.** It rejected two true paraphrases (Q25, Q28) and, in two cases (Q18, Q29), rejected the right record or approved an unrelated one ("battery shut down" accepted for an operator reset). Net gain: +2 questions. A stronger verifier or a better-calibrated decision is the next step.
-- The "gold fields, no check" column differs from the retrieval benchmark above because `ask.py` uses a looser dense threshold (0.50) and accepts any of 3 candidates, leaving the filtering to the LLM check.
+- **Worked examples matter far more than prompt structure for a 4B model.** Four short examples, two of them "shares the words *shut down* / *contact*, but is a different fault", cut wrong acceptances from 30/108 to 0/108 on fault types the examples never mention, while accepting more true records (32 vs 25 of 36).
+- **Structure alone did not help.** Asking the model to describe both events before deciding looked best on a 16-pair probe built from the fixture, but was worse than the baseline on the larger set. Without the separate dataset, the wrong design would have been chosen.
+- **Domain definitions help partly.** Looking up technical terms in a small component glossary (a stand-in for semantic memory) halved wrong acceptances, but recall stayed low.
+- Token log-probabilities give a confidence for each verdict. Taking the most confident candidate above a tuned threshold did not beat "first accepted" for the few-shot design, so the simpler policy is used.
+
+**End to end on the 33 fixture questions** (full report in `NL_BENCHMARK.md`):
+
+| Group | Gold fields, no check | LLM-parsed, original check | **LLM-parsed, few-shot check (current)** |
+| --- | ---: | ---: | ---: |
+| Identity | 8/8 | 8/8 | 8/8 |
+| Time and outcome | 8/8 | 8/8 | 8/8 |
+| Sparse wording | 2/2 | 1/2 | 2/2 |
+| Missing evidence | 6/6 | 6/6 | 6/6 |
+| Paraphrase | 3/4 | 2/4 | 4/4 |
+| Unrecorded symptom | 0/5 | 4/5 | 5/5 |
+| **All** | 27/33 | 29/33 | **33/33** |
+
+Median 3.7 s per question (parse + retrieve + verify + answer), about 2.4 LLM calls.
+
+Read the 33/33 with care. The parsing prompt was fixed on these same questions (the first run parsed 30/33: "latest" was put into the symptom text twice, and a time zone was converted but kept the old offset). Two of the four worked examples (an item slipping out of the gripper; "did the battery run out?") resemble fixture questions Q25 and Q29. The held-out verifier split above is the cleaner measurement. All data is synthetic and written by the same author as the labels.
 
 ## Roadmap: towards episodic and semantic long-term memory
 
 The goal is a memory that a robot can query to find the right past experience, for example to understand why an action failed, and explain it in natural language with verifiable evidence.
 
-1. **Better evidence verification.** The local LLM check helps but is unreliable at 4B (see above). Compare larger local models, an NLI model, and line-by-line verification, and calibrate when to abstain.
+1. **Evidence verification on real data.** The few-shot check works on constructed cases (0/108 wrong acceptances on held-out fault types). Next: independently written questions and labels, real robot logs, a comparison with other local models, and a semantic-memory glossary built from the component knowledge graph rather than by hand.
 2. **Realistic robot data.** Generate simulated manipulation and navigation logs with injected faults (slip, encoder dropout, collision, workspace limit) so the true cause is known. Add an adapter for the public REFLECT/RoboFail failure dataset.
 3. **Memory schema modelled on robot memory systems.** Organise snapshots as memory → segment → entity → timestamped snapshot, with a time-indexed store and a C++ core with Python bindings.
 4. **Semantic memory and consolidation.** Link episodes to a knowledge graph of objects, skills and components (built with the ontology pipeline from the CognifyEV GraphRAG project). Consolidate repeated episodes into semantic facts and forget low-value detail under a memory budget.
@@ -132,6 +151,10 @@ The goal is a memory that a robot can query to find the right past experience, f
 | `ask.py` | Natural-language pipeline: parse, retrieve, verify, answer with checked citations |
 | `nl_benchmark.py` | Benchmarks the pipeline on the 33 fixture questions; writes `NL_BENCHMARK.md` and `nl_results.json` |
 | `test_ask.py` | Offline tests of the pipeline with a scripted LLM |
+| `verifier.py` | Evidence-verifier designs (baseline, compare, claims, glossary, few-shot) and confidence from token log-probabilities |
+| `make_verifier_data.py`, `verifier_data.json` | Separate labelled verifier dataset: 24 fault types split into dev and test |
+| `verifier_benchmark.py` | Runs the designs (`--split dev`, then `--split test`), caches verdicts in `verifier_runs.json`, writes `VERIFIER_BENCHMARK.md` (`--report`) |
+| `test_verifier.py` | Offline tests of confidence extraction, claim rules, glossary lookup and selection policies |
 | `build_demo.py` and `demo_template.html` | Regenerate the browser demo and benchmark with `python build_demo.py` |
 
 ## License

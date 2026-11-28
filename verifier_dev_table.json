@@ -1,0 +1,281 @@
+{
+ "baseline": {
+  "pairs": {
+   "true_accept": [
+    27,
+    36
+   ],
+   "wrong_accept": [
+    25,
+    108
+   ],
+   "near_accept": [
+    14,
+    72
+   ],
+   "random_accept": [
+    11,
+    36
+   ],
+   "balanced_accuracy": 0.759
+  },
+  "first": {
+   "present": [
+    25,
+    36
+   ],
+   "absent": [
+    17,
+    36
+   ],
+   "accuracy": 0.583
+  },
+  "mean_seconds": 0.68
+ },
+ "compare": {
+  "pairs": {
+   "true_accept": [
+    32,
+    36
+   ],
+   "wrong_accept": [
+    35,
+    108
+   ],
+   "near_accept": [
+    20,
+    72
+   ],
+   "random_accept": [
+    15,
+    36
+   ],
+   "balanced_accuracy": 0.782
+  },
+  "first": {
+   "present": [
+    25,
+    36
+   ],
+   "absent": [
+    17,
+    36
+   ],
+   "accuracy": 0.583
+  },
+  "threshold": 0.7,
+  "best": {
+   "present": [
+    26,
+    36
+   ],
+   "absent": [
+    22,
+    36
+   ],
+   "accuracy": 0.667
+  },
+  "mean_seconds": 1.4
+ },
+ "claims": {
+  "pairs": {
+   "true_accept": [
+    35,
+    36
+   ],
+   "wrong_accept": [
+    34,
+    108
+   ],
+   "near_accept": [
+    22,
+    72
+   ],
+   "random_accept": [
+    12,
+    36
+   ],
+   "balanced_accuracy": 0.829
+  },
+  "first": {
+   "present": [
+    25,
+    36
+   ],
+   "absent": [
+    18,
+    36
+   ],
+   "accuracy": 0.597
+  },
+  "mean_seconds": 1.4
+ },
+ "glossary": {
+  "pairs": {
+   "true_accept": [
+    27,
+    36
+   ],
+   "wrong_accept": [
+    19,
+    108
+   ],
+   "near_accept": [
+    11,
+    72
+   ],
+   "random_accept": [
+    8,
+    36
+   ],
+   "balanced_accuracy": 0.787
+  },
+  "first": {
+   "present": [
+    24,
+    36
+   ],
+   "absent": [
+    22,
+    36
+   ],
+   "accuracy": 0.639
+  },
+  "threshold": 0.55,
+  "best": {
+   "present": [
+    25,
+    36
+   ],
+   "absent": [
+    23,
+    36
+   ],
+   "accuracy": 0.667
+  },
+  "mean_seconds": 1.4
+ },
+ "fewshot": {
+  "pairs": {
+   "true_accept": [
+    33,
+    36
+   ],
+   "wrong_accept": [
+    2,
+    108
+   ],
+   "near_accept": [
+    1,
+    72
+   ],
+   "random_accept": [
+    1,
+    36
+   ],
+   "balanced_accuracy": 0.949
+  },
+  "first": {
+   "present": [
+    33,
+    36
+   ],
+   "absent": [
+    34,
+    36
+   ],
+   "accuracy": 0.931
+  },
+  "threshold": 0.5,
+  "best": {
+   "present": [
+    33,
+    36
+   ],
+   "absent": [
+    34,
+    36
+   ],
+   "accuracy": 0.931
+  },
+  "mean_seconds": 1.52
+ },
+ "claims_all": {
+  "pairs": {
+   "true_accept": [
+    11,
+    36
+   ],
+   "wrong_accept": [
+    7,
+    108
+   ],
+   "near_accept": [
+    4,
+    72
+   ],
+   "random_accept": [
+    3,
+    36
+   ],
+   "balanced_accuracy": 0.62
+  },
+  "first": {
+   "present": [
+    10,
+    36
+   ],
+   "absent": [
+    31,
+    36
+   ],
+   "accuracy": 0.569
+  },
+  "mean_seconds": null
+ },
+ "vote": {
+  "pairs": {
+   "true_accept": [
+    31,
+    36
+   ],
+   "wrong_accept": [
+    13,
+    108
+   ],
+   "near_accept": [
+    9,
+    72
+   ],
+   "random_accept": [
+    4,
+    36
+   ],
+   "balanced_accuracy": 0.87
+  },
+  "first": {
+   "present": [
+    28,
+    36
+   ],
+   "absent": [
+    28,
+    36
+   ],
+   "accuracy": 0.778
+  },
+  "threshold": 0.5,
+  "best": {
+   "present": [
+    28,
+    36
+   ],
+   "absent": [
+    28,
+    36
+   ],
+   "accuracy": 0.778
+  },
+  "mean_seconds": null
+ }
+}

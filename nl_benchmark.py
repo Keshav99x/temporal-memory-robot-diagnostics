@@ -3,9 +3,11 @@
 Configurations (all use the hybrid strategy when the embedding model loads):
 
   oracle         gold structured fields, no LLM at all (upper bound for parsing)
-  oracle+verify  gold fields, LLM evidence check
+  oracle+verify  gold fields, original single-step LLM check, first accepted candidate
+  oracle+check   gold fields, verifier design and policy chosen on verifier_data.json (dev split)
   llm            LLM-parsed fields, no evidence check
-  llm+verify     LLM-parsed fields, LLM evidence check, LLM-written cited answer (the full system)
+  llm+verify     LLM-parsed fields, original check, LLM-written cited answer (the first full system)
+  llm+check      LLM-parsed fields, chosen verifier, LLM-written cited answer (the current full system)
 
 Writes NL_BENCHMARK.md and nl_results.json. Needs a running llama-server.
 """
@@ -23,7 +25,9 @@ from dense import load_default
 from llm import LocalLLM
 from memory import utc
 
-CONFIGS = ("oracle", "oracle+verify", "llm", "llm+verify")
+CONFIGS = ("oracle", "oracle+verify", "oracle+check", "llm", "llm+verify", "llm+check")
+FULL = "llm+check"
+CHOICE = HERE / "verifier_choice.json"
 
 
 def gold_fields(memory, query: dict) -> dict:
@@ -75,6 +79,10 @@ def main() -> None:
     now = json.loads((HERE / "fixtures.json").read_text(encoding="utf-8"))["now"]
     cases = cases[: args.limit] if args.limit else cases
     llm = LocalLLM(args.url) if args.url else LocalLLM()
+    choice = json.loads(CHOICE.read_text(encoding="utf-8"))
+    chosen = {"verifier_design": choice["design"], "policy": choice["policy"],
+              "threshold": choice["thresholds"].get(choice["design"], 0.5)}
+    original = {"verifier_design": "baseline", "policy": "first", "threshold": 0.5}
 
     records = []
     for case in cases:
@@ -86,8 +94,10 @@ def main() -> None:
         for config in CONFIGS:
             fields = gold if config.startswith("oracle") else parsed
             began, before_calls = time.perf_counter(), llm.calls
+            settings = chosen if config.endswith("check") else original
             result = ask(llm, memory, case["question"], now, parsed=fields,
-                         verify_evidence=config.endswith("verify"), write_answer=config == "llm+verify")
+                         verify_evidence=config.endswith(("verify", "check")),
+                         write_answer=config in ("llm+verify", "llm+check"), **settings)
             runs[config] = {**asdict(result), "correct": is_correct(case, result),
                             "seconds": round(time.perf_counter() - began, 2), "llm_calls": llm.calls - before_calls}
         records.append({
@@ -98,11 +108,11 @@ def main() -> None:
         print(f"{case['id']}: " + "  ".join(f"{name}={'ok' if runs[name]['correct'] else 'X'}" for name in CONFIGS), flush=True)
 
     (HERE / "nl_results.json").write_text(json.dumps(records, indent=2, ensure_ascii=False), encoding="utf-8")
-    (HERE / "NL_BENCHMARK.md").write_text(report(records, args.model_label, embedder is not None), encoding="utf-8")
+    (HERE / "NL_BENCHMARK.md").write_text(report(records, args.model_label, embedder is not None, chosen), encoding="utf-8")
     print("Wrote NL_BENCHMARK.md and nl_results.json")
 
 
-def report(records: list[dict], model_label: str, dense: bool) -> str:
+def report(records: list[dict], model_label: str, dense: bool, chosen: dict) -> str:
     def frac(values):
         values = list(values)
         return f"{sum(values)}/{len(values)}"
@@ -110,7 +120,10 @@ def report(records: list[dict], model_label: str, dense: bool) -> str:
     lines = ["# Natural-language layer benchmark", "",
              f"Local LLM: {model_label} via llama.cpp `llama-server`, temperature 0, JSON-schema constrained output. "
              f"Retrieval: {'hybrid (graph + BM25 + dense)' if dense else 'graph + BM25'}, up to 3 candidates. "
-             "33 synthetic questions, one per fixture case.", "",
+             "33 synthetic questions, one per fixture case. "
+             f"`*+verify` = the original single-step check, first accepted candidate. `*+check` = verifier "
+             f"`{chosen['verifier_design']}` with the `{chosen['policy']}` policy (threshold {chosen['threshold']:.2f}), "
+             "chosen on the separate verifier dataset (see VERIFIER_BENCHMARK.md).", "",
              "## End-to-end correctness", "",
              "Correct = the answer cites an expected episode, or the system abstains on a no-match case.", "",
              f"| Group | {' | '.join(CONFIGS)} |", f"| --- |{' ---: |' * len(CONFIGS)}"]
@@ -127,17 +140,17 @@ def report(records: list[dict], model_label: str, dense: bool) -> str:
         lines.append(f"| {name} | {frac(r['fields'][name] for r in records)} |")
     lines.append(f"| all fields | {frac(all(r['fields'].values()) for r in records)} |")
 
-    full = [r["runs"]["llm+verify"] for r in records]
+    full = [r["runs"][FULL] for r in records]
     seconds = sorted(run["seconds"] + r["parse_seconds"] for run, r in zip(full, records))
-    lines += ["", "## Cost of the full system (llm+verify)", "",
+    lines += ["", "## Cost of the full system (llm+check)", "",
               f"- LLM calls per question: mean {sum(r['total_calls'] for r in records) / len(records):.1f} across all configurations; "
               f"full system alone: mean {sum(run['llm_calls'] for run in full) / len(full) + 1:.1f} (including parsing).",
               f"- Wall time per question (parse + retrieve + verify + answer): median {seconds[len(seconds) // 2]:.1f} s, max {seconds[-1]:.1f} s."]
 
     lines += ["", "## Errors of the full system", ""]
-    errors = [r for r in records if not r["runs"]["llm+verify"]["correct"]]
+    errors = [r for r in records if not r["runs"][FULL]["correct"]]
     for r in errors:
-        run = r["runs"]["llm+verify"]
+        run = r["runs"][FULL]
         wrong = [name for name, ok in r["fields"].items() if not ok]
         got = run["episode"] or run["status"]
         lines.append(f"- **{r['id']}** ({r['group']}): expected {', '.join(r['expected']) or 'abstention'}, got {got}."
@@ -148,7 +161,7 @@ def report(records: list[dict], model_label: str, dense: bool) -> str:
 
     lines += ["", "## Example answers (full system)", ""]
     for r in records:
-        run = r["runs"]["llm+verify"]
+        run = r["runs"][FULL]
         if run["status"] == "answered" and r["id"] in ("Q01", "Q14", "Q26", "Q28"):
             lines.append(f"- **{r['id']}** — *{r['question']}*  \n  {run['answer']} `{', '.join(run['citations'])}`")
     lines += ["", "The questions and gold fields were written for this benchmark; there is no held-out set. "

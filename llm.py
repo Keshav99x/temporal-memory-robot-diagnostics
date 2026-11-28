@@ -33,19 +33,20 @@ class LocalLLM:
         self.timeout = timeout
         self.calls = 0
         self.seconds = 0.0
+        self.last_logprobs: list[dict] = []  # per-token logprobs of the last reply (when requested)
 
-    def json(self, system: str, user: str, schema: dict, max_tokens: int = 512) -> dict:
-        content = self._complete(system, user, schema, max_tokens)
+    def json(self, system: str, user: str, schema: dict, max_tokens: int = 512, logprobs: bool = False) -> dict:
+        content = self._complete(system, user, schema, max_tokens, logprobs)
         if not content.strip():
             # Some chat templates still emit hidden reasoning that exhausts the
             # token budget before any JSON appears; retry once with more room.
-            content = self._complete(system, user, schema, max_tokens * 4)
+            content = self._complete(system, user, schema, max_tokens * 4, logprobs)
         try:
             return json.loads(content)
         except json.JSONDecodeError as error:
             raise ValueError(f"The model returned invalid JSON: {content[:200]!r}") from error
 
-    def _complete(self, system: str, user: str, schema: dict, max_tokens: int) -> str:
+    def _complete(self, system: str, user: str, schema: dict, max_tokens: int, logprobs: bool = False) -> str:
         body = {
             "model": self.model,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -55,6 +56,8 @@ class LocalLLM:
             # Thinking tokens are not needed for these short, constrained tasks.
             "chat_template_kwargs": {"enable_thinking": False},
         }
+        if logprobs:
+            body.update({"logprobs": True, "top_logprobs": 10})
         request = urllib.request.Request(
             f"{self.base_url}/chat/completions",
             data=json.dumps(body).encode("utf-8"),
@@ -71,4 +74,6 @@ class LocalLLM:
         finally:
             self.calls += 1
             self.seconds += time.perf_counter() - started
-        return payload["choices"][0]["message"].get("content") or ""
+        choice = payload["choices"][0]
+        self.last_logprobs = (choice.get("logprobs") or {}).get("content") or []
+        return choice["message"].get("content") or ""

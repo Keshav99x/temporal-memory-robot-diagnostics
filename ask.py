@@ -7,8 +7,9 @@ Pipeline (the LLM never sees the whole memory):
              outcomes that exist, or say UNKNOWN.
 2. retrieve — the memory applies identity and time constraints and the
              evidence gate (graph or hybrid strategy), returning candidates.
-3. verify  — the LLM checks each candidate's quoted observations against the
-             question and must cite the lines that support it, or reject it.
+3. verify  — the LLM compares each candidate's quoted observations with the
+             question (few-shot verifier, see verifier.py) and must cite the
+             supporting lines, or reject the candidate.
 4. answer  — the LLM writes a short answer from the verified lines only.
              Citations are checked in code; an answer without valid citations
              becomes an abstention.
@@ -23,6 +24,7 @@ import argparse
 import json
 from dataclasses import asdict, dataclass, field
 
+import verifier
 from llm import LLM, LocalLLM
 from memory import Memory, Query, evidence_terms, utc
 
@@ -38,9 +40,13 @@ Rules:
 - text: the observed symptoms or details the question describes, as a short phrase of the question's own words (no robot ID, action, outcome or time). Do not include words that only ask for recency, such as latest, last or most recent; recency is handled separately. Empty string if the question describes no symptoms.
 Return only JSON."""
 
-VERIFY_SYSTEM = """You check whether recorded robot observations support a question.
-A record supports the question only if its observations describe the same event or symptom the question asks about. Similar topics, shared words or the same robot are not enough. If the question asserts a cause or symptom that the observations do not mention, the record does not support it.
-Return supported=true with the IDs of the supporting observation lines, or supported=false with an empty list. Return only JSON."""
+VERIFY_SYSTEM = verifier.BASELINE_SYSTEM  # the original single-step check
+
+# Verifier used by default; chosen on the dev split of verifier_data.json
+# (see VERIFIER_BENCHMARK.md).
+DEFAULT_VERIFIER = "fewshot"
+DEFAULT_POLICY = "first"
+DEFAULT_THRESHOLD = 0.5
 
 ANSWER_SYSTEM = """You answer a question about a robot's past using only the recorded observations given.
 Write two or three short sentences. State what was recorded, with the time. Do not speculate about causes that the observations do not state; if the cause is not recorded, say so. Cite the observation IDs you used. Return only JSON."""
@@ -56,6 +62,7 @@ class Result:
     citations: list[str] = field(default_factory=list)
     candidates: list[str] = field(default_factory=list)
     rejected: list[str] = field(default_factory=list)
+    scores: dict[str, float] = field(default_factory=dict)
 
 
 def nullable_enum(values: list[str]) -> dict:
@@ -104,21 +111,11 @@ def evidence_block(memory: Memory, episode_id: str) -> str:
     return "\n".join(lines)
 
 
-def verify(llm: LLM, memory: Memory, question: str, episode_id: str) -> list[str]:
-    sources = list(memory.evidence[episode_id])
-    schema = {
-        "type": "object",
-        "properties": {
-            "supported": {"type": "boolean"},
-            "sources": {"type": "array", "items": {"type": "string", "enum": sources}},
-        },
-        "required": ["supported", "sources"],
-        "additionalProperties": False,
-    }
-    user = f"Question: {question}\n\nRecord:\n{evidence_block(memory, episode_id)}"
-    verdict = llm.json(VERIFY_SYSTEM, user, schema, max_tokens=150)
-    cited = [source for source in verdict.get("sources", []) if source in sources]
-    return cited if verdict.get("supported") and cited else []
+def verify(llm: LLM, memory: Memory, question: str, episode_id: str, design: str = "baseline") -> verifier.Verdict:
+    episode = memory.episodes[episode_id]
+    header = f"Episode {episode.id}: robot {episode.subject}, {episode.action}, {episode.outcome}, at {episode.timestamp}"
+    lines = [(source, memory.observations[source].text) for source in memory.evidence[episode_id]]
+    return verifier.run(design, llm, question, header, lines)
 
 
 def compose(llm: LLM, memory: Memory, question: str, episode_id: str) -> tuple[str, list[str]]:
@@ -141,8 +138,14 @@ def ask(
     llm: LLM, memory: Memory, question: str, now: str, *,
     strategy: str = "hybrid", verify_evidence: bool = True, write_answer: bool = True,
     candidates: int = 3, dense_threshold: float = 0.50, parsed: dict | None = None,
+    verifier_design: str = DEFAULT_VERIFIER, policy: str = DEFAULT_POLICY, threshold: float = DEFAULT_THRESHOLD,
 ) -> Result:
-    """Answer one question. Pass `parsed` to skip the LLM parsing step (oracle fields)."""
+    """Answer one question. Pass `parsed` to skip the LLM parsing step (oracle fields).
+
+    policy "first": take the first candidate (in retrieval order) the verifier accepts.
+    policy "best": verify every candidate and take the one with the highest
+    confidence, if it reaches `threshold`.
+    """
     if strategy == "hybrid" and memory.embedder is None:
         strategy = "graph"
     if parsed is None:
@@ -161,16 +164,24 @@ def ask(
     found = memory.retrieve(query, strategy, limit=candidates, dense_threshold=dense_threshold)
     result.candidates = [episode.id for episode in found]
     chosen, cited = None, []
-    for episode in found:
+    if found and (not query.text or not verify_evidence):
         # Structured questions (no symptom text) are fully decided by the filters.
-        if not query.text or not verify_evidence:
-            chosen, cited = episode.id, list(memory.evidence[episode.id])
-            break
-        cited = verify(llm, memory, question, episode.id)
-        if cited:
-            chosen = episode.id
-            break
-        result.rejected.append(episode.id)
+        chosen, cited = found[0].id, list(memory.evidence[found[0].id])
+    elif policy == "best":
+        verdicts = {episode.id: verify(llm, memory, question, episode.id, verifier_design) for episode in found}
+        result.scores = {key: round(verdict.score, 3) for key, verdict in verdicts.items()}
+        if verdicts:
+            best = max(verdicts, key=lambda key: verdicts[key].score)
+            if verdicts[best].score >= threshold and verdicts[best].sources:
+                chosen, cited = best, verdicts[best].sources
+        result.rejected = [key for key in verdicts if key != chosen]
+    else:
+        for episode in found:
+            verdict = verify(llm, memory, question, episode.id, verifier_design)
+            if verdict.supported and verdict.sources:
+                chosen, cited = episode.id, verdict.sources
+                break
+            result.rejected.append(episode.id)
     if chosen is None:
         result.answer = "No recorded episode supports this question."
         return result
