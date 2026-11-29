@@ -6,7 +6,7 @@ import math
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Iterable, Protocol
 
 # Minimum cosine similarity between the query and one observation for the hybrid
@@ -99,8 +99,25 @@ class BM25:
         return scores
 
 
+EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
+
+
+def microseconds(moment: datetime) -> int:
+    """Exact integer microseconds since the Unix epoch (what the C++ core stores)."""
+    return (moment - EPOCH) // timedelta(microseconds=1)
+
+
 class Memory:
-    def __init__(self, episodes: Iterable[Episode], embedder: Embedder | None = None):
+    """Episodic memory.
+
+    backend "python" (default) uses only the standard library. backend "cpp"
+    uses the compiled C++ core (`_memcore`, see cpp/memcore.cpp and setup.py)
+    for the graph, flat and bm25 strategies, with identical results; the hybrid
+    strategy always runs in Python. backend "auto" uses the C++ core when it is
+    built and Python otherwise.
+    """
+
+    def __init__(self, episodes: Iterable[Episode], embedder: Embedder | None = None, backend: str = "python"):
         self.episodes: dict[str, Episode] = {}
         self.times: dict[str, datetime] = {}
         self.by_subject: dict[str, list[str]] = defaultdict(list)
@@ -130,10 +147,23 @@ class Memory:
         for key, episode in self.episodes.items():
             self.evidence[key] = tuple(item.source for item in episode.observations)
 
-        self.index = BM25({
-            key: f"{episode.subject} {episode.action} {episode.outcome} {episode.timestamp} {episode.text}"
-            for key, episode in self.episodes.items()
-        })
+        self._index: BM25 | None = None
+        self.core = None
+        if backend not in ("python", "cpp", "auto"):
+            raise ValueError(f"Unknown backend: {backend}")
+        if backend in ("cpp", "auto"):
+            try:
+                import _memcore
+            except ImportError:
+                if backend == "cpp":
+                    raise ImportError("The C++ core is not built: run `python setup.py build_ext --inplace`.") from None
+            else:
+                self.core = _memcore.Core()
+                for key, episode in self.episodes.items():
+                    self.core.add(key, episode.subject, episode.action, episode.outcome,
+                                  microseconds(self.times[key]), self._index_text(episode), episode.text)
+                self.core.finalize()
+        self.backend = "cpp" if self.core is not None else "python"
 
         # Dense vectors are stored per observation, so a semantic match points at
         # the specific evidence line rather than at a whole episode.
@@ -143,6 +173,17 @@ class Memory:
             sources = list(self.observations)
             vectors = embedder.documents([self.observations[source].text for source in sources])
             self.vectors = dict(zip(sources, vectors))
+
+    @staticmethod
+    def _index_text(episode: Episode) -> str:
+        return f"{episode.subject} {episode.action} {episode.outcome} {episode.timestamp} {episode.text}"
+
+    @property
+    def index(self) -> BM25:
+        """The Python BM25 index, built on first use (the C++ backend has its own)."""
+        if self._index is None:
+            self._index = BM25({key: self._index_text(episode) for key, episode in self.episodes.items()})
+        return self._index
 
     def observation_similarity(self, query_text: str, sources: Iterable[str]) -> dict[str, float]:
         """Cosine similarity between the query and each observation."""
@@ -175,6 +216,10 @@ class Memory:
             raise ValueError(f"Unknown strategy: {strategy}")
         if strategy == "hybrid" and self.embedder is None:
             raise ValueError("The hybrid strategy needs a Memory built with an embedder.")
+        if self.core is not None and strategy != "hybrid":
+            found = self.core.retrieve(strategy, query.text, query.search_text, query.subject, query.action, query.outcome,
+                                       microseconds(cutoff) if cutoff else None, query.latest, limit)
+            return [self.episodes[key] for key in found]
         if strategy == "bm25":
             candidates = list(self.episodes)
         else:

@@ -7,3 +7,7 @@ venv/
 robofac_data/
 *.log
 knowledge/*.local.json
+build/
+*.pyd
+*.so
+*.egg-info/

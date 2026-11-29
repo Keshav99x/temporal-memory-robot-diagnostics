@@ -4,3 +4,5 @@ sentence-transformers>=3.0
 # Only for the RoboFAC adapter (robofac/):
 h5py>=3.10
 numpy>=1.26
+# Only to build the optional C++ core (cpp/):
+pybind11>=2.12

@@ -276,13 +276,38 @@ python bms_knowledge.py build --ontology path/to/unified_ontology.json --datashe
 python bms_knowledge.py explain path/to/bms_log.csv
 ```
 
+## C++ memory core
+
+The retrieval core (`graph`, `flat` and `bm25` strategies: identity and time filters, per-robot time chains, the evidence gate and BM25 ranking) is also implemented in C++17 (`cpp/memcore.cpp`, about 300 lines) and bound to Python with pybind11. `Memory(..., backend="cpp")` uses it, `backend="auto"` uses it when it is built, and the default stays pure Python. The hybrid (dense) strategy always runs in Python.
+
+**Same answers.** The C++ core reproduces the Python tokenizer, evidence gate, BM25 formula (same order of operations), ranking and tie-breaks. `test_memcore.py` compares both backends on every fixture query and on 20 random memories × 40 random queries × 3 strategies × 3 result limits. Every ranking is identical, including ties, timezone offsets and exclusive cutoffs.
+
+**Speed** (`bench_memcore.py`): a synthetic lifelong memory of 100 robots over a year, with three observation lines per episode from a 2,000-word vocabulary. Median of 200 queries, on a laptop CPU (MSVC 2026, `/O2`):
+
+| Episodes | Backend | Build (s) | Latest failure before *t* (ms) | Symptom search, one robot (ms) | Full-text search, all robots (ms) |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 10,000 | Python | 0.3 | 0.08 | 0.23 | 19.0 |
+| 10,000 | C++ | 0.4 | 0.01 | 0.01 | 0.9 |
+| 100,000 | Python | 3.2 | 1.28 | 3.72 | 284 |
+| 100,000 | C++ | 3.5 | 0.08 | 0.10 | 15.1 |
+| 1,000,000 | C++ | 38.0 | 1.65 | 1.19 | 131 |
+
+Queries are 15–40 times faster. With a million episodes, a robot-and-time question still answers in under 2 ms. Build time is about the same, because the Python side still parses and stores every episode. Moving ingestion into C++ is the next step. The latest-before-*t* query still walks a robot's chain linearly; a time-sorted index with binary search would make it logarithmic.
+
+```sh
+pip install pybind11
+python setup.py build_ext --inplace     # builds _memcore (MSVC on Windows, g++/clang++ elsewhere)
+python -m unittest test_memcore -v
+python bench_memcore.py --sizes 1000 10000 100000 --cpp-only 1000000
+```
+
 ## Roadmap: towards episodic and semantic long-term memory
 
 The goal is a memory that a robot can query to find the right past experience, for example to understand why an action failed, and explain it in natural language with verifiable evidence.
 
 1. **Evidence verification on real data.** The few-shot check works on constructed cases (0/108 wrong acceptances on held-out fault types). Next: run it on the RoboFAC episodes and on independently written questions, compare other local models, and replace the hand-written glossary with semantic memory.
 2. **Real-robot recordings and causes.** On the real SO-100 videos, tracked object state works where captions failed (39/60 vs 0/60, see above). The second camera (cube height) raised it to 42/60 and the explanations to 32/60. Next: a keypoint detector for gripper alignment, which colour masks could not measure; cover the other four real-robot tasks; and separate *cause* from *symptom* by looking back through earlier episodes for a deviation that explains a later failure.
-3. **Memory schema modelled on robot memory systems.** Organise snapshots as memory → segment → entity → timestamped snapshot, with a time-indexed store and a C++ core with Python bindings.
+3. **Memory schema modelled on robot memory systems.** Organise snapshots as memory → segment → entity → timestamped snapshot. The C++ core with Python bindings exists (see above); next are ingestion in C++ and a time-sorted index.
 4. **Semantic memory: next steps.** Consolidation from experience and the datasheet link work (see above). Next: separate the ambiguous symptoms with more evidence, have the explainer cite knowledge, extract robot-component knowledge from manuals with the CognifyEV ontology pipeline, and forget low-value episodic detail under a memory budget once it has been consolidated.
 5. **Hierarchical summaries and natural-language answers.** Summarise events → episodes → sessions, let an LLM agent search that hierarchy with tools, and verbalise answers that cite every observation they use.
 6. **Evaluation at scale.** Measure accuracy, faithfulness, abstention, tokens and latency as the recorded history grows from an hour to a week, against flat RAG and full-context baselines.
@@ -291,7 +316,9 @@ The goal is a memory that a robot can query to find the right past experience, f
 
 | File | Purpose |
 | --- | --- |
-| `memory.py` | Memory schema, temporal traversal, evidence gates, BM25, rank fusion and evidence rendering (standard library) |
+| `memory.py` | Memory schema, temporal traversal, evidence gates, BM25, rank fusion and evidence rendering (standard library; optional C++ backend) |
+| `cpp/memcore.cpp`, `setup.py` | C++17 retrieval core with pybind11 bindings, and its build script |
+| `test_memcore.py`, `bench_memcore.py` | C++ vs Python equality tests and the speed benchmark |
 | `dense.py` | Optional sentence-embedding adapter for the hybrid method |
 | `demo.py` | BMS replay, robot examples, evaluation, per-group scores and threshold sweep |
 | `fixtures.json` | Synthetic episodes and expected retrieval outcomes |
