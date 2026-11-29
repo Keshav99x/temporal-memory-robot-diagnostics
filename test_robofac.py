@@ -95,5 +95,28 @@ class RealWorldHelperTests(unittest.TestCase):
         self.assertIn("At 1.5 s the camera saw", latest.observations[0].text)
 
 
+class TrackedStateTests(unittest.TestCase):
+    def test_rules_over_tracked_cube_motion(self):
+        from robofac.realworld_state import diagnose
+        run = {"plan_steps": ["Reach for the cube.", "Grasp the cube.", "Put down the cube in the box."],
+               "error_options": ["Orientation deviation.", "Grasping error.", "Position deviation."]}
+        base = {"target": "the box", "start_to_target": 4.0}
+        carried = diagnose(run, {**base, "moved": 5.0, "to_target": 2.5})
+        self.assertEqual((carried["subtask"], carried["error_type"]), ("Put down the cube in the box.", "Position deviation."))
+        slipped = diagnose(run, {**base, "moved": 0.6, "to_target": 4.2})
+        self.assertEqual((slipped["subtask"], slipped["error_type"]), ("Reach for the cube.", "Grasping error."))
+        missed = diagnose(run, {**base, "moved": 0.02, "to_target": 4.0})
+        self.assertEqual((missed["subtask"], missed["error_type"]), ("Reach for the cube.", "Position deviation."))
+
+    def test_colour_masks_find_a_red_cube_and_ignore_a_thin_red_cable(self):
+        from robofac.track import blob, largest, masks, solid
+        frame = np.full((120, 160, 3), 80, dtype=np.uint8)      # grey mat
+        frame[50:70, 60:80] = (220, 30, 30)                     # 20 x 20 red cube
+        frame[10:12, 0:160] = (220, 30, 30)                     # 2-pixel red cable
+        found = blob(largest(solid(masks(frame)["red"])))
+        self.assertAlmostEqual(found[0], 69.5, delta=1.0)
+        self.assertAlmostEqual(found[1], 59.5, delta=1.0)
+
+
 if __name__ == "__main__":
     unittest.main()
