@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from sentence_transformers import CrossEncoder
 
-from demo import robot_fixture
+from experiments.fixture_benchmark import robot_fixture
 
 GROUPS = ("Sparse wording", "Paraphrase", "Unrecorded symptom")
 

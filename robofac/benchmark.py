@@ -31,21 +31,19 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import time
 from collections import Counter, defaultdict
-from pathlib import Path
 
-from llm import LocalLLM
-from memory import Memory, Query
+from tmem.llm import LocalLLM
+from tmem.memory import Memory, Query
+from tmem.paths import RESULTS, ROBOFAC_DATA
 from robofac.adapter import ERROR_TYPES, load_runs
 from robofac.consolidate import KNOWLEDGE, knowledge_for, likely_cause
 from robofac.events import TASKS
-from semantic import SemanticMemory
+from tmem.semantic import SemanticMemory
 
-HERE = Path(__file__).resolve().parent.parent
-DATA = Path(os.environ.get("ROBOFAC_DATA", HERE / "robofac_data"))   # see robofac/download.py
-CACHE = HERE / "robofac_runs.json"
+DATA = ROBOFAC_DATA
+CACHE = RESULTS / "robofac_runs.json"
 CONFIGS = ("rules", "llm-raw", "llm-memory", "llm-memory+rules", "llm-memory+rules-v2", "rules+llm-explain",
            "llm-memory+rules+knowledge", "rules+knowledge+llm-explain")
 
@@ -266,7 +264,7 @@ def write_report() -> None:
         if chosen:
             text += [f"Explanations vs. the dataset's reference explanations ({split}; judged by the same local 4B model):", "",
                      judge_report(judged, chosen)]
-    (HERE / "ROBOFAC_BENCHMARK.md").write_text("\n".join(text), encoding="utf-8")
+    (RESULTS / "ROBOFAC_BENCHMARK.md").write_text("\n".join(text), encoding="utf-8")
 
 
 if __name__ == "__main__":

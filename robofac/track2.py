@@ -98,12 +98,13 @@ def features2(overhead: dict, side: dict) -> dict:
 def main() -> None:
     """Track every labelled run on both cameras -> robofac_tracks2.json."""
     import json
-    from robofac.realworld import DATA, HERE, labelled_runs
+    from robofac.realworld import DATA, labelled_runs
+    from tmem.paths import RESULTS
     out = {}
     for run in labelled_runs(DATA):
         side = run["video"].replace("observation.images.above", "observation.images.rightfront")
         out[run["run_id"]] = {"overhead": track_overhead(run["video"]), "side": track_side(side)}
-    (HERE / "robofac_tracks2.json").write_text(json.dumps(out), encoding="utf-8")
+    (RESULTS / "robofac_tracks2.json").write_text(json.dumps(out), encoding="utf-8")
     print(len(out), "runs tracked")
 
 

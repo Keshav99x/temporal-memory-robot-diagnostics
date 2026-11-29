@@ -273,7 +273,7 @@ def grasp_carry(t: Timeline) -> None:
                     f"the tool tip moved at up to {float(speeds.max()) * 100:.0f} cm/s."]
             fast = float(speeds.max()) > FAST_LIFT
             if fast:
-                lift.append(f"That lift speed is well above the usual 20-30 cm/s.")
+                lift.append("That lift speed is well above the usual 20-30 cm/s.")
             if lost is not None and lost <= peak + 5:
                 lift.append(f"At {seconds(lost)} {name} separated from the hand ({cm(t.distance(name, lost))} from the tool tip) while the "
                             f"fingers were still {cm(width[lost])} apart; it fell to {cm(pose[min(lost + 10, steps - 1), 2])}.")

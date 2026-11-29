@@ -17,7 +17,7 @@ Only dev runs are used, so the test runs stay unseen. Robot-domain entities
 (tasks, subtasks, error categories, objects, gripper parts) are added for
 linking observation lines to knowledge.
 
-    python -m robofac.consolidate      # writes knowledge/robofac_knowledge.json
+    python -m robofac.consolidate      # writes data/robofac_knowledge.json
 """
 
 from __future__ import annotations
@@ -25,13 +25,12 @@ from __future__ import annotations
 import re
 import statistics
 from collections import Counter, defaultdict
-from pathlib import Path
 
 from robofac.events import TASKS
-from semantic import Entity, Fact, SemanticMemory
+from tmem.paths import DATA, ROBOFAC_DATA
+from tmem.semantic import Entity, Fact, SemanticMemory
 
-HERE = Path(__file__).resolve().parent.parent
-KNOWLEDGE = HERE / "knowledge" / "robofac_knowledge.json"
+KNOWLEDGE = DATA / "robofac_knowledge.json"
 
 # (signal, regex over observation lines, unit, description)
 SIGNALS = [
@@ -182,11 +181,8 @@ def knowledge_for(semantic: SemanticMemory, run) -> dict[int, list[str]]:
 
 
 def main() -> None:
-    import os
     from robofac.adapter import load_runs
-    data = Path(os.environ.get("ROBOFAC_DATA", HERE / "robofac_data"))
-    semantic = consolidate(load_runs(data, failed_only=False))
-    KNOWLEDGE.parent.mkdir(exist_ok=True)
+    semantic = consolidate(load_runs(ROBOFAC_DATA, failed_only=False))
     semantic.save(KNOWLEDGE)
     kinds = Counter(f.relation for f in semantic.facts.values())
     print(f"{len(semantic.entities)} entities, {dict(kinds)} -> {KNOWLEDGE}")

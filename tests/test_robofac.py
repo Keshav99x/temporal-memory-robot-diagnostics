@@ -1,9 +1,11 @@
+import importlib.util
 import unittest
 
 import numpy as np
 
 try:
-    import h5py  # noqa: F401  (the adapter needs it; skip these tests without it)
+    if importlib.util.find_spec("h5py") is None:   # the adapter needs it; skip these tests without it
+        raise ImportError("h5py")
     from robofac.adapter import parse_folder
     from robofac.benchmark import rule_answer
     from robofac.events import face_misalignment, gripper_intervals
@@ -58,7 +60,7 @@ class RoboFACAdapterTests(unittest.TestCase):
 class ConsolidationTests(unittest.TestCase):
     def test_likely_cause_needs_support_and_a_clear_majority(self):
         from robofac.consolidate import likely_cause
-        from semantic import Fact, SemanticMemory
+        from tmem.semantic import Fact, SemanticMemory
 
         class FakeRun:
             task = "StackCube"
@@ -85,7 +87,7 @@ class RealWorldHelperTests(unittest.TestCase):
         self.assertIsNone(best_step(steps, "Insert the spoon into the fork slot."))
 
     def test_frame_descriptions_become_timestamped_episodes(self):
-        from memory import Query
+        from tmem.memory import Query
         from robofac.realworld import build_memory
         runs = [{"run_id": "SO100-x-000001"}]
         captions = {"SO100-x-000001": [{"t": 0.0, "text": "Gripper open above the cube."}, {"t": 1.5, "text": "Gripper closed on nothing."}]}

@@ -29,18 +29,18 @@ import argparse
 import json
 import time
 from collections import Counter
-from datetime import timedelta
 
-from llm import LocalLLM
-from memory import Memory, Query
+from tmem.llm import LocalLLM
+from tmem.memory import Memory, Query
+from tmem.paths import RESULTS
 from robofac.explain_eval import judge
-from robofac.realworld import DATA, HERE, answer_schema, labelled_runs, question
+from robofac.realworld import DATA, answer_schema, labelled_runs, question
 from robofac.track import track
 from robofac.track_features import episodes, features
 
-TRACKS = HERE / "robofac_tracks.json"
-ANSWERS = HERE / "robofac_realworld_state_runs.json"
-REPORT = HERE / "ROBOFAC_REALWORLD_STATE.md"
+TRACKS = RESULTS / "robofac_tracks.json"
+ANSWERS = RESULTS / "robofac_realworld_state_runs.json"
+REPORT = RESULTS / "ROBOFAC_REALWORLD_STATE.md"
 
 
 def diagnose(run: dict, f: dict) -> dict:
@@ -100,7 +100,7 @@ def main() -> None:
         suffix = ""
         if args.v2:
             from robofac.track2 import features2
-            tracks2 = json.loads((HERE / "robofac_tracks2.json").read_text(encoding="utf-8"))
+            tracks2 = json.loads((RESULTS / "robofac_tracks2.json").read_text(encoding="utf-8"))
             for run_id in found_features:
                 found_features[run_id].update(features2(tracks2[run_id]["overhead"], tracks2[run_id]["side"]))
             suffix = "-v2"

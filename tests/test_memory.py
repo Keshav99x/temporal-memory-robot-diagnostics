@@ -2,8 +2,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from demo import evaluate, import_bms, robot_fixture
-from memory import Episode, Memory, Observation, Query
+from experiments.fixture_benchmark import evaluate, robot_fixture
+from tmem.bms import import_bms
+from tmem.memory import Episode, Memory, Observation, Query
 
 
 class ConceptEmbedder:

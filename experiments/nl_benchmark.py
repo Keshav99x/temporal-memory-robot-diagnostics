@@ -9,7 +9,7 @@ Configurations (all use the hybrid strategy when the embedding model loads):
   llm+verify     LLM-parsed fields, original check, LLM-written cited answer (the first full system)
   llm+check      LLM-parsed fields, chosen verifier, LLM-written cited answer (the current full system)
 
-Writes NL_BENCHMARK.md and nl_results.json. Needs a running llama-server.
+Writes results/NL_BENCHMARK.md and results/nl_results.json. Needs a running llama-server.
 """
 
 from __future__ import annotations
@@ -19,15 +19,16 @@ import json
 import time
 from dataclasses import asdict
 
-from ask import UNKNOWN, ask, parse_question
-from demo import HERE, robot_fixture
-from dense import load_default
-from llm import LocalLLM
-from memory import utc
+from tmem.ask import UNKNOWN, ask, parse_question
+from experiments.fixture_benchmark import robot_fixture
+from tmem.dense import load_default
+from tmem.llm import LocalLLM
+from tmem.memory import utc
+from tmem.paths import DATA, RESULTS
 
 CONFIGS = ("oracle", "oracle+verify", "oracle+check", "llm", "llm+verify", "llm+check")
 FULL = "llm+check"
-CHOICE = HERE / "verifier_choice.json"
+CHOICE = RESULTS / "verifier_choice.json"
 
 
 def gold_fields(memory, query: dict) -> dict:
@@ -35,7 +36,7 @@ def gold_fields(memory, query: dict) -> dict:
     action = query.get("action")
     actions = {episode.action for episode in memory.episodes.values()}
     return {
-        "subject": UNKNOWN if subject and subject not in memory.head else subject,
+        "subject": UNKNOWN if subject and subject not in memory.subjects else subject,
         "action": UNKNOWN if action and action not in actions else action,
         "outcome": query.get("outcome"),
         "before": query.get("before"),
@@ -76,7 +77,7 @@ def main() -> None:
 
     embedder = load_default()
     memory, cases = robot_fixture(embedder)
-    now = json.loads((HERE / "fixtures.json").read_text(encoding="utf-8"))["now"]
+    now = json.loads((DATA / "fixtures.json").read_text(encoding="utf-8"))["now"]
     cases = cases[: args.limit] if args.limit else cases
     llm = LocalLLM(args.url) if args.url else LocalLLM()
     choice = json.loads(CHOICE.read_text(encoding="utf-8"))
@@ -107,9 +108,9 @@ def main() -> None:
         })
         print(f"{case['id']}: " + "  ".join(f"{name}={'ok' if runs[name]['correct'] else 'X'}" for name in CONFIGS), flush=True)
 
-    (HERE / "nl_results.json").write_text(json.dumps(records, indent=2, ensure_ascii=False), encoding="utf-8")
-    (HERE / "NL_BENCHMARK.md").write_text(report(records, args.model_label, embedder is not None, chosen), encoding="utf-8")
-    print("Wrote NL_BENCHMARK.md and nl_results.json")
+    (RESULTS / "nl_results.json").write_text(json.dumps(records, indent=2, ensure_ascii=False), encoding="utf-8")
+    (RESULTS / "NL_BENCHMARK.md").write_text(report(records, args.model_label, embedder is not None, chosen), encoding="utf-8")
+    print("Wrote results/NL_BENCHMARK.md and results/nl_results.json")
 
 
 def report(records: list[dict], model_label: str, dense: bool, chosen: dict) -> str:

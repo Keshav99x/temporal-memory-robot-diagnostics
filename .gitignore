@@ -6,7 +6,7 @@ venv/
 .env.*
 robofac_data/
 *.log
-knowledge/*.local.json
+*.local.json
 build/
 *.pyd
 *.so

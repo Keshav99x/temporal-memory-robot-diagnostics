@@ -3,9 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from bms_knowledge import check, consolidate_readings
-from demo import import_bms
-from semantic import Entity, Fact, SemanticMemory
+from tmem.bms import check, consolidate_readings, import_bms
+from tmem.semantic import Entity, Fact, SemanticMemory
 
 
 class SemanticMemoryTests(unittest.TestCase):

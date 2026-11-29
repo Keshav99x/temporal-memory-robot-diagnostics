@@ -1,8 +1,13 @@
-# The memory core needs only the Python 3.11+ standard library.
-# This is required only for the optional hybrid (dense) retrieval method.
+# Required: builds the C++ retrieval engine (python setup.py build_ext --inplace).
+pybind11>=2.12
+# Optional: the hybrid (dense) retrieval method.
 sentence-transformers>=3.0
-# Only for the RoboFAC adapter (robofac/):
+# Optional: the RoboFAC adapter (robofac/) and real-robot tracking.
 h5py>=3.10
 numpy>=1.26
-# Only to build the optional C++ core (cpp/):
-pybind11>=2.12
+# Optional: real-robot videos (robofac/realworld.py, robofac/track*.py).
+av>=12
+pillow>=10
+scipy>=1.11
+# Optional: reading a BMS datasheet PDF (python -m tmem.bms build).
+pymupdf>=1.24

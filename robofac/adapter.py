@@ -18,33 +18,15 @@ for these tasks); times are reported in seconds from the start of the run.
 from __future__ import annotations
 
 import json
-import math
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import h5py
-import numpy as np
 
-from memory import Episode, Observation
-from robofac.kinematics import gripper_width, tcp_pose
+from robofac.events import DT, describe_run
+from tmem.memory import Episode, Observation
 
-DT = 0.05
-OPEN_WIDTH = 0.07      # fingers wider than this: open
-EMPTY_WIDTH = 0.005    # fingers closed further than this: nothing between them
-HOLD_DISTANCE = 0.03   # object centre within 3 cm of the tool tip: in the hand
-NEAR_DISTANCE = 0.06   # tool tip within 6 cm of an object: in contact range
-OFFSET_LIMIT = 0.015   # sideways offset above 1.5 cm at closing: misaligned
-YAW_LIMIT = 15.0       # degrees between finger axis and object face
-
-TASKS = {
-    "PickCube": "pick up the cube and move it to the goal position",
-    "StackCube": "pick up cube A and stack it on cube B",
-    "PushCube": "push the cube into the goal region",
-    "PullCube": "pull the cube into the goal region",
-    "PullCubeTool": "grasp the L-shaped tool and use it to pull the cube",
-    "LiftPegUpright": "lift the peg and stand it upright",
-}
 ERROR_TYPES = ["Position deviation", "Orientation deviation", "Grasping error", "Timing error"]
 FOLDER_ERRORS = {"position_offset": "Position deviation", "rotation_offset": "Orientation deviation",
                  "gripper_error": "Grasping error", "speed_offset": "Grasping error", "close_late": "Timing error"}
@@ -68,25 +50,6 @@ class Run:
     raw_table: list[str] = field(default_factory=list)  # downsampled numeric log for the raw baseline
 
 
-def cm(value: float) -> str:
-    return f"{value * 100:.1f} cm"
-
-
-def seconds(step: int) -> str:
-    return f"{step * DT:.2f} s"
-
-
-def yaw(quaternion: np.ndarray) -> float:
-    w, x, y, z = quaternion
-    return math.degrees(math.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z)))
-
-
-def face_misalignment(finger_yaw: float, object_yaw: float) -> float:
-    """Angle between the finger axis and the nearest object face, 0–45 degrees (box-shaped objects)."""
-    difference = (finger_yaw - object_yaw) % 90.0
-    return min(difference, 90.0 - difference)
-
-
 def parse_folder(folder: str) -> tuple[str | None, str | None]:
     """'grasp_view0_gripper_error' -> ('grasp', 'Grasping error'); 'view0' -> (None, None)."""
     name = folder.split("/")[-1]
@@ -95,9 +58,6 @@ def parse_folder(folder: str) -> tuple[str | None, str | None]:
     subtask, rest = name.split("_view", 1)
     error = rest.split("_", 1)[1] if "_" in rest else ""
     return FOLDER_SUBTASKS.get(subtask, subtask), FOLDER_ERRORS.get(error)
-
-
-from robofac.events import describe_run  # noqa: E402  (rules live in events.py)
 
 
 def load_runs(root: Path, failed_only: bool = True, labelled_only: bool = True) -> list[Run]:

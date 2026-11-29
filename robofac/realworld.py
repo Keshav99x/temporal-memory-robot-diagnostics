@@ -28,22 +28,21 @@ import argparse
 import base64
 import io
 import json
-import os
 import re
 import time
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from llm import LocalLLM
-from memory import Episode, Memory, Observation, Query
+from tmem.llm import LocalLLM
+from tmem.memory import Episode, Memory, Observation, Query
+from tmem.paths import RESULTS, ROBOFAC_DATA
 
-HERE = Path(__file__).resolve().parent.parent
-DATA = Path(os.environ.get("ROBOFAC_DATA", HERE / "robofac_data"))
-FRAMES = HERE / "robofac_frames.json"
-ANSWERS = HERE / "robofac_realworld_runs.json"
-JUDGED = HERE / "robofac_realworld_judgements.json"
-REPORT = HERE / "ROBOFAC_REALWORLD.md"
+DATA = ROBOFAC_DATA
+FRAMES = RESULTS / "robofac_frames.json"
+ANSWERS = RESULTS / "robofac_realworld_runs.json"
+JUDGED = RESULTS / "robofac_realworld_judgements.json"
+REPORT = RESULTS / "ROBOFAC_REALWORLD.md"
 TASKS = ("so100_stack_cube_error", "so100_pick_cube_in_box_error")
 CAMERA = "observation.images.above"
 FRAME_COUNT = 8

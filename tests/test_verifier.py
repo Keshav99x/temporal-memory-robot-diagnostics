@@ -1,7 +1,7 @@
 import unittest
 
-import verifier
-from verifier_benchmark import load_pairs, select, selection_sets
+from tmem import verifier
+from experiments.verifier_benchmark import load_pairs, select, selection_sets
 
 
 class FakeLLM:

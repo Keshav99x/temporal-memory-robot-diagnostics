@@ -15,7 +15,7 @@ Pipeline (the LLM never sees the whole memory):
              becomes an abstention.
 
 Usage:
-    python ask.py "Why did R7 drop the foam block?" --now 2027-01-10T12:00:00Z
+    python -m tmem.ask "Why did R7 drop the foam block?" --now 2027-01-10T12:00:00Z
 """
 
 from __future__ import annotations
@@ -24,9 +24,9 @@ import argparse
 import json
 from dataclasses import asdict, dataclass, field
 
-import verifier
-from llm import LLM, LocalLLM
-from memory import Memory, Query, evidence_terms, utc
+from tmem import verifier
+from tmem.llm import LLM, LocalLLM
+from tmem.memory import Memory, Query, evidence_terms, utc
 
 UNKNOWN = "UNKNOWN"
 RECENCY_WORDS = {"latest", "last", "most", "recent", "recently", "newest", "previous", "attempt", "episode"}
@@ -42,8 +42,8 @@ Return only JSON."""
 
 VERIFY_SYSTEM = verifier.BASELINE_SYSTEM  # the original single-step check
 
-# Verifier used by default; chosen on the dev split of verifier_data.json
-# (see VERIFIER_BENCHMARK.md).
+# Verifier used by default; chosen on the dev split of data/verifier_data.json
+# (see results/VERIFIER_BENCHMARK.md).
 DEFAULT_VERIFIER = "fewshot"
 DEFAULT_POLICY = "first"
 DEFAULT_THRESHOLD = 0.5
@@ -70,7 +70,7 @@ def nullable_enum(values: list[str]) -> dict:
 
 
 def parse_question(llm: LLM, memory: Memory, question: str, now: str) -> dict:
-    subjects = sorted(memory.head)
+    subjects = memory.subjects
     actions = sorted({episode.action for episode in memory.episodes.values()})
     outcomes = sorted({episode.outcome for episode in memory.episodes.values()})
     schema = {
@@ -198,8 +198,8 @@ def ask(
 
 
 def main() -> None:
-    from dense import load_default
-    from demo import robot_fixture
+    from tmem.dense import load_default
+    from experiments.fixture_benchmark import robot_fixture
 
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("question")

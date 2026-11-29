@@ -1,4 +1,4 @@
-"""Generate a labelled dataset for the evidence verifier, separate from fixtures.json.
+"""Generate a labelled dataset for the evidence verifier, separate from data/fixtures.json.
 
 24 fault types, each with two log phrasings and three question phrasings. Every
 question is paired with its own fault's record (a match) and with records of
@@ -11,16 +11,15 @@ examples and thresholds; test types are scored once at the end. The same
 author wrote the templates and the labels, so the set measures the verifier on
 constructed cases, not on real robot logs.
 
-    python make_verifier_data.py   # writes verifier_data.json
+    python -m experiments.make_verifier_data   # writes data/verifier_data.json
 """
 
 from __future__ import annotations
 
 import json
 import random
-from pathlib import Path
+from tmem.paths import DATA
 
-HERE = Path(__file__).resolve().parent
 SEED = 7
 ROBOTS = ["A1", "B2", "C3", "D4", "F6"]
 
@@ -244,7 +243,7 @@ def build() -> dict:
 
 if __name__ == "__main__":
     data = build()
-    (HERE / "verifier_data.json").write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
+    (DATA / "verifier_data.json").write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
     pairs = data["pairs"]
     for split in ("dev", "test"):
         subset = [p for p in pairs if p["split"] == split]

@@ -1,7 +1,7 @@
 """Semantic memory for the battery domain, linked to the CognifyEV knowledge graph.
 
 Builds battery-domain knowledge from two local sources and uses it to explain
-diagnostic flags in BMS logs (the episodic memory from `demo.import_bms`):
+diagnostic flags in BMS logs (the episodic memory built by `import_bms`):
 
 1. The CognifyEV knowledge-graph schema (`unified_ontology.json` from the
    automated GraphRAG pipeline): its classes become entity types and its
@@ -11,24 +11,27 @@ diagnostic flags in BMS logs (the episodic memory from `demo.import_bms`):
    short circuit, continuous and peak current.
 
 Both sources may be confidential, so the result is written to a local file
-(`knowledge/*.local.json`, git-ignored) and nothing from them is committed.
+(`data/bms_knowledge.local.json`, git-ignored) and nothing from them is committed.
 
-    python bms_knowledge.py build --ontology path/to/unified_ontology.json --datasheet path/to/BMS_Datasheet.pdf
-    python bms_knowledge.py explain path/to/bms_log.csv
+    python -m tmem.bms build --ontology path/to/unified_ontology.json --datasheet path/to/BMS_Datasheet.pdf
+    python -m tmem.bms explain path/to/bms_log.csv
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 
-from semantic import Entity, Fact, SemanticMemory
+from tmem.memory import Episode, Memory, Observation, Query
+from tmem.paths import DATA
+from tmem.semantic import Entity, Fact, SemanticMemory
 
-HERE = Path(__file__).resolve().parent
-LOCAL = HERE / "knowledge" / "bms_knowledge.local.json"
+LOCAL = DATA / "bms_knowledge.local.json"
 
 # (fact id, signal, relation, regex over the page text, unit, sentence template)
 LIMITS = [
@@ -47,6 +50,51 @@ LIMITS = [
     ("peak_discharge", "module_current_a", "peak_abs", r"Discharge\s+Current\s+\(Peak\)\s*For\s+10\s+seconds\s*(\d+(?:\.\d+)?)", "A",
      "The rated peak discharge current is {v} A for 10 seconds."),
 ]
+UNIT_SUFFIXES = {"_v": "V", "_a": "A", "_c": "°C", "_pct": "%", "_ms": "ms", "_kw": "kW"}
+
+
+def unit_for(column: str) -> str:
+    return next((unit for suffix, unit in UNIT_SUFFIXES.items() if column.endswith(suffix)), "")
+
+
+def import_bms(path: Path) -> Memory:
+    """A BMS log CSV as episodic memory: one episode per row, every column kept as evidence."""
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        if not {"timestamp", "module_id"}.issubset(reader.fieldnames or []):
+            raise ValueError("The BMS CSV must have timestamp and module_id columns.")
+        # Every other column is kept as evidence, in file order, so no recorded
+        # value is dropped because its name was not anticipated.
+        measures = {column: unit_for(column) for column in reader.fieldnames if column not in ("timestamp", "module_id")}
+        if not measures:
+            raise ValueError("The BMS CSV must include at least one measurement or status column.")
+        episodes = []
+        for number, row in enumerate(reader, start=1):
+            subject = (row["module_id"] or "").strip()
+            if not subject:
+                raise ValueError(f"Missing module_id in data row {number}.")
+            timestamp = datetime.fromisoformat(row["timestamp"])
+            # The original sample has naive timestamps; interpret them as UTC for replay.
+            if timestamp.utcoffset() is None:
+                timestamp = timestamp.replace(tzinfo=timezone.utc)
+            supplied_values = {field: (row.get(field) or "").strip() for field in measures}
+            properties = [
+                f"{field} = {value}{' ' + unit if unit else ''}"
+                for field, unit in measures.items() if (value := supplied_values[field])
+            ]
+            if not properties:
+                raise ValueError(f"No observations in data row {number}.")
+            flag = supplied_values.get("diagnostic_flag", "").lower()
+            outcome = {"true": "flagged", "1": "flagged", "false": "unflagged", "0": "unflagged"}.get(flag, "unknown")
+            row_id = f"row-{number:04d}"
+            episodes.append(Episode(
+                row_id, subject, "telemetry", outcome, timestamp.isoformat(),
+                (Observation(f"{path.name}/data-{row_id}", "; ".join(properties)),),
+            ))
+    return Memory(episodes)
+
+
+
 FIELD = re.compile(r"(\w+) = (-?\d+(?:\.\d+)?)")
 
 
@@ -119,9 +167,6 @@ def consolidate_readings(semantic: SemanticMemory, memory) -> None:
 
 
 def explain(semantic: SemanticMemory, csv_path: Path) -> list[dict]:
-    from demo import import_bms
-    from memory import Query
-
     memory = import_bms(csv_path)
     consolidate_readings(semantic, memory)
     flagged = sorted((e for e in memory.episodes.values() if e.outcome == "flagged"), key=lambda e: e.timestamp)

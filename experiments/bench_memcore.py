@@ -1,4 +1,4 @@
-"""Speed of the Python memory vs the C++ core as the memory grows.
+"""Speed of the C++ memory engine as the memory grows.
 
 Synthetic lifelong memory: 100 robots, episodes spread over a year, three
 observation lines each from a 2,000-word vocabulary (Zipf-like word use).
@@ -8,7 +8,10 @@ Three query kinds, 200 queries each:
   symptom  "R17 failed grasp, <three symptom words>"         graph strategy, evidence gate + BM25
   search   "<three symptom words>" across all robots         bm25 strategy, full scan
 
-    python bench_memcore.py --sizes 1000 10000 100000 --cpp-only 1000000
+    python -m experiments.bench_memcore --sizes 10000 100000 1000000
+
+The pure-Python engine this replaced was 15-40x slower on the same queries
+(measured at commit efca559, before it was removed).
 """
 
 from __future__ import annotations
@@ -19,7 +22,7 @@ import statistics
 import time
 from datetime import datetime, timedelta, timezone
 
-from memory import Episode, Memory, Observation, Query
+from tmem.memory import Episode, Memory, Observation, Query
 
 ROBOTS = [f"R{n}" for n in range(100)]
 ACTIONS = ["grasp", "place", "navigate", "inspect"]
@@ -64,22 +67,18 @@ def measure(memory: Memory, kind: str) -> float:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--sizes", type=int, nargs="+", default=[1000, 10000, 100000])
-    parser.add_argument("--cpp-only", type=int, nargs="*", default=[1000000])
+    parser.add_argument("--sizes", type=int, nargs="+", default=[10000, 100000, 1000000])
     args = parser.parse_args()
-    rows = ["| Episodes | Backend | Build (s) | latest (ms) | symptom (ms) | search (ms) |", "| ---: | --- | ---: | ---: | ---: | ---: |"]
-    for size in args.sizes + args.cpp_only:
+    rows = ["| Episodes | Build (s) | latest (ms) | symptom (ms) | search (ms) |", "| ---: | ---: | ---: | ---: | ---: |"]
+    for size in args.sizes:
         episodes = make_episodes(size, random.Random(size))
-        for backend in (["python", "cpp"] if size in args.sizes else ["cpp"]):
-            began = time.perf_counter()
-            memory = Memory(episodes, backend=backend)
-            if backend == "python":
-                memory.index   # build the BM25 index now, so build time is comparable
-            build = time.perf_counter() - began
-            cells = [f"{measure(memory, kind):.2f}" for kind in ("latest", "symptom", "search")]
-            rows.append(f"| {size:,} | {backend} | {build:.1f} | " + " | ".join(cells) + " |")
-            print(rows[-1], flush=True)
-            del memory
+        began = time.perf_counter()
+        memory = Memory(episodes)
+        build = time.perf_counter() - began
+        cells = [f"{measure(memory, kind):.2f}" for kind in ("latest", "symptom", "search")]
+        rows.append(f"| {size:,} | {build:.1f} | " + " | ".join(cells) + " |")
+        print(rows[-1], flush=True)
+        del memory
     print("\n".join(rows))
 
 

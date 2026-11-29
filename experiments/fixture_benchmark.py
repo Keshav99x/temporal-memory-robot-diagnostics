@@ -1,15 +1,20 @@
-"""Run the robot benchmark or query the original BMS CSV format locally."""
+"""Retrieval benchmark on the synthetic robot fixture (data/fixtures.json), and a BMS CSV query tool.
+
+    python -m experiments.fixture_benchmark benchmark      # add --no-dense to skip the embedding model
+    python -m experiments.fixture_benchmark example Q26
+    python -m experiments.fixture_benchmark bms path/to/log.csv --module Module_A
+"""
 
 from __future__ import annotations
 
 import argparse
-import csv
 import json
-from datetime import datetime, timezone
 from pathlib import Path
 
-from dense import load_default
-from memory import DENSE_THRESHOLD, Episode, Memory, Observation, Query
+from tmem.bms import import_bms
+from tmem.dense import load_default
+from tmem.memory import DENSE_THRESHOLD, Episode, Memory, Observation, Query
+from tmem.paths import DATA
 
 
 STRATEGIES = {
@@ -19,7 +24,6 @@ STRATEGIES = {
     "hybrid": "Temporal graph + BM25 + dense",
 }
 SWEEP = (0.50, 0.55, 0.58, 0.60, 0.62, 0.65, 0.70)
-HERE = Path(__file__).resolve().parent
 
 
 def strategies_for(memory: Memory) -> list[str]:
@@ -27,7 +31,7 @@ def strategies_for(memory: Memory) -> list[str]:
 
 
 def robot_fixture(embedder=None) -> tuple[Memory, list[dict]]:
-    fixture = json.loads((HERE / "fixtures.json").read_text(encoding="utf-8"))
+    fixture = json.loads((DATA / "fixtures.json").read_text(encoding="utf-8"))
     episodes = []
     for record in fixture["episodes"]:
         fields = dict(record)
@@ -43,49 +47,6 @@ def robot_fixture(embedder=None) -> tuple[Memory, list[dict]]:
     if any(not set(case["expected"]).issubset(memory.episodes) for case in cases):
         raise ValueError("An expected episode is missing from the corpus.")
     return memory, cases
-
-
-UNIT_SUFFIXES = {"_v": "V", "_a": "A", "_c": "°C", "_pct": "%", "_ms": "ms", "_kw": "kW"}
-
-
-def unit_for(column: str) -> str:
-    return next((unit for suffix, unit in UNIT_SUFFIXES.items() if column.endswith(suffix)), "")
-
-
-def import_bms(path: Path) -> Memory:
-    with path.open(encoding="utf-8-sig", newline="") as handle:
-        reader = csv.DictReader(handle)
-        if not {"timestamp", "module_id"}.issubset(reader.fieldnames or []):
-            raise ValueError("The BMS CSV must have timestamp and module_id columns.")
-        # Every other column is kept as evidence, in file order, so no recorded
-        # value is dropped because its name was not anticipated.
-        measures = {column: unit_for(column) for column in reader.fieldnames if column not in ("timestamp", "module_id")}
-        if not measures:
-            raise ValueError("The BMS CSV must include at least one measurement or status column.")
-        episodes = []
-        for number, row in enumerate(reader, start=1):
-            subject = (row["module_id"] or "").strip()
-            if not subject:
-                raise ValueError(f"Missing module_id in data row {number}.")
-            timestamp = datetime.fromisoformat(row["timestamp"])
-            # The original sample has naive timestamps; interpret them as UTC for replay.
-            if timestamp.utcoffset() is None:
-                timestamp = timestamp.replace(tzinfo=timezone.utc)
-            supplied_values = {field: (row.get(field) or "").strip() for field in measures}
-            properties = [
-                f"{field} = {value}{' ' + unit if unit else ''}"
-                for field, unit in measures.items() if (value := supplied_values[field])
-            ]
-            if not properties:
-                raise ValueError(f"No observations in data row {number}.")
-            flag = supplied_values.get("diagnostic_flag", "").lower()
-            outcome = {"true": "flagged", "1": "flagged", "false": "unflagged", "0": "unflagged"}.get(flag, "unknown")
-            row_id = f"row-{number:04d}"
-            episodes.append(Episode(
-                row_id, subject, "telemetry", outcome, timestamp.isoformat(),
-                (Observation(f"{path.name}/data-{row_id}", "; ".join(properties)),),
-            ))
-    return Memory(episodes)
 
 
 def correct(case: dict, ranked: list[str]) -> bool:

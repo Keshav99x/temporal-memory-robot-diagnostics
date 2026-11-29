@@ -1,10 +1,10 @@
 import re
 import unittest
 
-from ask import ANSWER_SYSTEM, PARSE_SYSTEM, VERIFY_SYSTEM, ask, to_query
-from demo import robot_fixture
-from test_memory import ConceptEmbedder
-from verifier import COMPARE_SYSTEM
+from tmem.ask import ANSWER_SYSTEM, PARSE_SYSTEM, VERIFY_SYSTEM, ask, to_query
+from experiments.fixture_benchmark import robot_fixture
+from tests.test_memory import ConceptEmbedder
+from tmem.verifier import COMPARE_SYSTEM
 
 
 class ScriptedLLM:
@@ -94,8 +94,8 @@ class AskTests(unittest.TestCase):
         self.assertEqual(llm.steps, ["parse", "answer E03"])
 
     def test_best_policy_takes_the_most_confident_candidate_above_threshold(self):
-        import ask as ask_module
-        from verifier import Verdict
+        from tmem import ask as ask_module
+        from tmem.verifier import Verdict
 
         scores = {"E04": 0.62, "E03": 0.91, "E01": 0.10}
         original = ask_module.verify

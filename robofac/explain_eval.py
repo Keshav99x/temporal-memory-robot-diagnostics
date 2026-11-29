@@ -19,7 +19,8 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from llm import LocalLLM
+from tmem.llm import LocalLLM
+from tmem.paths import RESULTS
 from robofac.adapter import load_runs
 from robofac.benchmark import CACHE, DATA
 
@@ -27,7 +28,7 @@ CANDIDATES = ("rules", "llm-raw", "llm-memory+rules-v2", "rules+llm-explain", "r
 JUDGE_SYSTEM = """You compare two explanations of why a robot task failed.
 The reference comes from the dataset's annotations. Decide whether the candidate names the same cause: the same stage of the task and the same kind of problem (for example: wrong position, wrong angle, loose grip or slipping, gripper closed at the wrong time).
 Answer "same" if both agree on stage and kind of problem, "partly" if they agree on only one of them, "different" otherwise. Wording and detail do not matter. Return only JSON."""
-JUDGE_CACHE = Path(__file__).resolve().parent.parent / "robofac_judgements.json"
+JUDGE_CACHE = RESULTS / "robofac_judgements.json"
 
 
 def references(root: Path) -> dict[str, str]:

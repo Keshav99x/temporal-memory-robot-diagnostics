@@ -18,7 +18,7 @@ from datetime import timedelta
 
 import numpy as np
 
-from memory import Episode, Observation
+from tmem.memory import Episode, Observation
 from robofac.realworld import START
 
 

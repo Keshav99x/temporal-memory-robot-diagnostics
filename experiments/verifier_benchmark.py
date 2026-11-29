@@ -1,7 +1,7 @@
-"""Measure evidence-verifier designs on verifier_data.json.
+"""Measure evidence-verifier designs on data/verifier_data.json.
 
-    python verifier_benchmark.py --split dev    # design work: compare everything, choose
-    python verifier_benchmark.py --split test   # run once, after the choice is fixed
+    python -m experiments.verifier_benchmark --split dev    # design work: compare everything, choose
+    python -m experiments.verifier_benchmark --split test   # run once, after the choice is fixed
 
 Verdicts are cached in verifier_runs.json, so a rerun only queries missing pairs.
 
@@ -26,20 +26,19 @@ import json
 import random
 import time
 from dataclasses import asdict
-from pathlib import Path
 
-import verifier
-from llm import LocalLLM
+from tmem import verifier
+from tmem.llm import LocalLLM
+from tmem.paths import DATA, RESULTS
 
-HERE = Path(__file__).resolve().parent
-RUNS = HERE / "verifier_runs.json"
-CHOICE = HERE / "verifier_choice.json"
+RUNS = RESULTS / "verifier_runs.json"
+CHOICE = RESULTS / "verifier_choice.json"
 DERIVED = ("claims_all", "vote")
 THRESHOLDS = [round(0.05 * step, 2) for step in range(1, 20)]
 
 
 def load_pairs(split: str) -> list[dict]:
-    pairs = json.loads((HERE / "verifier_data.json").read_text(encoding="utf-8"))["pairs"]
+    pairs = json.loads((DATA / "verifier_data.json").read_text(encoding="utf-8"))["pairs"]
     return [pair for pair in pairs if pair["split"] == split]
 
 
@@ -186,8 +185,8 @@ def markdown(split: str, table: dict, choice: dict | None) -> str:
 def write_report() -> None:
     """Write VERIFIER_BENCHMARK.md from the saved dev and test tables."""
     choice = json.loads(CHOICE.read_text(encoding="utf-8"))
-    dev = json.loads((HERE / "verifier_dev_table.json").read_text(encoding="utf-8"))
-    test = json.loads((HERE / "verifier_test_table.json").read_text(encoding="utf-8"))
+    dev = json.loads((RESULTS / "verifier_dev_table.json").read_text(encoding="utf-8"))
+    test = json.loads((RESULTS / "verifier_test_table.json").read_text(encoding="utf-8"))
     text = [
         "# Evidence-verifier benchmark", "",
         "Does a recorded episode support a question? Measured with the local 4B model "
@@ -211,7 +210,7 @@ def write_report() -> None:
         "are arguable (for example, \"arm hit something on the way\" against a record of excess contact force "
         "while lowering onto a table is labelled a non-match).",
     ]
-    (HERE / "VERIFIER_BENCHMARK.md").write_text("\n".join(text) + "\n", encoding="utf-8")
+    (RESULTS / "VERIFIER_BENCHMARK.md").write_text("\n".join(text) + "\n", encoding="utf-8")
 
 
 def main() -> None:
@@ -249,7 +248,7 @@ def main() -> None:
         choice = json.loads(CHOICE.read_text(encoding="utf-8"))
         table = evaluate(runs, pairs, names, choice["thresholds"])
         print(markdown("test", table, choice))
-    (HERE / f"verifier_{args.split}_table.json").write_text(json.dumps(table, indent=1), encoding="utf-8")
+    (RESULTS / f"verifier_{args.split}_table.json").write_text(json.dumps(table, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":
