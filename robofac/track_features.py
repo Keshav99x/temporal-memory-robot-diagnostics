@@ -68,6 +68,10 @@ def episodes(run_id: str, f: dict) -> list[Episode]:
             f"From {f['hidden_from']:.1f} s to {f['hidden_to']:.1f} s the red cube was hidden or partly hidden under the gripper."]))
     else:
         out.append(ep(2, f["duration"] / 2, ["The red cube was never hidden under the gripper."]))
+    if "lift" in f:   # tracker v2: side camera and gripper tip
+        out[-1] = ep(2, f["hidden_from"] or f["duration"] / 2, [observation.text for observation in out[-1].observations] + [
+            f"The side camera saw the red cube rise at most {f['lift']:.1f} cube widths above where it rested.",
+            f"The gripper tip came within {f['tip_closest']:.1f} cube widths of the cube's centre before the cube was disturbed."])
     end_lines = [f"At {f['duration']:.1f} s the red cube rested {f['moved']:.1f} cube widths from where it started.",
                  f"It ended {f['to_target']:.1f} cube widths from {f['target']}, "
                  f"{'on' if f['on_target'] else 'not on'} {'the green cube' if 'green' in f['target'] else 'the inside of the box'}."]

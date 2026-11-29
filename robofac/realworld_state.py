@@ -52,7 +52,8 @@ def diagnose(run: dict, f: dict) -> dict:
         return {"subtask": steps[-1], "error_type": position,
                 "finding": f"the cube was carried {f['moved']:.1f} cube widths towards {f['target']} but ended "
                            f"{f['to_target']:.1f} cube widths from it, not on it"}
-    if f["moved"] >= 0.1:
+    picked = f["moved"] >= 0.1 or f.get("lift", 0.0) >= 0.4   # tracker v2 adds the side-camera lift (set on dev)
+    if picked:
         return {"subtask": steps[0], "error_type": grasping,
                 "finding": f"the cube was handled under the gripper but ended only {f['moved']:.1f} cube widths from its start"}
     return {"subtask": steps[0], "error_type": position, "finding": "the cube was never moved: the gripper did not pick it up"}
@@ -79,6 +80,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=("track", "benchmark", "report"))
     parser.add_argument("--split", choices=("dev", "test", "all"), default="all")
+    parser.add_argument("--v2", action="store_true", help="add the side camera (cube lift) and the gripper tip (robofac_tracks2.json)")
     args = parser.parse_args()
     runs = labelled_runs(DATA)
     tracks = json.loads(TRACKS.read_text(encoding="utf-8")) if TRACKS.exists() else {}
@@ -95,21 +97,28 @@ def main() -> None:
         llm = LocalLLM(timeout=300)
         ready = [r for r in runs if r["run_id"] in tracks and (args.split == "all" or r["split"] == args.split)]
         found_features = {r["run_id"]: features(r["task"], tracks[r["run_id"]]) for r in ready}
+        suffix = ""
+        if args.v2:
+            from robofac.track2 import features2
+            tracks2 = json.loads((HERE / "robofac_tracks2.json").read_text(encoding="utf-8"))
+            for run_id in found_features:
+                found_features[run_id].update(features2(tracks2[run_id]["overhead"], tracks2[run_id]["side"]))
+            suffix = "-v2"
         memory = Memory([e for r in ready for e in episodes(r["run_id"], found_features[r["run_id"]])])
         print(f"{len(ready)} runs, {len(memory.episodes)} episodes in memory", flush=True)
         for number, run in enumerate(ready, start=1):
             record = answers.setdefault(run["run_id"], {k: run[k] for k in ("task", "split", "error", "step", "reference")} | {"answers": {}})
-            record["features"] = found_features[run["run_id"]]
+            record["features" + suffix] = found_features[run["run_id"]]
             found = diagnose(run, found_features[run["run_id"]])
-            record["answers"]["rules"] = {"subtask": found["subtask"], "error_type": found["error_type"],
+            record["answers"]["rules" + suffix] = {"subtask": found["subtask"], "error_type": found["error_type"],
                                           "explanation": f"{found['finding']}.", "seconds": 0.0}
             context, sources = memory_text(memory, run)
-            for config in ("rules+llm-explain", "llm-states"):
+            for config in ("rules" + suffix + "+llm-explain", "llm-states" + suffix):
                 if config in record["answers"]:
                     continue
                 began = time.perf_counter()
                 try:
-                    if config == "rules+llm-explain":
+                    if config.startswith("rules"):
                         schema = {"type": "object", "properties": {
                             "evidence": {"type": "array", "items": {"type": "string", "enum": sources}, "minItems": 1, "maxItems": 4},
                             "explanation": {"type": "string"}}, "required": ["evidence", "explanation"], "additionalProperties": False}
@@ -122,7 +131,7 @@ def main() -> None:
                     reply = {"subtask": None, "error_type": None, "explanation": f"error: {error}"[:300]}
                 reply["seconds"] = round(time.perf_counter() - began, 2)
                 record["answers"][config] = reply
-            for config in ("rules", "rules+llm-explain", "llm-states"):
+            for config in ("rules" + suffix, "rules" + suffix + "+llm-explain", "llm-states" + suffix):
                 reply = record["answers"][config]
                 if record["reference"] and "judged" not in reply:
                     reply["judged"] = judge(llm, record["reference"], reply.get("explanation", ""))
@@ -146,11 +155,13 @@ def report(answers: dict) -> str:
                   "| Configuration | Error type right | Failing plan step right | Both right | Explanation: same cause as reference |",
                   "| --- | ---: | ---: | ---: | ---: |",
                   f"| always each task's most common label | | | {base_both}/{len(rows)} | |"]
-        for config in ("rules", "rules+llm-explain", "llm-states"):
+        for config in ("rules", "rules+llm-explain", "llm-states", "rules-v2", "rules-v2+llm-explain", "llm-states-v2"):
             done = [r for r in rows if config in r["answers"]]
             err = sum(r["answers"][config].get("error_type") == r["error"] for r in done)
             step = sum(r["answers"][config].get("subtask") == r["step"] for r in done)
             both = sum(r["answers"][config].get("error_type") == r["error"] and r["answers"][config].get("subtask") == r["step"] for r in done)
+            if not done:
+                continue
             judged = [r["answers"][config].get("judged") for r in done if r["answers"][config].get("judged")]
             same = f"{judged.count('same')}/{len(judged)}" if judged else ""
             lines.append(f"| {config} | {err}/{len(done)} | {step}/{len(done)} | {both}/{len(done)} | {same} |")

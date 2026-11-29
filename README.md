@@ -218,7 +218,18 @@ What it shows:
 
 - **The same lesson as in simulation: episodic memory is only as good as what it stores.** With coarse captions, nothing beats guessing. With measured object positions, rules get 39/60 against 20/60 for guessing.
 - **The same division of labour works on real video too.** The 4B LLM still decides badly from the tracked memory (9/60; it rarely picks the right plan step). But explaining the rules' decision, it names the reference cause in 25/60 runs, against 13 for the rules' template sentence.
-- **Limits:** colour tracking depends on this simple, high-contrast scene. One overhead camera cannot see height, so "picked up and slipped" and "missed" are told apart only by how far the cube moved; that is where most errors remain. Explanations match the reference less often than in simulation (25/60 vs 74/89) because the references describe gripper alignment, which the tracker does not measure. Tracking the gripper itself, or using the second camera, are the next steps.
+- **Limits:** colour tracking depends on this simple, high-contrast scene. With one overhead camera, "picked up and slipped" and "missed" are told apart only by how far the cube moved; that is where most errors remain.
+
+**Second camera and gripper tracking** (`robofac/track2.py`, run with `--v2`). The right-front camera adds height: how far the red cube rose above where it rested. The overhead camera adds the gripper tip, the point of the white arm farthest from where the arm enters the image, and how close it came to the cube before the cube was disturbed. Both go into the episodes, for example *"The side camera saw the red cube rise at most 3.4 cube widths above where it rested."* The rule for "picked up and slipped" now also fires when the cube rose at least 0.4 cube widths. Rule variants were compared on dev, where all were within one run of each other (45–46/60).
+
+| 60 held-out real-robot failures | Both right | Explanation: same cause as the reference |
+| --- | ---: | ---: |
+| Overhead tracking, rules decide, LLM explains | 39 | 25 |
+| **+ side-camera lift and gripper tip** | **42** | **32** |
+| LLM deciding from the v2 memory | 5 | 20 |
+
+- **The extra evidence helps the explanations more than the decisions.** With the cube's height in memory, explanations name the reference cause in 32/60 runs instead of 25. Decisions improve by 3 runs.
+- **What did not work:** the overhead gripper-tip estimate does not separate "missed" from "slipped": its closest approach is 0.2–1.0 cube widths in both. A side-view fingertip probe picked static white parts of the robot instead of the fingertips. Measuring how the gripper is aligned with the cube needs a proper arm or keypoint detector; colour masks are not enough for it. Several "grasping error" runs look physically like misses (the cube neither rises nor moves), so they may not be separable from the video at all.
 
 ```sh
 python -m robofac.realworld caption        # caption memory; needs llama-server started with --mmproj
@@ -226,6 +237,7 @@ python -m robofac.realworld benchmark      # writes ROBOFAC_REALWORLD.md
 python -m robofac.realworld judge
 python -m robofac.realworld_state track      # colour tracking, cached in robofac_tracks.json
 python -m robofac.realworld_state benchmark  # writes ROBOFAC_REALWORLD_STATE.md
+python -m robofac.realworld_state benchmark --v2   # adds the side camera and the gripper tip (robofac_tracks2.json)
 ```
 
 ## Semantic memory: from experiences to knowledge
@@ -269,7 +281,7 @@ python bms_knowledge.py explain path/to/bms_log.csv
 The goal is a memory that a robot can query to find the right past experience, for example to understand why an action failed, and explain it in natural language with verifiable evidence.
 
 1. **Evidence verification on real data.** The few-shot check works on constructed cases (0/108 wrong acceptances on held-out fault types). Next: run it on the RoboFAC episodes and on independently written questions, compare other local models, and replace the hand-written glossary with semantic memory.
-2. **Real-robot recordings and causes.** On the real SO-100 videos, tracked object state works where captions failed (39/60 vs 0/60, see above). Next: track the gripper as well as the cube, use the second camera to see height, cover the other four real-robot tasks, and separate *cause* from *symptom* by looking back through earlier episodes for a deviation that explains a later failure.
+2. **Real-robot recordings and causes.** On the real SO-100 videos, tracked object state works where captions failed (39/60 vs 0/60, see above). The second camera (cube height) raised it to 42/60 and the explanations to 32/60. Next: a keypoint detector for gripper alignment, which colour masks could not measure; cover the other four real-robot tasks; and separate *cause* from *symptom* by looking back through earlier episodes for a deviation that explains a later failure.
 3. **Memory schema modelled on robot memory systems.** Organise snapshots as memory → segment → entity → timestamped snapshot, with a time-indexed store and a C++ core with Python bindings.
 4. **Semantic memory: next steps.** Consolidation from experience and the datasheet link work (see above). Next: separate the ambiguous symptoms with more evidence, have the explainer cite knowledge, extract robot-component knowledge from manuals with the CognifyEV ontology pipeline, and forget low-value episodic detail under a memory budget once it has been consolidated.
 5. **Hierarchical summaries and natural-language answers.** Summarise events → episodes → sessions, let an LLM agent search that hierarchy with tools, and verbalise answers that cite every observation they use.
@@ -306,6 +318,7 @@ The goal is a memory that a robot can query to find the right past experience, f
 | `robofac_frames.json`, `robofac_realworld_runs.json`, `robofac_realworld_judgements.json`, `ROBOFAC_REALWORLD.md` | Cached frame descriptions, answers, judgements and the real-robot caption report |
 | `robofac/track.py`, `robofac/track_features.py`, `robofac/realworld_state.py` | Colour tracking of the cube and target, tracked-state episodes, rules and benchmark |
 | `robofac_tracks.json`, `robofac_realworld_state_runs.json`, `ROBOFAC_REALWORLD_STATE.md` | Cached tracks, answers and the tracked-state report |
+| `robofac/track2.py`, `robofac_tracks2.json` | Tracker v2: gripper tip (overhead) and cube height (right-front camera), and their cached tracks |
 | `semantic.py` | Semantic memory: entities with aliases, facts with provenance (document page or source episodes), linking to episodes |
 | `robofac/consolidate.py`, `knowledge/robofac_knowledge.json` | Dev runs consolidated into normal ranges and causes behind symptoms |
 | `bms_knowledge.py` | Battery semantic memory from the CognifyEV ontology and a datasheet PDF (local output only); explains flagged BMS readings |
