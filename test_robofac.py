@@ -1,0 +1,57 @@
+import unittest
+
+import numpy as np
+
+try:
+    import h5py  # noqa: F401  (the adapter needs it; skip these tests without it)
+    from robofac.adapter import parse_folder
+    from robofac.benchmark import rule_answer
+    from robofac.events import face_misalignment, gripper_intervals
+    from robofac.kinematics import tcp_pose
+    AVAILABLE = True
+except ImportError:
+    AVAILABLE = False
+
+
+class Phase:
+    def __init__(self, phases):
+        self.phases = phases
+
+
+@unittest.skipUnless(AVAILABLE, "h5py not installed")
+class RoboFACAdapterTests(unittest.TestCase):
+    def test_folder_names_give_subtask_and_error(self):
+        self.assertEqual(parse_folder("StackCube-v1/grasp_view0_gripper_error"), ("grasp", "Grasping error"))
+        self.assertEqual(parse_folder("PushCube-v1/close_gripper_view0_close_late"), ("grasp", "Timing error"))
+        self.assertEqual(parse_folder("PullCubeTool-v1/lower_tool_view0_position_offset"), ("place", "Position deviation"))
+        self.assertEqual(parse_folder("PickCube-v1/view0"), (None, None))
+
+    def test_face_misalignment_is_symmetric_modulo_90_degrees(self):
+        self.assertAlmostEqual(face_misalignment(10, 0), 10)
+        self.assertAlmostEqual(face_misalignment(80, 0), 10)
+        self.assertAlmostEqual(face_misalignment(0, 90), 0)
+
+    def test_gripper_intervals(self):
+        width = np.array([0.08] * 5 + [0.07, 0.06, 0.05, 0.04, 0.04, 0.04] + [0.05, 0.06, 0.08, 0.08])
+        closes, opens = gripper_intervals(width)
+        self.assertEqual(closes, [(5, 9)])
+        self.assertEqual(opens[0][0], 11)
+
+    def test_forward_kinematics_zero_pose_height(self):
+        state = np.zeros(31)
+        state[3] = 1.0  # identity base orientation
+        position, rotation = tcp_pose(state)
+        # Zero joint angles: the arm points up; the tool tip sits about 1.03 m above the base, 8.8 cm forward.
+        self.assertAlmostEqual(position[0], 0.088, places=3)
+        self.assertAlmostEqual(position[2], 0.333 + 0.316 + 0.384 - 0.107 - 0.1034, places=3)
+
+    def test_rule_answer_uses_the_first_failed_phase(self):
+        run = Phase([{"phase": "reach", "outcome": "ok", "finding": ""},
+                     {"phase": "grasp", "outcome": "failed", "finding": "loose grip: fingers did not squeeze the object"},
+                     {"phase": "lift", "outcome": "failed", "finding": "object slipped out of the grip"}])
+        self.assertEqual(rule_answer(run)["subtask"], "grasp")
+        self.assertEqual(rule_answer(run)["error_type"], "Grasping error")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,6 +1,6 @@
 # Temporal Memory for Robot Diagnostics
 
-An offline extension of a CognifyEV internship prototype that used a temporal knowledge graph to retrieve battery-management-system (BMS) readings for diagnostic questions. This extension replays the earlier CSV format and uses newly authored synthetic robot logs to test the same retrieve-and-explain pattern for episodic memory: *which past experience explains what a robot just asked about, and what exactly was recorded?*
+An offline extension of a CognifyEV internship prototype that used a temporal knowledge graph to retrieve battery-management-system (BMS) readings for diagnostic questions. This extension replays the earlier CSV format and uses newly authored synthetic robot logs to test the same retrieve-and-explain pattern for episodic memory: *which past experience explains what a robot just asked about, and what exactly was recorded?* It is then tested on **299 recorded robot failures from the RoboFAC dataset**, where a local 4B LLM explains why each run failed from the robot's episodic memory (see [Recorded robot failures](#recorded-robot-failures-robofac)).
 
 ![Paraphrase case: the lexical gate abstains, the dense match recovers the lidar stall](docs/demo_paraphrase_case.jpg)
 
@@ -126,12 +126,59 @@ Median 3.7 s per question (parse + retrieve + verify + answer), about 2.4 LLM ca
 
 Read the 33/33 with care. The parsing prompt was fixed on these same questions (the first run parsed 30/33: "latest" was put into the symptom text twice, and a time zone was converted but kept the old offset). Two of the four worked examples (an item slipping out of the gripper; "did the battery run out?") resemble fixture questions Q25 and Q29. The held-out verifier split above is the cleaner measurement. All data is synthetic and written by the same author as the labels.
 
+## Recorded robot failures: RoboFAC
+
+Everything above uses episodes written by hand. This section tests the memory on **recorded robot data that I did not write**: [RoboFAC](https://huggingface.co/datasets/MINT-SJTU/RoboFAC-dataset) (Ye et al., 2025, MIT licence). It contains ManiSkill runs of a Franka Panda arm in which a fault was injected into one subtask. The REFLECT dataset was the first choice, but its released files contain the failure labels without the recorded observations.
+
+**Data used.** Six tasks (stack a cube, push and pull a cube, use an L-shaped tool to pull a cube, and two without injected-fault labels): 488 recorded runs. 299 of them failed and carry a labelled fault: the subtask where it was injected and the dataset's error category (*Position deviation*, *Orientation deviation*, *Grasping error*, *Timing error*). For 185 of those, the dataset also has a reference explanation. Every control step (20 Hz) records the arm's nine joint positions and velocities and the 3D pose of every object. `python -m robofac.download --to robofac_data` fetches the 85 MB of trajectories and labels (no video).
+
+**From states to episodic memory** (`robofac/`):
+1. **Kinematics.** Forward kinematics of the Panda (`kinematics.py`, published Denavit–Hartenberg parameters) gives the tool-tip position. Checked against the data: while a cube is held, the computed tip is 3.8 mm (median) from the cube's centre.
+2. **Events and phases** (`events.py`). Rules turn the state stream into events (fingers closed, closed on nothing, cube lifted, cube slipped, cube released off target, cube pushed off line, tool lowered in the wrong place) and group them into subtask phases (reach, grasp, lift, move, place, push, pull). Each phase becomes one memory episode. Its observation lines quote the recorded numbers, for example *"At 2.75 s cubeA separated from the hand (3.1 cm from the tool tip) while the fingers were still 4.1 cm apart; it fell to 2.0 cm."* Each phase also gets a rule check ("ok" or "failed", with the symptom).
+3. **One memory for all runs.** All 299 failed runs live in a single `Memory`: 1,390 episodes. A question about one run finds it through the memory's identity filter, as with the robots R7–R9 above.
+
+**Question:** "Why did this run fail?" The answer must name the failing subtask and error category, with an explanation citing memory lines. Runs are split by episode number. Rule thresholds and prompts were designed on the dev half (152 runs). The test half (147 runs) was run once.
+
+| Held-out test runs (147) | Subtask right | Error category right | **Both right** |
+| --- | ---: | ---: | ---: |
+| LLM reading a numeric log of the run (no memory) | 52 | 57 | 20 (14%) |
+| LLM reading the run's memory episodes | 59 | 102 | 34 (23%) |
+| LLM reading memory episodes + rule checks | 88 | 123 | 70 (48%) |
+| Rules alone | 119 | 135 | 112 (76%) |
+| **Rules decide, LLM explains (chosen on dev)** | **120** | **136** | **113 (77%)** |
+
+| Explanations vs. the dataset's reference (89 test runs) | Same cause | Partly | Different |
+| --- | ---: | ---: | ---: |
+| LLM reading the numeric log | 12 | 29 | 48 |
+| Rules alone (template sentence) | 61 | 22 | 6 |
+| **Rules decide, LLM explains** | **71** | **13** | **5** |
+
+An example explanation (fault: loose grip in StackCube): *"The robot attempted to grasp cube A … the fingers did not squeeze the object as required [obs-3]. Although the gripper closed to 4.1 cm [obs-2], this insufficient grip caused the task to fail."* The dataset's reference says that the gripper "did not apply sufficient force to tightly grasp the red cube". Full tables, including per-fault results and the dev split, are in `ROBOFAC_BENCHMARK.md`.
+
+What it shows:
+
+- **Structured memory is what makes the LLM useful.** On the same runs, the 4B model goes from 20/147 (numeric log) to 34 (memory episodes) to 70 (episodes plus rule checks).
+- **For deciding, rules beat the 4B model; for explaining, the LLM adds value.** Given the rule checks, the LLM still overrules correct findings. It has a strong bias to blame the first phase ("reach") because of ordinary numbers it cannot judge. A prompt that told it to trust the rule checks did not fix this on dev (60 vs 69), so the chosen design lets the rules decide and the LLM explain. That design names the same cause as the reference in 71/89 test runs, against 61 for the rules' template sentence. This is the split described for the target lab: structured memory representations, rule-based methods, and an LLM for language.
+- **The remaining errors are mostly cause-vs-symptom.** When a fault injected in one subtask only becomes visible in a later one, the rules locate the symptom. Examples: an offset during the approach that shows when the gripper closes, or a sideways grasp offset on a cube that only shows as a bad stack. Faults with no clear signal in the state data also stay unsolved: a rotated approach to the tool (0/2).
+
+Caveats: the runs are simulated, not from a physical robot. The rule thresholds were set by me on the dev half. The reference explanations come from the dataset's annotation pipeline. The explanation judge is the same 4B model that wrote the LLM explanations, and the rules' template is judged by it as a control. The dataset also has a real-robot (SO-100) split, but its recordings are video only; it is the next step (captioning frames with a vision model).
+
+```sh
+python -m robofac.download --to robofac_data       # 85 MB, trajectories and labels only
+python -m robofac.benchmark --split dev            # needs llama-server; caches answers in robofac_runs.json
+python -m robofac.benchmark --split test
+python -m robofac.explain_eval --split test        # judges explanations against the references
+python -m robofac.benchmark --report               # writes ROBOFAC_BENCHMARK.md
+```
+
+Set `ROBOFAC_DATA` if the data is not in `./robofac_data`.
+
 ## Roadmap: towards episodic and semantic long-term memory
 
 The goal is a memory that a robot can query to find the right past experience, for example to understand why an action failed, and explain it in natural language with verifiable evidence.
 
-1. **Evidence verification on real data.** The few-shot check works on constructed cases (0/108 wrong acceptances on held-out fault types). Next: independently written questions and labels, real robot logs, a comparison with other local models, and a semantic-memory glossary built from the component knowledge graph rather than by hand.
-2. **Realistic robot data.** Generate simulated manipulation and navigation logs with injected faults (slip, encoder dropout, collision, workspace limit) so the true cause is known. Add an adapter for the public REFLECT/RoboFail failure dataset.
+1. **Evidence verification on real data.** The few-shot check works on constructed cases (0/108 wrong acceptances on held-out fault types). Next: run it on the RoboFAC episodes and on independently written questions, compare other local models, and replace the hand-written glossary with semantic memory.
+2. **Real-robot recordings and causes.** Add the RoboFAC real-robot (SO-100) split by captioning video frames into observation lines with a vision-language model. Then separate *cause* from *symptom*: when a later phase fails, look back through earlier episodes for a deviation that explains it.
 3. **Memory schema modelled on robot memory systems.** Organise snapshots as memory → segment → entity → timestamped snapshot, with a time-indexed store and a C++ core with Python bindings.
 4. **Semantic memory and consolidation.** Link episodes to a knowledge graph of objects, skills and components (built with the ontology pipeline from the CognifyEV GraphRAG project). Consolidate repeated episodes into semantic facts and forget low-value detail under a memory budget.
 5. **Hierarchical summaries and natural-language answers.** Summarise events → episodes → sessions, let an LLM agent search that hierarchy with tools, and verbalise answers that cite every observation they use.
@@ -156,6 +203,14 @@ The goal is a memory that a robot can query to find the right past experience, f
 | `verifier_benchmark.py` | Runs the designs (`--split dev`, then `--split test`), caches verdicts in `verifier_runs.json`, writes `VERIFIER_BENCHMARK.md` (`--report`) |
 | `test_verifier.py` | Offline tests of confidence extraction, claim rules, glossary lookup and selection policies |
 | `build_demo.py` and `demo_template.html` | Regenerate the browser demo and benchmark with `python build_demo.py` |
+| `robofac/kinematics.py` | Franka Panda forward kinematics (tool-tip pose, finger width) |
+| `robofac/events.py` | Rules: recorded state stream → events → subtask phases with quoted numbers and a rule check |
+| `robofac/adapter.py` | RoboFAC runs → memory episodes, with ground-truth fault labels and a dev/test split |
+| `robofac/benchmark.py` | "Why did this run fail?" benchmark (rules, LLM on raw log, LLM on memory, rules + LLM explanation); `--report` writes `ROBOFAC_BENCHMARK.md` |
+| `robofac/explain_eval.py` | Judges explanations against the dataset's reference explanations |
+| `robofac/download.py` | Fetches the trajectories and labels from Hugging Face |
+| `robofac_runs.json`, `robofac_judgements.json` | Cached answers and judgements behind `ROBOFAC_BENCHMARK.md` |
+| `test_robofac.py` | Offline tests of fault-label parsing, kinematics, gripper events and the rule answer |
 
 ## License
 

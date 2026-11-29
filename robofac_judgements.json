@@ -1,0 +1,1112 @@
+{
+ "PullCube-0d1a8d09-e0": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-40251970-e2": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-f8c441ce-e4": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-085275cb-e6": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-72f48e91-e8": {
+  "rules": "different",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "different"
+ },
+ "PullCube-8b06ce1b-e10": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-b1800bed-e12": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-c47d7772-e14": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-7c41a073-e16": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-767931ab-e2": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-81e1f516-e6": {
+  "rules": "partly",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-b03d2592-e10": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-9738a131-e0": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-da9675fb-e4": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-09a1d0bc-e6": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "partly"
+ },
+ "PullCube-815197c4-e8": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "partly"
+ },
+ "PullCube-c86520d1-e10": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-060e5647-e12": {
+  "rules": "different",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "different"
+ },
+ "PullCube-8aaf85a4-e14": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-988d5464-e16": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-3dc0d7b5-e18": {
+  "rules": "different",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "partly"
+ },
+ "PullCubeTool-a38868da-e0": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "different"
+ },
+ "PullCubeTool-47158559-e14": {
+  "rules": "different",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-61994b54-e0": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "partly"
+ },
+ "PullCubeTool-a5e8f8c2-e18": {
+  "rules": "different",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "partly"
+ },
+ "PullCubeTool-9c38ad87-e20": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-bba5c327-e4": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "partly"
+ },
+ "PullCubeTool-060f169c-e4": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-a05cd3c2-e6": {
+  "rules": "partly",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "different"
+ },
+ "PullCubeTool-6c3a2291-e8": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-4d4a0081-e12": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-ad6a7680-e16": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-089b02e0-e18": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-2e31d957-e22": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "different"
+ },
+ "PullCubeTool-aaa6c553-e24": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "partly"
+ },
+ "PullCubeTool-337e2153-e2": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-497255a7-e6": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-40855224-e12": {
+  "rules": "partly",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-05dcae25-e14": {
+  "rules": "partly",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-dc7008bf-e18": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "partly"
+ },
+ "PullCubeTool-5860f46f-e20": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-bb61bd01-e2": {
+  "rules": "different",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "partly"
+ },
+ "PullCubeTool-7100a0a7-e4": {
+  "rules": "different",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-5cbec7ed-e6": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-a300de04-e8": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-4bb2b04d-e12": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-12ff4bf1-e22": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-eb92fdaf-e2": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-ae752dba-e6": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-4d91ee0a-e8": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-de2b00be-e10": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-dd3c9cdc-e12": {
+  "rules": "partly",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-a3535c12-e16": {
+  "rules": "partly",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-0070ae1e-e18": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-ab516bbf-e4": {
+  "rules": "partly",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "partly"
+ },
+ "PushCube-31a656cb-e6": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-713bf6b7-e10": {
+  "rules": "partly",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "partly"
+ },
+ "PushCube-dd707673-e4": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-159c1b7b-e12": {
+  "rules": "partly",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-c05076b2-e14": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-166fbf47-e16": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "partly"
+ },
+ "StackCube-39c37c3c-e0": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-61cca296-e2": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-42d749b3-e4": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-f4908e10-e6": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-6e385b0f-e8": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-05068295-e10": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-04fb0053-e14": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-825e1c3d-e16": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-362db323-e18": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-f1407c66-e20": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-a99e8f10-e22": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-96fc0be0-e24": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-ea16b3f8-e6": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "partly"
+ },
+ "StackCube-e218392c-e8": {
+  "rules": "partly",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "partly"
+ },
+ "StackCube-5fd6fbb3-e10": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "partly"
+ },
+ "StackCube-516c574e-e12": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-4fc4ebd0-e14": {
+  "rules": "partly",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "partly"
+ },
+ "StackCube-3a455bd0-e16": {
+  "rules": "partly",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "partly"
+ },
+ "StackCube-fdba5b1b-e18": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "partly"
+ },
+ "StackCube-09182868-e22": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "partly"
+ },
+ "StackCube-b747ac19-e24": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-47f0cfdb-e0": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-82e126cf-e8": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-cc27a870-e16": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-b60b5b16-e0": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-c244fd8a-e2": {
+  "rules": "partly",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-ee40959b-e4": {
+  "rules": "partly",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-a3e9c43d-e6": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-47c714c9-e8": {
+  "rules": "partly",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-015fe0e0-e10": {
+  "rules": "partly",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-db25239a-e12": {
+  "rules": "partly",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-aa616858-e14": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-0977b0e8-e16": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-2c6eb44c-e18": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-30ca2088-e22": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-55438ff4-e9": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-5e1cdf6c-e11": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-14fb8c7b-e13": {
+  "rules": "partly",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-cb060338-e15": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-b6dd24e7-e17": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-496ffa94-e19": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-b90e8aab-e1": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-3af664bf-e5": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "partly"
+ },
+ "PullCube-f9d63df5-e9": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-7d0a77e6-e13": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-8350157b-e1": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "partly"
+ },
+ "PullCube-3a8bc399-e3": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "partly"
+ },
+ "PullCube-3513d0a2-e5": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-78482728-e7": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-dd88f079-e9": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-aff32dae-e15": {
+  "rules": "partly",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCube-70786e25-e19": {
+  "rules": "partly",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "different"
+ },
+ "PullCubeTool-d3063209-e1": {
+  "rules": "partly",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-b0a109c8-e9": {
+  "rules": "partly",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "partly"
+ },
+ "PullCubeTool-24adbc3a-e21": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "partly"
+ },
+ "PullCubeTool-fcd36908-e7": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-3581b47e-e1": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "partly"
+ },
+ "PullCubeTool-eb7f65c9-e7": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "partly"
+ },
+ "PullCubeTool-3195d448-e17": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "different"
+ },
+ "PullCubeTool-f0f8dca9-e21": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-6d1b7855-e23": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-840808d6-e1": {
+  "rules": "partly",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-5c0f0f36-e3": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-4e54b12f-e5": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-1ef80097-e9": {
+  "rules": "partly",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-40855224-e13": {
+  "rules": "partly",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "different"
+ },
+ "PullCubeTool-238ce2f9-e17": {
+  "rules": "partly",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-4ae04011-e21": {
+  "rules": "partly",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-5d1abab3-e23": {
+  "rules": "partly",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-69f14651-e3": {
+  "rules": "different",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-614797a1-e5": {
+  "rules": "partly",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-4bb2b04d-e11": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-c2d8df83-e13": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-b41428f6-e15": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-bbbc26fe-e17": {
+  "rules": "different",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-4559049c-e19": {
+  "rules": "different",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-17cd9ea4-e21": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PullCubeTool-02cbb6e3-e23": {
+  "rules": "partly",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-f9a1c071-e3": {
+  "rules": "different",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "different"
+ },
+ "PushCube-febd3e64-e5": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-2efa7393-e13": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-4780d932-e15": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-e992998f-e17": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-b63a7b1a-e19": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-6297db5c-e9": {
+  "rules": "partly",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-bce2db94-e11": {
+  "rules": "partly",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "partly"
+ },
+ "PushCube-3c676826-e13": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-b9fe6e40-e15": {
+  "rules": "partly",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "different"
+ },
+ "PushCube-b9c5bbf6-e3": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-c955d6c7-e7": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-329cb118-e9": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-03e8125c-e11": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-3b8c2767-e13": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "partly"
+ },
+ "PushCube-05b70088-e17": {
+  "rules": "partly",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "PushCube-b0757d3d-e19": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "different",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-d43c6b30-e3": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-b3284ede-e5": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-0592dad9-e11": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-9f6ec61f-e13": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "partly"
+ },
+ "StackCube-b886e68d-e15": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-20146eb0-e19": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-a023464f-e21": {
+  "rules": "same",
+  "llm-raw": "same",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-74ec3519-e23": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-3b5fb012-e1": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "partly"
+ },
+ "StackCube-9c5efc71-e3": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "partly"
+ },
+ "StackCube-7836a809-e5": {
+  "rules": "different",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-8a251192-e7": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-e757e362-e9": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-03562711-e11": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-741d25ab-e17": {
+  "rules": "partly",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-5a2e3fc6-e21": {
+  "rules": "different",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "partly",
+  "rules+llm-explain": "partly"
+ },
+ "StackCube-4be0d860-e15": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-91ecd35b-e17": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-e8947207-e21": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-07443a1a-e1": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-6d957b13-e3": {
+  "rules": "same",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-32ed153d-e5": {
+  "rules": "partly",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-b18b04df-e7": {
+  "rules": "partly",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-823ceec4-e9": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-93ad1067-e11": {
+  "rules": "partly",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-9872d09c-e15": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-a5c165b4-e17": {
+  "rules": "partly",
+  "llm-raw": "partly",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-f8dbdcda-e19": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ },
+ "StackCube-9d57d9b7-e23": {
+  "rules": "same",
+  "llm-raw": "different",
+  "llm-memory+rules-v2": "same",
+  "rules+llm-explain": "same"
+ }
+}

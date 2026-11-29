@@ -67,6 +67,9 @@ class LocalLLM:
         try:
             with urllib.request.urlopen(request, timeout=self.timeout) as response:
                 payload = json.load(response)
+        except urllib.error.HTTPError as error:  # the server answered, but refused the request
+            detail = error.read().decode("utf-8", "replace")[:300]
+            raise ValueError(f"LLM server rejected the request ({error.code}): {detail}") from error
         except urllib.error.URLError as error:
             raise ConnectionError(
                 f"No LLM server at {self.base_url} ({error}). Start llama-server first; see README."

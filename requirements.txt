@@ -1,3 +1,6 @@
 # The memory core needs only the Python 3.11+ standard library.
 # This is required only for the optional hybrid (dense) retrieval method.
 sentence-transformers>=3.0
+# Only for the RoboFAC adapter (robofac/):
+h5py>=3.10
+numpy>=1.26
