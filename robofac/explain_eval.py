@@ -23,7 +23,7 @@ from llm import LocalLLM
 from robofac.adapter import load_runs
 from robofac.benchmark import CACHE, DATA
 
-CANDIDATES = ("rules", "llm-raw", "llm-memory+rules-v2", "rules+llm-explain")
+CANDIDATES = ("rules", "llm-raw", "llm-memory+rules-v2", "rules+llm-explain", "rules+knowledge+llm-explain")
 JUDGE_SYSTEM = """You compare two explanations of why a robot task failed.
 The reference comes from the dataset's annotations. Decide whether the candidate names the same cause: the same stage of the task and the same kind of problem (for example: wrong position, wrong angle, loose grip or slipping, gripper closed at the wrong time).
 Answer "same" if both agree on stage and kind of problem, "partly" if they agree on only one of them, "different" otherwise. Wording and detail do not matter. Return only JSON."""

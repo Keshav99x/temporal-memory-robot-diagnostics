@@ -53,5 +53,28 @@ class RoboFACAdapterTests(unittest.TestCase):
         self.assertEqual(rule_answer(run)["error_type"], "Grasping error")
 
 
+
+@unittest.skipUnless(AVAILABLE, "h5py not installed")
+class ConsolidationTests(unittest.TestCase):
+    def test_likely_cause_needs_support_and_a_clear_majority(self):
+        from robofac.consolidate import likely_cause
+        from semantic import Fact, SemanticMemory
+
+        class FakeRun:
+            task = "StackCube"
+            phases = [{"phase": "reach", "outcome": "failed", "finding": "position offset at approach"}]
+
+        semantic = SemanticMemory()
+        semantic.add_fact(Fact("C1", "StackCube/reach/position offset at approach", "caused_by",
+                               {"counts": [["grasp", "Position deviation", 10], ["reach", "Position deviation", 3]], "total": 13},
+                               episodes=["a/p1"], support=13))
+        self.assertEqual(likely_cause(semantic, FakeRun())[:2], ("grasp", "Position deviation"))
+        weak = SemanticMemory()
+        weak.add_fact(Fact("C1", "StackCube/reach/position offset at approach", "caused_by",
+                           {"counts": [["grasp", "Position deviation", 5], ["reach", "Position deviation", 4]], "total": 9},
+                           episodes=["a/p1"], support=9))
+        self.assertIsNone(likely_cause(weak, FakeRun()))   # 5/9 is below the 60 percent share
+
+
 if __name__ == "__main__":
     unittest.main()

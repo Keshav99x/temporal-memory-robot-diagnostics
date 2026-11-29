@@ -1,0 +1,1696 @@
+{
+ "entities": [
+  {
+   "id": "gripper",
+   "type": "component",
+   "name": "gripper",
+   "aliases": [
+    "fingers",
+    "hand",
+    "jaws"
+   ],
+   "definition": "two-finger parallel gripper of the Franka Panda arm",
+   "source": ""
+  },
+  {
+   "id": "tool_tip",
+   "type": "component",
+   "name": "tool tip",
+   "aliases": [
+    "TCP",
+    "fingertips"
+   ],
+   "definition": "the point between the fingertips, computed by forward kinematics",
+   "source": ""
+  },
+  {
+   "id": "cube",
+   "type": "object",
+   "name": "cube",
+   "aliases": [
+    "block",
+    "box"
+   ],
+   "definition": "4 cm cube",
+   "source": ""
+  },
+  {
+   "id": "cubeA",
+   "type": "object",
+   "name": "cubeA",
+   "aliases": [
+    "cube A",
+    "red cube"
+   ],
+   "definition": "the 4 cm cube to be stacked",
+   "source": ""
+  },
+  {
+   "id": "cubeB",
+   "type": "object",
+   "name": "cubeB",
+   "aliases": [
+    "cube B",
+    "green cube"
+   ],
+   "definition": "the 4 cm cube to stack on",
+   "source": ""
+  },
+  {
+   "id": "l_shape_tool",
+   "type": "object",
+   "name": "l_shape_tool",
+   "aliases": [
+    "L-shaped tool",
+    "tool",
+    "hook"
+   ],
+   "definition": "L-shaped tool used to pull the cube",
+   "source": ""
+  },
+  {
+   "id": "goal_region",
+   "type": "object",
+   "name": "goal_region",
+   "aliases": [
+    "goal",
+    "target region"
+   ],
+   "definition": "area the cube must reach",
+   "source": ""
+  },
+  {
+   "id": "goal_site",
+   "type": "object",
+   "name": "goal_site",
+   "aliases": [
+    "goal position"
+   ],
+   "definition": "point the cube must reach",
+   "source": ""
+  },
+  {
+   "id": "peg",
+   "type": "object",
+   "name": "peg",
+   "aliases": [
+    "long block"
+   ],
+   "definition": "peg to stand upright",
+   "source": ""
+  },
+  {
+   "id": "task:PickCube",
+   "type": "task",
+   "name": "PickCube",
+   "aliases": [],
+   "definition": "pick up the cube and move it to the goal position",
+   "source": ""
+  },
+  {
+   "id": "task:StackCube",
+   "type": "task",
+   "name": "StackCube",
+   "aliases": [],
+   "definition": "pick up cube A and stack it on cube B",
+   "source": ""
+  },
+  {
+   "id": "task:PushCube",
+   "type": "task",
+   "name": "PushCube",
+   "aliases": [],
+   "definition": "push the cube into the goal region",
+   "source": ""
+  },
+  {
+   "id": "task:PullCube",
+   "type": "task",
+   "name": "PullCube",
+   "aliases": [],
+   "definition": "pull the cube into the goal region",
+   "source": ""
+  },
+  {
+   "id": "task:PullCubeTool",
+   "type": "task",
+   "name": "PullCubeTool",
+   "aliases": [],
+   "definition": "grasp the L-shaped tool and use it to pull the cube",
+   "source": ""
+  },
+  {
+   "id": "task:LiftPegUpright",
+   "type": "task",
+   "name": "LiftPegUpright",
+   "aliases": [],
+   "definition": "lift the peg and stand it upright",
+   "source": ""
+  },
+  {
+   "id": "error:Position deviation",
+   "type": "error_category",
+   "name": "Position deviation",
+   "aliases": [],
+   "definition": "the gripper, tool or object was in the wrong place or moved along the wrong path",
+   "source": "RoboFAC error categories"
+  },
+  {
+   "id": "error:Orientation deviation",
+   "type": "error_category",
+   "name": "Orientation deviation",
+   "aliases": [],
+   "definition": "the gripper or tool was at the wrong angle",
+   "source": "RoboFAC error categories"
+  },
+  {
+   "id": "error:Grasping error",
+   "type": "error_category",
+   "name": "Grasping error",
+   "aliases": [],
+   "definition": "the grip was too loose or the object slipped",
+   "source": "RoboFAC error categories"
+  },
+  {
+   "id": "error:Timing error",
+   "type": "error_category",
+   "name": "Timing error",
+   "aliases": [],
+   "definition": "the gripper closed or opened at the wrong time",
+   "source": "RoboFAC error categories"
+  }
+ ],
+ "facts": [
+  {
+   "id": "K:PullCube:contact_lateral",
+   "subject": "PullCube/contact_lateral",
+   "relation": "normal_range",
+   "value": [
+    0.1,
+    5.1
+   ],
+   "unit": "cm",
+   "text": "In 10 earlier fault-free PullCube phases, the sideways offset of the contact point from the cube-goal line was 0.1-5.1 cm (median 2.15).",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCube-15eed272-e12/p1",
+    "PullCube-197388c3-e8/p1",
+    "PullCube-559de0ef-e14/p1",
+    "PullCube-7304687e-e0/p1",
+    "PullCube-73249ad2-e4/p1",
+    "PullCube-767931ab-e2/p1",
+    "PullCube-81e1f516-e6/p1",
+    "PullCube-b03d2592-e10/p1",
+    "PullCube-d2740f16-e18/p1",
+    "PullCube-d367af42-e16/p1"
+   ],
+   "support": 10
+  },
+  {
+   "id": "K:PullCubeTool:approach_offset",
+   "subject": "PullCubeTool/approach_offset",
+   "relation": "normal_range",
+   "value": [
+    1.1,
+    3.4
+   ],
+   "unit": "cm",
+   "text": "In 76 earlier fault-free PullCubeTool phases, the sideways offset of the tool tip from the object centre when the gripper starts closing was 1.1-3.4 cm (median 1.8).",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCubeTool-04ffc0f9-e18/p1",
+    "PullCubeTool-050e45d2-e14/p1",
+    "PullCubeTool-05dcae25-e14/p1",
+    "PullCubeTool-060f169c-e4/p1",
+    "PullCubeTool-08318a80-e10/p1",
+    "PullCubeTool-089b02e0-e18/p1",
+    "PullCubeTool-09c6cb6c-e24/p1",
+    "PullCubeTool-0aff19d2-e18/p1",
+    "PullCubeTool-10eb67a8-e12/p1",
+    "PullCubeTool-1111616a-e10/p1",
+    "PullCubeTool-1ba88ad2-e8/p1",
+    "PullCubeTool-2b6f5ed3-e22/p1",
+    "PullCubeTool-2e31d957-e22/p1",
+    "PullCubeTool-2ed6a6ba-e2/p1",
+    "PullCubeTool-337e2153-e2/p1",
+    "PullCubeTool-378cf68b-e20/p1",
+    "PullCubeTool-40855224-e12/p1",
+    "PullCubeTool-41f28230-e14/p1",
+    "PullCubeTool-45a3f321-e6/p1",
+    "PullCubeTool-45a3f321-e8/p1",
+    "PullCubeTool-47158559-e14/p1",
+    "PullCubeTool-493724ee-e22/p1",
+    "PullCubeTool-495996af-e24/p1",
+    "PullCubeTool-497255a7-e6/p1",
+    "PullCubeTool-4b1bfac6-e6/p1",
+    "PullCubeTool-4d4a0081-e12/p1",
+    "PullCubeTool-5860f46f-e20/p1",
+    "PullCubeTool-58d09cb1-e20/p1",
+    "PullCubeTool-5926acd8-e20/p1",
+    "PullCubeTool-5eeb8c00-e16/p1",
+    "PullCubeTool-61994b54-e0/p1",
+    "PullCubeTool-6c3a2291-e8/p1",
+    "PullCubeTool-6fd6e40a-e6/p1",
+    "PullCubeTool-7b9d9ddf-e0/p1",
+    "PullCubeTool-81626a62-e0/p1",
+    "PullCubeTool-8249d344-e18/p1",
+    "PullCubeTool-879b29e6-e10/p1",
+    "PullCubeTool-891fe9a2-e22/p1",
+    "PullCubeTool-8adf24de-e22/p1",
+    "PullCubeTool-926ff771-e14/p1",
+    "PullCubeTool-94967256-e16/p1",
+    "PullCubeTool-95b4800a-e10/p1",
+    "PullCubeTool-96a778e1-e4/p1",
+    "PullCubeTool-9c38ad87-e20/p1",
+    "PullCubeTool-9d000ce1-e8/p1",
+    "PullCubeTool-a05cd3c2-e6/p1",
+    "PullCubeTool-a346caaa-e4/p1",
+    "PullCubeTool-a38868da-e0/p1",
+    "PullCubeTool-a43df4ab-e22/p1",
+    "PullCubeTool-a5012c11-e8/p1",
+    "PullCubeTool-a5e8f8c2-e18/p1",
+    "PullCubeTool-aaa6c553-e24/p1",
+    "PullCubeTool-ad6a7680-e16/p1",
+    "PullCubeTool-ada35d03-e10/p1",
+    "PullCubeTool-b09f3d90-e18/p1",
+    "PullCubeTool-b6972087-e12/p1",
+    "PullCubeTool-b8b7a9f7-e4/p1",
+    "PullCubeTool-bac191ec-e2/p1",
+    "PullCubeTool-bba5c327-e4/p1",
+    "PullCubeTool-bd913a8a-e10/p1",
+    "PullCubeTool-cf795b39-e6/p1",
+    "PullCubeTool-d341b369-e2/p1",
+    "PullCubeTool-dc7008bf-e18/p1",
+    "PullCubeTool-dddb529b-e4/p1",
+    "PullCubeTool-dea2dc51-e16/p1",
+    "PullCubeTool-e1548b7a-e24/p1",
+    "PullCubeTool-e2e402c8-e0/p1",
+    "PullCubeTool-e55bf8d9-e24/p1",
+    "PullCubeTool-ec618bfc-e14/p1",
+    "PullCubeTool-f0536d40-e16/p1",
+    "PullCubeTool-f140dae8-e0/p1",
+    "PullCubeTool-f2a324c2-e2/p1",
+    "PullCubeTool-f43dcfdb-e20/p1",
+    "PullCubeTool-f4d37391-e24/p1",
+    "PullCubeTool-fbb93038-e2/p1",
+    "PullCubeTool-ffa392eb-e12/p1"
+   ],
+   "support": 76
+  },
+  {
+   "id": "K:PullCubeTool:approach_turn",
+   "subject": "PullCubeTool/approach_turn",
+   "relation": "normal_range",
+   "value": [
+    0.0,
+    14.0
+   ],
+   "unit": "degrees",
+   "text": "In 76 earlier fault-free PullCubeTool phases, the angle between the finger axis and the nearest object face when the gripper starts closing was 0-14 degrees (median 0).",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCubeTool-04ffc0f9-e18/p1",
+    "PullCubeTool-050e45d2-e14/p1",
+    "PullCubeTool-05dcae25-e14/p1",
+    "PullCubeTool-060f169c-e4/p1",
+    "PullCubeTool-08318a80-e10/p1",
+    "PullCubeTool-089b02e0-e18/p1",
+    "PullCubeTool-09c6cb6c-e24/p1",
+    "PullCubeTool-0aff19d2-e18/p1",
+    "PullCubeTool-10eb67a8-e12/p1",
+    "PullCubeTool-1111616a-e10/p1",
+    "PullCubeTool-1ba88ad2-e8/p1",
+    "PullCubeTool-2b6f5ed3-e22/p1",
+    "PullCubeTool-2e31d957-e22/p1",
+    "PullCubeTool-2ed6a6ba-e2/p1",
+    "PullCubeTool-337e2153-e2/p1",
+    "PullCubeTool-378cf68b-e20/p1",
+    "PullCubeTool-40855224-e12/p1",
+    "PullCubeTool-41f28230-e14/p1",
+    "PullCubeTool-45a3f321-e6/p1",
+    "PullCubeTool-45a3f321-e8/p1",
+    "PullCubeTool-47158559-e14/p1",
+    "PullCubeTool-493724ee-e22/p1",
+    "PullCubeTool-495996af-e24/p1",
+    "PullCubeTool-497255a7-e6/p1",
+    "PullCubeTool-4b1bfac6-e6/p1",
+    "PullCubeTool-4d4a0081-e12/p1",
+    "PullCubeTool-5860f46f-e20/p1",
+    "PullCubeTool-58d09cb1-e20/p1",
+    "PullCubeTool-5926acd8-e20/p1",
+    "PullCubeTool-5eeb8c00-e16/p1",
+    "PullCubeTool-61994b54-e0/p1",
+    "PullCubeTool-6c3a2291-e8/p1",
+    "PullCubeTool-6fd6e40a-e6/p1",
+    "PullCubeTool-7b9d9ddf-e0/p1",
+    "PullCubeTool-81626a62-e0/p1",
+    "PullCubeTool-8249d344-e18/p1",
+    "PullCubeTool-879b29e6-e10/p1",
+    "PullCubeTool-891fe9a2-e22/p1",
+    "PullCubeTool-8adf24de-e22/p1",
+    "PullCubeTool-926ff771-e14/p1",
+    "PullCubeTool-94967256-e16/p1",
+    "PullCubeTool-95b4800a-e10/p1",
+    "PullCubeTool-96a778e1-e4/p1",
+    "PullCubeTool-9c38ad87-e20/p1",
+    "PullCubeTool-9d000ce1-e8/p1",
+    "PullCubeTool-a05cd3c2-e6/p1",
+    "PullCubeTool-a346caaa-e4/p1",
+    "PullCubeTool-a38868da-e0/p1",
+    "PullCubeTool-a43df4ab-e22/p1",
+    "PullCubeTool-a5012c11-e8/p1",
+    "PullCubeTool-a5e8f8c2-e18/p1",
+    "PullCubeTool-aaa6c553-e24/p1",
+    "PullCubeTool-ad6a7680-e16/p1",
+    "PullCubeTool-ada35d03-e10/p1",
+    "PullCubeTool-b09f3d90-e18/p1",
+    "PullCubeTool-b6972087-e12/p1",
+    "PullCubeTool-b8b7a9f7-e4/p1",
+    "PullCubeTool-bac191ec-e2/p1",
+    "PullCubeTool-bba5c327-e4/p1",
+    "PullCubeTool-bd913a8a-e10/p1",
+    "PullCubeTool-cf795b39-e6/p1",
+    "PullCubeTool-d341b369-e2/p1",
+    "PullCubeTool-dc7008bf-e18/p1",
+    "PullCubeTool-dddb529b-e4/p1",
+    "PullCubeTool-dea2dc51-e16/p1",
+    "PullCubeTool-e1548b7a-e24/p1",
+    "PullCubeTool-e2e402c8-e0/p1",
+    "PullCubeTool-e55bf8d9-e24/p1",
+    "PullCubeTool-ec618bfc-e14/p1",
+    "PullCubeTool-f0536d40-e16/p1",
+    "PullCubeTool-f140dae8-e0/p1",
+    "PullCubeTool-f2a324c2-e2/p1",
+    "PullCubeTool-f43dcfdb-e20/p1",
+    "PullCubeTool-f4d37391-e24/p1",
+    "PullCubeTool-fbb93038-e2/p1",
+    "PullCubeTool-ffa392eb-e12/p1"
+   ],
+   "support": 76
+  },
+  {
+   "id": "K:PullCubeTool:follow_ratio",
+   "subject": "PullCubeTool/follow_ratio",
+   "relation": "normal_range",
+   "value": [
+    43.0,
+    100.0
+   ],
+   "unit": "percent",
+   "text": "In 30 earlier fault-free PullCubeTool phases, the share of the tool's motion the cube followed while pulling was 43-100 percent (median 99.5).",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCubeTool-09c6cb6c-e24/p5",
+    "PullCubeTool-0aff19d2-e18/p5",
+    "PullCubeTool-2b6f5ed3-e22/p5",
+    "PullCubeTool-2ed6a6ba-e2/p5",
+    "PullCubeTool-378cf68b-e20/p5",
+    "PullCubeTool-495996af-e24/p5",
+    "PullCubeTool-4b1bfac6-e6/p5",
+    "PullCubeTool-5eeb8c00-e16/p5",
+    "PullCubeTool-6fd6e40a-e6/p5",
+    "PullCubeTool-7b9d9ddf-e0/p5",
+    "PullCubeTool-81626a62-e0/p5",
+    "PullCubeTool-8249d344-e18/p5",
+    "PullCubeTool-879b29e6-e10/p5",
+    "PullCubeTool-8adf24de-e22/p5",
+    "PullCubeTool-926ff771-e14/p5",
+    "PullCubeTool-95b4800a-e10/p5",
+    "PullCubeTool-96a778e1-e4/p5",
+    "PullCubeTool-a346caaa-e4/p5",
+    "PullCubeTool-a43df4ab-e22/p5",
+    "PullCubeTool-ada35d03-e10/p5",
+    "PullCubeTool-b09f3d90-e18/p5",
+    "PullCubeTool-b6972087-e12/p5",
+    "PullCubeTool-d341b369-e2/p5",
+    "PullCubeTool-dddb529b-e4/p5",
+    "PullCubeTool-e1548b7a-e24/p5",
+    "PullCubeTool-e2e402c8-e0/p5",
+    "PullCubeTool-e55bf8d9-e24/p5",
+    "PullCubeTool-ec618bfc-e14/p5",
+    "PullCubeTool-f4d37391-e24/p5",
+    "PullCubeTool-ffa392eb-e12/p5"
+   ],
+   "support": 30
+  },
+  {
+   "id": "K:PullCubeTool:grip_width",
+   "subject": "PullCubeTool/grip_width",
+   "relation": "normal_range",
+   "value": [
+    4.6,
+    5.2
+   ],
+   "unit": "cm",
+   "text": "In 60 earlier fault-free PullCubeTool phases, the finger opening while holding the object was 4.6-5.2 cm (median 4.6).",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCubeTool-04ffc0f9-e18/p2",
+    "PullCubeTool-050e45d2-e14/p2",
+    "PullCubeTool-05dcae25-e14/p2",
+    "PullCubeTool-060f169c-e4/p2",
+    "PullCubeTool-089b02e0-e18/p2",
+    "PullCubeTool-09c6cb6c-e24/p2",
+    "PullCubeTool-0aff19d2-e18/p2",
+    "PullCubeTool-10eb67a8-e12/p2",
+    "PullCubeTool-1111616a-e10/p2",
+    "PullCubeTool-2b6f5ed3-e22/p2",
+    "PullCubeTool-2e31d957-e22/p2",
+    "PullCubeTool-2ed6a6ba-e2/p2",
+    "PullCubeTool-337e2153-e2/p2",
+    "PullCubeTool-378cf68b-e20/p2",
+    "PullCubeTool-40855224-e12/p2",
+    "PullCubeTool-493724ee-e22/p2",
+    "PullCubeTool-495996af-e24/p2",
+    "PullCubeTool-497255a7-e6/p2",
+    "PullCubeTool-4b1bfac6-e6/p2",
+    "PullCubeTool-4d4a0081-e12/p2",
+    "PullCubeTool-5860f46f-e20/p2",
+    "PullCubeTool-58d09cb1-e20/p2",
+    "PullCubeTool-5926acd8-e20/p2",
+    "PullCubeTool-5eeb8c00-e16/p2",
+    "PullCubeTool-6c3a2291-e8/p2",
+    "PullCubeTool-6fd6e40a-e6/p2",
+    "PullCubeTool-7b9d9ddf-e0/p2",
+    "PullCubeTool-81626a62-e0/p2",
+    "PullCubeTool-8249d344-e18/p2",
+    "PullCubeTool-879b29e6-e10/p2",
+    "PullCubeTool-8adf24de-e22/p2",
+    "PullCubeTool-926ff771-e14/p2",
+    "PullCubeTool-94967256-e16/p2",
+    "PullCubeTool-95b4800a-e10/p2",
+    "PullCubeTool-96a778e1-e4/p2",
+    "PullCubeTool-9d000ce1-e8/p2",
+    "PullCubeTool-a05cd3c2-e6/p2",
+    "PullCubeTool-a346caaa-e4/p2",
+    "PullCubeTool-a43df4ab-e22/p2",
+    "PullCubeTool-a5012c11-e8/p2",
+    "PullCubeTool-aaa6c553-e24/p2",
+    "PullCubeTool-ad6a7680-e16/p2",
+    "PullCubeTool-ada35d03-e10/p2",
+    "PullCubeTool-b09f3d90-e18/p2",
+    "PullCubeTool-b6972087-e12/p2",
+    "PullCubeTool-bac191ec-e2/p2",
+    "PullCubeTool-bba5c327-e4/p2",
+    "PullCubeTool-bd913a8a-e10/p2",
+    "PullCubeTool-d341b369-e2/p2",
+    "PullCubeTool-dc7008bf-e18/p2",
+    "PullCubeTool-dddb529b-e4/p2",
+    "PullCubeTool-dea2dc51-e16/p2",
+    "PullCubeTool-e1548b7a-e24/p2",
+    "PullCubeTool-e2e402c8-e0/p2",
+    "PullCubeTool-e55bf8d9-e24/p2",
+    "PullCubeTool-ec618bfc-e14/p2",
+    "PullCubeTool-f140dae8-e0/p2",
+    "PullCubeTool-f4d37391-e24/p2",
+    "PullCubeTool-fbb93038-e2/p2",
+    "PullCubeTool-ffa392eb-e12/p2"
+   ],
+   "support": 60
+  },
+  {
+   "id": "K:PullCubeTool:held_turn",
+   "subject": "PullCubeTool/held_turn",
+   "relation": "normal_range",
+   "value": [
+    0.0,
+    8.0
+   ],
+   "unit": "degrees",
+   "text": "In 60 earlier fault-free PullCubeTool phases, the angle at which the tool is held was 0-8 degrees (median 0).",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCubeTool-04ffc0f9-e18/p2",
+    "PullCubeTool-050e45d2-e14/p2",
+    "PullCubeTool-05dcae25-e14/p2",
+    "PullCubeTool-060f169c-e4/p2",
+    "PullCubeTool-089b02e0-e18/p2",
+    "PullCubeTool-09c6cb6c-e24/p2",
+    "PullCubeTool-0aff19d2-e18/p2",
+    "PullCubeTool-10eb67a8-e12/p2",
+    "PullCubeTool-1111616a-e10/p2",
+    "PullCubeTool-2b6f5ed3-e22/p2",
+    "PullCubeTool-2e31d957-e22/p2",
+    "PullCubeTool-2ed6a6ba-e2/p2",
+    "PullCubeTool-337e2153-e2/p2",
+    "PullCubeTool-378cf68b-e20/p2",
+    "PullCubeTool-40855224-e12/p2",
+    "PullCubeTool-493724ee-e22/p2",
+    "PullCubeTool-495996af-e24/p2",
+    "PullCubeTool-497255a7-e6/p2",
+    "PullCubeTool-4b1bfac6-e6/p2",
+    "PullCubeTool-4d4a0081-e12/p2",
+    "PullCubeTool-5860f46f-e20/p2",
+    "PullCubeTool-58d09cb1-e20/p2",
+    "PullCubeTool-5926acd8-e20/p2",
+    "PullCubeTool-5eeb8c00-e16/p2",
+    "PullCubeTool-6c3a2291-e8/p2",
+    "PullCubeTool-6fd6e40a-e6/p2",
+    "PullCubeTool-7b9d9ddf-e0/p2",
+    "PullCubeTool-81626a62-e0/p2",
+    "PullCubeTool-8249d344-e18/p2",
+    "PullCubeTool-879b29e6-e10/p2",
+    "PullCubeTool-8adf24de-e22/p2",
+    "PullCubeTool-926ff771-e14/p2",
+    "PullCubeTool-94967256-e16/p2",
+    "PullCubeTool-95b4800a-e10/p2",
+    "PullCubeTool-96a778e1-e4/p2",
+    "PullCubeTool-9d000ce1-e8/p2",
+    "PullCubeTool-a05cd3c2-e6/p2",
+    "PullCubeTool-a346caaa-e4/p2",
+    "PullCubeTool-a43df4ab-e22/p2",
+    "PullCubeTool-a5012c11-e8/p2",
+    "PullCubeTool-aaa6c553-e24/p2",
+    "PullCubeTool-ad6a7680-e16/p2",
+    "PullCubeTool-ada35d03-e10/p2",
+    "PullCubeTool-b09f3d90-e18/p2",
+    "PullCubeTool-b6972087-e12/p2",
+    "PullCubeTool-bac191ec-e2/p2",
+    "PullCubeTool-bba5c327-e4/p2",
+    "PullCubeTool-bd913a8a-e10/p2",
+    "PullCubeTool-d341b369-e2/p2",
+    "PullCubeTool-dc7008bf-e18/p2",
+    "PullCubeTool-dddb529b-e4/p2",
+    "PullCubeTool-dea2dc51-e16/p2",
+    "PullCubeTool-e1548b7a-e24/p2",
+    "PullCubeTool-e2e402c8-e0/p2",
+    "PullCubeTool-e55bf8d9-e24/p2",
+    "PullCubeTool-ec618bfc-e14/p2",
+    "PullCubeTool-f140dae8-e0/p2",
+    "PullCubeTool-f4d37391-e24/p2",
+    "PullCubeTool-fbb93038-e2/p2",
+    "PullCubeTool-ffa392eb-e12/p2"
+   ],
+   "support": 60
+  },
+  {
+   "id": "K:PullCubeTool:lift_speed",
+   "subject": "PullCubeTool/lift_speed",
+   "relation": "normal_range",
+   "value": [
+    22.0,
+    68.0
+   ],
+   "unit": "cm/s",
+   "text": "In 52 earlier fault-free PullCubeTool phases, the peak tool-tip speed while lifting was 22-68 cm/s (median 27.5).",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCubeTool-050e45d2-e14/p3",
+    "PullCubeTool-05dcae25-e14/p3",
+    "PullCubeTool-060f169c-e4/p3",
+    "PullCubeTool-089b02e0-e18/p3",
+    "PullCubeTool-09c6cb6c-e24/p3",
+    "PullCubeTool-0aff19d2-e18/p3",
+    "PullCubeTool-1111616a-e10/p3",
+    "PullCubeTool-2b6f5ed3-e22/p3",
+    "PullCubeTool-2e31d957-e22/p3",
+    "PullCubeTool-2ed6a6ba-e2/p3",
+    "PullCubeTool-337e2153-e2/p3",
+    "PullCubeTool-378cf68b-e20/p3",
+    "PullCubeTool-40855224-e12/p3",
+    "PullCubeTool-495996af-e24/p3",
+    "PullCubeTool-497255a7-e6/p3",
+    "PullCubeTool-4b1bfac6-e6/p3",
+    "PullCubeTool-4d4a0081-e12/p3",
+    "PullCubeTool-5860f46f-e20/p3",
+    "PullCubeTool-58d09cb1-e20/p3",
+    "PullCubeTool-5eeb8c00-e16/p3",
+    "PullCubeTool-6c3a2291-e8/p3",
+    "PullCubeTool-6fd6e40a-e6/p3",
+    "PullCubeTool-7b9d9ddf-e0/p3",
+    "PullCubeTool-81626a62-e0/p3",
+    "PullCubeTool-8249d344-e18/p3",
+    "PullCubeTool-879b29e6-e10/p3",
+    "PullCubeTool-8adf24de-e22/p3",
+    "PullCubeTool-926ff771-e14/p3",
+    "PullCubeTool-94967256-e16/p3",
+    "PullCubeTool-95b4800a-e10/p3",
+    "PullCubeTool-96a778e1-e4/p3",
+    "PullCubeTool-9d000ce1-e8/p3",
+    "PullCubeTool-a05cd3c2-e6/p3",
+    "PullCubeTool-a346caaa-e4/p3",
+    "PullCubeTool-a43df4ab-e22/p3",
+    "PullCubeTool-aaa6c553-e24/p3",
+    "PullCubeTool-ad6a7680-e16/p3",
+    "PullCubeTool-ada35d03-e10/p3",
+    "PullCubeTool-b09f3d90-e18/p3",
+    "PullCubeTool-b6972087-e12/p3",
+    "PullCubeTool-bd913a8a-e10/p3",
+    "PullCubeTool-d341b369-e2/p3",
+    "PullCubeTool-dc7008bf-e18/p3",
+    "PullCubeTool-dddb529b-e4/p3",
+    "PullCubeTool-e1548b7a-e24/p3",
+    "PullCubeTool-e2e402c8-e0/p3",
+    "PullCubeTool-e55bf8d9-e24/p3",
+    "PullCubeTool-ec618bfc-e14/p3",
+    "PullCubeTool-f140dae8-e0/p3",
+    "PullCubeTool-f4d37391-e24/p3",
+    "PullCubeTool-fbb93038-e2/p3",
+    "PullCubeTool-ffa392eb-e12/p3"
+   ],
+   "support": 52
+  },
+  {
+   "id": "K:PullCubeTool:lowering_offset",
+   "subject": "PullCubeTool/lowering_offset",
+   "relation": "normal_range",
+   "value": [
+    0.1,
+    1.7
+   ],
+   "unit": "cm",
+   "text": "In 38 earlier fault-free PullCubeTool phases, the distance of the cube from its position for a correct tool lowering was 0.1-1.7 cm (median 0.4).",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCubeTool-05dcae25-e14/p4",
+    "PullCubeTool-09c6cb6c-e24/p4",
+    "PullCubeTool-0aff19d2-e18/p4",
+    "PullCubeTool-2b6f5ed3-e22/p4",
+    "PullCubeTool-2ed6a6ba-e2/p4",
+    "PullCubeTool-337e2153-e2/p4",
+    "PullCubeTool-378cf68b-e20/p4",
+    "PullCubeTool-40855224-e12/p4",
+    "PullCubeTool-495996af-e24/p4",
+    "PullCubeTool-497255a7-e6/p4",
+    "PullCubeTool-4b1bfac6-e6/p4",
+    "PullCubeTool-5860f46f-e20/p4",
+    "PullCubeTool-5eeb8c00-e16/p4",
+    "PullCubeTool-6fd6e40a-e6/p4",
+    "PullCubeTool-7b9d9ddf-e0/p4",
+    "PullCubeTool-81626a62-e0/p4",
+    "PullCubeTool-8249d344-e18/p4",
+    "PullCubeTool-879b29e6-e10/p4",
+    "PullCubeTool-8adf24de-e22/p4",
+    "PullCubeTool-926ff771-e14/p4",
+    "PullCubeTool-94967256-e16/p4",
+    "PullCubeTool-95b4800a-e10/p4",
+    "PullCubeTool-96a778e1-e4/p4",
+    "PullCubeTool-a346caaa-e4/p4",
+    "PullCubeTool-a43df4ab-e22/p4",
+    "PullCubeTool-ada35d03-e10/p4",
+    "PullCubeTool-b09f3d90-e18/p4",
+    "PullCubeTool-b6972087-e12/p4",
+    "PullCubeTool-bd913a8a-e10/p4",
+    "PullCubeTool-d341b369-e2/p4",
+    "PullCubeTool-dc7008bf-e18/p4",
+    "PullCubeTool-dddb529b-e4/p4",
+    "PullCubeTool-e1548b7a-e24/p4",
+    "PullCubeTool-e2e402c8-e0/p4",
+    "PullCubeTool-e55bf8d9-e24/p4",
+    "PullCubeTool-ec618bfc-e14/p4",
+    "PullCubeTool-f4d37391-e24/p4",
+    "PullCubeTool-ffa392eb-e12/p4"
+   ],
+   "support": 38
+  },
+  {
+   "id": "K:PushCube:contact_lateral",
+   "subject": "PushCube/contact_lateral",
+   "relation": "normal_range",
+   "value": [
+    0.0,
+    2.4
+   ],
+   "unit": "cm",
+   "text": "In 12 earlier fault-free PushCube phases, the sideways offset of the contact point from the cube-goal line was 0-2.4 cm (median 0.4).",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PushCube-0033df4a-e18/p1",
+    "PushCube-29b329ed-e12/p1",
+    "PushCube-31a656cb-e6/p1",
+    "PushCube-4044866f-e8/p1",
+    "PushCube-44660c3f-e0/p1",
+    "PushCube-4739bd2a-e2/p1",
+    "PushCube-6da61984-e8/p1",
+    "PushCube-713bf6b7-e10/p1",
+    "PushCube-ab516bbf-e4/p1",
+    "PushCube-bb606e93-e14/p1",
+    "PushCube-da2fe410-e16/p1",
+    "PushCube-f02381df-e18/p1"
+   ],
+   "support": 12
+  },
+  {
+   "id": "K:PushCube:push_path_angle",
+   "subject": "PushCube/push_path_angle",
+   "relation": "normal_range",
+   "value": [
+    4.0,
+    14.0
+   ],
+   "unit": "degrees",
+   "text": "In 6 earlier fault-free PushCube phases, the angle of the pushing or pulling path to the cube-goal direction was 4-14 degrees (median 9.5).",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PushCube-0033df4a-e18/p3",
+    "PushCube-4044866f-e8/p3",
+    "PushCube-44660c3f-e0/p3",
+    "PushCube-6da61984-e8/p3",
+    "PushCube-bb606e93-e14/p3",
+    "PushCube-f02381df-e18/p3"
+   ],
+   "support": 6
+  },
+  {
+   "id": "K:StackCube:approach_offset",
+   "subject": "StackCube/approach_offset",
+   "relation": "normal_range",
+   "value": [
+    0.1,
+    4.2
+   ],
+   "unit": "cm",
+   "text": "In 49 earlier fault-free StackCube phases, the sideways offset of the tool tip from the object centre when the gripper starts closing was 0.1-4.2 cm (median 0.3).",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "StackCube-006c7e9b-e12/p1",
+    "StackCube-015fe0e0-e10/p1",
+    "StackCube-04fb0053-e14/p1",
+    "StackCube-05068295-e10/p1",
+    "StackCube-09182868-e22/p1",
+    "StackCube-0977b0e8-e16/p1",
+    "StackCube-2c6eb44c-e18/p1",
+    "StackCube-2d7e64c7-e14/p1",
+    "StackCube-30ca2088-e22/p1",
+    "StackCube-31848bcf-e6/p1",
+    "StackCube-362db323-e18/p1",
+    "StackCube-39c37c3c-e0/p1",
+    "StackCube-3a455bd0-e16/p1",
+    "StackCube-3f0d2a01-e4/p1",
+    "StackCube-42d749b3-e4/p1",
+    "StackCube-42f5574f-e18/p1",
+    "StackCube-4476135f-e12/p1",
+    "StackCube-47c714c9-e8/p1",
+    "StackCube-4fc4ebd0-e14/p1",
+    "StackCube-515b742a-e20/p1",
+    "StackCube-516c574e-e12/p1",
+    "StackCube-52562363-e0/p1",
+    "StackCube-5fd6fbb3-e10/p1",
+    "StackCube-61cca296-e2/p1",
+    "StackCube-6e385b0f-e8/p1",
+    "StackCube-732743c2-e22/p1",
+    "StackCube-73e6771a-e20/p1",
+    "StackCube-825e1c3d-e16/p1",
+    "StackCube-96fc0be0-e24/p1",
+    "StackCube-a3e9c43d-e6/p1",
+    "StackCube-a99e8f10-e22/p1",
+    "StackCube-aa616858-e14/p1",
+    "StackCube-aba006cf-e4/p1",
+    "StackCube-b60b5b16-e0/p1",
+    "StackCube-b747ac19-e24/p1",
+    "StackCube-c244fd8a-e2/p1",
+    "StackCube-c49eaa3e-e24/p1",
+    "StackCube-c49f9aa1-e2/p1",
+    "StackCube-c9ced193-e2/p1",
+    "StackCube-d926cc51-e24/p1",
+    "StackCube-db25239a-e12/p1",
+    "StackCube-e218392c-e8/p1",
+    "StackCube-e3306a8b-e20/p1",
+    "StackCube-ea16b3f8-e6/p1",
+    "StackCube-ee40959b-e4/p1",
+    "StackCube-f1407c66-e20/p1",
+    "StackCube-f4908e10-e6/p1",
+    "StackCube-f60ba156-e10/p1",
+    "StackCube-fdba5b1b-e18/p1"
+   ],
+   "support": 49
+  },
+  {
+   "id": "K:StackCube:approach_turn",
+   "subject": "StackCube/approach_turn",
+   "relation": "normal_range",
+   "value": [
+    0.0,
+    14.0
+   ],
+   "unit": "degrees",
+   "text": "In 49 earlier fault-free StackCube phases, the angle between the finger axis and the nearest object face when the gripper starts closing was 0-14 degrees (median 0).",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "StackCube-006c7e9b-e12/p1",
+    "StackCube-015fe0e0-e10/p1",
+    "StackCube-04fb0053-e14/p1",
+    "StackCube-05068295-e10/p1",
+    "StackCube-09182868-e22/p1",
+    "StackCube-0977b0e8-e16/p1",
+    "StackCube-2c6eb44c-e18/p1",
+    "StackCube-2d7e64c7-e14/p1",
+    "StackCube-30ca2088-e22/p1",
+    "StackCube-31848bcf-e6/p1",
+    "StackCube-362db323-e18/p1",
+    "StackCube-39c37c3c-e0/p1",
+    "StackCube-3a455bd0-e16/p1",
+    "StackCube-3f0d2a01-e4/p1",
+    "StackCube-42d749b3-e4/p1",
+    "StackCube-42f5574f-e18/p1",
+    "StackCube-4476135f-e12/p1",
+    "StackCube-47c714c9-e8/p1",
+    "StackCube-4fc4ebd0-e14/p1",
+    "StackCube-515b742a-e20/p1",
+    "StackCube-516c574e-e12/p1",
+    "StackCube-52562363-e0/p1",
+    "StackCube-5fd6fbb3-e10/p1",
+    "StackCube-61cca296-e2/p1",
+    "StackCube-6e385b0f-e8/p1",
+    "StackCube-732743c2-e22/p1",
+    "StackCube-73e6771a-e20/p1",
+    "StackCube-825e1c3d-e16/p1",
+    "StackCube-96fc0be0-e24/p1",
+    "StackCube-a3e9c43d-e6/p1",
+    "StackCube-a99e8f10-e22/p1",
+    "StackCube-aa616858-e14/p1",
+    "StackCube-aba006cf-e4/p1",
+    "StackCube-b60b5b16-e0/p1",
+    "StackCube-b747ac19-e24/p1",
+    "StackCube-c244fd8a-e2/p1",
+    "StackCube-c49eaa3e-e24/p1",
+    "StackCube-c49f9aa1-e2/p1",
+    "StackCube-c9ced193-e2/p1",
+    "StackCube-d926cc51-e24/p1",
+    "StackCube-db25239a-e12/p1",
+    "StackCube-e218392c-e8/p1",
+    "StackCube-e3306a8b-e20/p1",
+    "StackCube-ea16b3f8-e6/p1",
+    "StackCube-ee40959b-e4/p1",
+    "StackCube-f1407c66-e20/p1",
+    "StackCube-f4908e10-e6/p1",
+    "StackCube-f60ba156-e10/p1",
+    "StackCube-fdba5b1b-e18/p1"
+   ],
+   "support": 49
+  },
+  {
+   "id": "K:StackCube:grip_width",
+   "subject": "StackCube/grip_width",
+   "relation": "normal_range",
+   "value": [
+    3.7,
+    3.9
+   ],
+   "unit": "cm",
+   "text": "In 25 earlier fault-free StackCube phases, the finger opening while holding the object was 3.7-3.9 cm (median 3.7).",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "StackCube-015fe0e0-e10/p2",
+    "StackCube-0977b0e8-e16/p2",
+    "StackCube-2c6eb44c-e18/p2",
+    "StackCube-2d7e64c7-e14/p2",
+    "StackCube-30ca2088-e22/p2",
+    "StackCube-31848bcf-e6/p2",
+    "StackCube-42f5574f-e18/p2",
+    "StackCube-4476135f-e12/p2",
+    "StackCube-47c714c9-e8/p2",
+    "StackCube-515b742a-e20/p2",
+    "StackCube-52562363-e0/p2",
+    "StackCube-732743c2-e22/p2",
+    "StackCube-73e6771a-e20/p2",
+    "StackCube-a3e9c43d-e6/p2",
+    "StackCube-aa616858-e14/p2",
+    "StackCube-aba006cf-e4/p3",
+    "StackCube-b60b5b16-e0/p2",
+    "StackCube-c244fd8a-e2/p2",
+    "StackCube-c49eaa3e-e24/p2",
+    "StackCube-c9ced193-e2/p2",
+    "StackCube-d926cc51-e24/p2",
+    "StackCube-db25239a-e12/p2",
+    "StackCube-e3306a8b-e20/p2",
+    "StackCube-ee40959b-e4/p2",
+    "StackCube-f60ba156-e10/p2"
+   ],
+   "support": 25
+  },
+  {
+   "id": "K:StackCube:lift_speed",
+   "subject": "StackCube/lift_speed",
+   "relation": "normal_range",
+   "value": [
+    18.0,
+    22.0
+   ],
+   "unit": "cm/s",
+   "text": "In 25 earlier fault-free StackCube phases, the peak tool-tip speed while lifting was 18-22 cm/s (median 19).",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "StackCube-015fe0e0-e10/p3",
+    "StackCube-0977b0e8-e16/p3",
+    "StackCube-2c6eb44c-e18/p3",
+    "StackCube-2d7e64c7-e14/p3",
+    "StackCube-30ca2088-e22/p3",
+    "StackCube-31848bcf-e6/p3",
+    "StackCube-42f5574f-e18/p3",
+    "StackCube-4476135f-e12/p3",
+    "StackCube-47c714c9-e8/p3",
+    "StackCube-515b742a-e20/p3",
+    "StackCube-52562363-e0/p3",
+    "StackCube-732743c2-e22/p3",
+    "StackCube-73e6771a-e20/p3",
+    "StackCube-a3e9c43d-e6/p3",
+    "StackCube-aa616858-e14/p3",
+    "StackCube-aba006cf-e4/p4",
+    "StackCube-b60b5b16-e0/p3",
+    "StackCube-c244fd8a-e2/p3",
+    "StackCube-c49eaa3e-e24/p3",
+    "StackCube-c9ced193-e2/p3",
+    "StackCube-d926cc51-e24/p3",
+    "StackCube-db25239a-e12/p3",
+    "StackCube-e3306a8b-e20/p3",
+    "StackCube-ee40959b-e4/p3",
+    "StackCube-f60ba156-e10/p3"
+   ],
+   "support": 25
+  },
+  {
+   "id": "K:StackCube:release_offset",
+   "subject": "StackCube/release_offset",
+   "relation": "normal_range",
+   "value": [
+    0.2,
+    0.7
+   ],
+   "unit": "cm",
+   "text": "In 12 earlier fault-free StackCube phases, the sideways offset of the released object from the target centre was 0.2-0.7 cm (median 0.4).",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "StackCube-2d7e64c7-e14/p5",
+    "StackCube-31848bcf-e6/p5",
+    "StackCube-42f5574f-e18/p5",
+    "StackCube-4476135f-e12/p5",
+    "StackCube-515b742a-e20/p5",
+    "StackCube-52562363-e0/p5",
+    "StackCube-732743c2-e22/p5",
+    "StackCube-aba006cf-e4/p6",
+    "StackCube-c9ced193-e2/p5",
+    "StackCube-d926cc51-e24/p5",
+    "StackCube-e3306a8b-e20/p5",
+    "StackCube-f60ba156-e10/p5"
+   ],
+   "support": 12
+  },
+  {
+   "id": "C:PullCube:1",
+   "subject": "PullCube/grasp/gripper still open when the tool tip reached the cube",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "grasp",
+      "Timing error",
+      9
+     ]
+    ],
+    "total": 9
+   },
+   "unit": "",
+   "text": "In 9 earlier PullCube runs where the first rule-flagged step was 'grasp' (gripper still open when the tool tip reached the cube), the confirmed cause (failing subtask / error) was: grasp / Timing error in 9.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCube-06d02f57-e18/p2",
+    "PullCube-085275cb-e6/p2",
+    "PullCube-0d1a8d09-e0/p2",
+    "PullCube-40251970-e2/p2",
+    "PullCube-7c41a073-e16/p2",
+    "PullCube-8b06ce1b-e10/p2",
+    "PullCube-b1800bed-e12/p2",
+    "PullCube-c47d7772-e14/p2",
+    "PullCube-f8c441ce-e4/p2"
+   ],
+   "support": 9
+  },
+  {
+   "id": "C:PullCube:2",
+   "subject": "PullCube/pull/cube never moved",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "pull",
+      "Position deviation",
+      1
+     ],
+     [
+      "reach",
+      "Position deviation",
+      1
+     ]
+    ],
+    "total": 2
+   },
+   "unit": "",
+   "text": "In 2 earlier PullCube runs where the first rule-flagged step was 'pull' (cube never moved), the confirmed cause (failing subtask / error) was: pull / Position deviation in 1; reach / Position deviation in 1.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCube-3dc0d7b5-e18/p3",
+    "PullCube-559de0ef-e14/p3"
+   ],
+   "support": 2
+  },
+  {
+   "id": "C:PullCube:3",
+   "subject": "PullCube/pull/cube overshot the goal",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "pull",
+      "Position deviation",
+      1
+     ]
+    ],
+    "total": 1
+   },
+   "unit": "",
+   "text": "In 1 earlier PullCube runs where the first rule-flagged step was 'pull' (cube overshot the goal), the confirmed cause (failing subtask / error) was: pull / Position deviation in 1.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCube-81e1f516-e6/p3"
+   ],
+   "support": 1
+  },
+  {
+   "id": "C:PullCube:4",
+   "subject": "PullCube/pull/cube stopped short of the goal",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "reach",
+      "Position deviation",
+      1
+     ]
+    ],
+    "total": 1
+   },
+   "unit": "",
+   "text": "In 1 earlier PullCube runs where the first rule-flagged step was 'pull' (cube stopped short of the goal), the confirmed cause (failing subtask / error) was: reach / Position deviation in 1.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCube-060e5647-e12/p3"
+   ],
+   "support": 1
+  },
+  {
+   "id": "C:PullCube:5",
+   "subject": "PullCube/pull/tool path angled off the cube-goal line",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "pull",
+      "Position deviation",
+      1
+     ]
+    ],
+    "total": 1
+   },
+   "unit": "",
+   "text": "In 1 earlier PullCube runs where the first rule-flagged step was 'pull' (tool path angled off the cube-goal line), the confirmed cause (failing subtask / error) was: pull / Position deviation in 1.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCube-767931ab-e2/p3"
+   ],
+   "support": 1
+  },
+  {
+   "id": "C:PullCube:6",
+   "subject": "PullCube/reach/contact point off the cube-goal line",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "reach",
+      "Position deviation",
+      8
+     ],
+     [
+      "pull",
+      "Position deviation",
+      5
+     ],
+     [
+      "grasp",
+      "Timing error",
+      1
+     ]
+    ],
+    "total": 14
+   },
+   "unit": "",
+   "text": "In 14 earlier PullCube runs where the first rule-flagged step was 'reach' (contact point off the cube-goal line), the confirmed cause (failing subtask / error) was: reach / Position deviation in 8; pull / Position deviation in 5; grasp / Timing error in 1.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCube-09a1d0bc-e6/p1",
+    "PullCube-72f48e91-e8/p1",
+    "PullCube-7304687e-e0/p1",
+    "PullCube-73249ad2-e4/p1",
+    "PullCube-815197c4-e8/p1",
+    "PullCube-8aaf85a4-e14/p1",
+    "PullCube-9738a131-e0/p1",
+    "PullCube-988d5464-e16/p1",
+    "PullCube-b03d2592-e10/p1",
+    "PullCube-c86520d1-e10/p1",
+    "PullCube-d2740f16-e18/p1",
+    "PullCube-d367af42-e16/p1",
+    "PullCube-d4627df5-e2/p1",
+    "PullCube-da9675fb-e4/p1"
+   ],
+   "support": 14
+  },
+  {
+   "id": "C:PullCubeTool:7",
+   "subject": "PullCubeTool/grasp/gripper closed on nothing",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "reach",
+      "Position deviation",
+      4
+     ],
+     [
+      "grasp",
+      "Position deviation",
+      3
+     ]
+    ],
+    "total": 7
+   },
+   "unit": "",
+   "text": "In 7 earlier PullCubeTool runs where the first rule-flagged step was 'grasp' (gripper closed on nothing), the confirmed cause (failing subtask / error) was: reach / Position deviation in 4; grasp / Position deviation in 3.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCubeTool-47158559-e14/p2",
+    "PullCubeTool-7100a0a7-e4/p2",
+    "PullCubeTool-89e56330-e10/p2",
+    "PullCubeTool-bb61bd01-e2/p2",
+    "PullCubeTool-cf795b39-e6/p2",
+    "PullCubeTool-f0d6e5e5-e0/p2",
+    "PullCubeTool-f43dcfdb-e20/p2"
+   ],
+   "support": 7
+  },
+  {
+   "id": "C:PullCubeTool:8",
+   "subject": "PullCubeTool/grasp/object gripped at an angle",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "grasp",
+      "Orientation deviation",
+      5
+     ]
+    ],
+    "total": 5
+   },
+   "unit": "",
+   "text": "In 5 earlier PullCubeTool runs where the first rule-flagged step was 'grasp' (object gripped at an angle), the confirmed cause (failing subtask / error) was: grasp / Orientation deviation in 5.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCubeTool-41f28230-e14/p2",
+    "PullCubeTool-45a3f321-e6/p2",
+    "PullCubeTool-45a3f321-e8/p2",
+    "PullCubeTool-61994b54-e0/p2",
+    "PullCubeTool-9c38ad87-e20/p2"
+   ],
+   "support": 5
+  },
+  {
+   "id": "C:PullCubeTool:9",
+   "subject": "PullCubeTool/lift/object lifted too fast",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "lift",
+      "Grasping error",
+      8
+     ]
+    ],
+    "total": 8
+   },
+   "unit": "",
+   "text": "In 8 earlier PullCubeTool runs where the first rule-flagged step was 'lift' (object lifted too fast), the confirmed cause (failing subtask / error) was: lift / Grasping error in 8.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCubeTool-04ffc0f9-e18/p3",
+    "PullCubeTool-10eb67a8-e12/p3",
+    "PullCubeTool-493724ee-e22/p3",
+    "PullCubeTool-5926acd8-e20/p3",
+    "PullCubeTool-a5012c11-e8/p3",
+    "PullCubeTool-bac191ec-e2/p3",
+    "PullCubeTool-bba5c327-e4/p3",
+    "PullCubeTool-dea2dc51-e16/p3"
+   ],
+   "support": 8
+  },
+  {
+   "id": "C:PullCubeTool:10",
+   "subject": "PullCubeTool/place/tool lowered in the wrong place",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "place",
+      "Position deviation",
+      13
+     ],
+     [
+      "grasp",
+      "Position deviation",
+      2
+     ]
+    ],
+    "total": 15
+   },
+   "unit": "",
+   "text": "In 15 earlier PullCubeTool runs where the first rule-flagged step was 'place' (tool lowered in the wrong place), the confirmed cause (failing subtask / error) was: place / Position deviation in 13; grasp / Position deviation in 2.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCubeTool-050e45d2-e14/p4",
+    "PullCubeTool-060f169c-e4/p4",
+    "PullCubeTool-089b02e0-e18/p4",
+    "PullCubeTool-1111616a-e10/p4",
+    "PullCubeTool-2e31d957-e22/p4",
+    "PullCubeTool-4d4a0081-e12/p4",
+    "PullCubeTool-58d09cb1-e20/p4",
+    "PullCubeTool-6c3a2291-e8/p4",
+    "PullCubeTool-a05cd3c2-e6/p4",
+    "PullCubeTool-a38868da-e0/p4",
+    "PullCubeTool-aaa6c553-e24/p4",
+    "PullCubeTool-ad6a7680-e16/p4",
+    "PullCubeTool-f140dae8-e0/p4",
+    "PullCubeTool-f2a324c2-e2/p3",
+    "PullCubeTool-fbb93038-e2/p4"
+   ],
+   "support": 15
+  },
+  {
+   "id": "C:PullCubeTool:11",
+   "subject": "PullCubeTool/place/tool never lowered",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "reach",
+      "Orientation deviation",
+      2
+     ],
+     [
+      "grasp",
+      "Position deviation",
+      1
+     ],
+     [
+      "pull",
+      "Position deviation",
+      1
+     ]
+    ],
+    "total": 4
+   },
+   "unit": "",
+   "text": "In 4 earlier PullCubeTool runs where the first rule-flagged step was 'place' (tool never lowered), the confirmed cause (failing subtask / error) was: reach / Orientation deviation in 2; grasp / Position deviation in 1; pull / Position deviation in 1.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCubeTool-9d000ce1-e8/p4",
+    "PullCubeTool-ada35d03-e12/p4",
+    "PullCubeTool-ea906492-e8/p4",
+    "PullCubeTool-f0536d40-e16/p4"
+   ],
+   "support": 4
+  },
+  {
+   "id": "C:PullCubeTool:12",
+   "subject": "PullCubeTool/pull/cube slipped out of the tool's hook",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "pull",
+      "Position deviation",
+      7
+     ]
+    ],
+    "total": 7
+   },
+   "unit": "",
+   "text": "In 7 earlier PullCubeTool runs where the first rule-flagged step was 'pull' (cube slipped out of the tool's hook), the confirmed cause (failing subtask / error) was: pull / Position deviation in 7.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCubeTool-05dcae25-e14/p5",
+    "PullCubeTool-337e2153-e2/p5",
+    "PullCubeTool-40855224-e12/p5",
+    "PullCubeTool-497255a7-e6/p5",
+    "PullCubeTool-5860f46f-e20/p5",
+    "PullCubeTool-bd913a8a-e10/p5",
+    "PullCubeTool-dc7008bf-e18/p5"
+   ],
+   "support": 7
+  },
+  {
+   "id": "C:PullCubeTool:13",
+   "subject": "PullCubeTool/pull/tool did not catch the cube",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "pull",
+      "Position deviation",
+      1
+     ],
+     [
+      "reach",
+      "Orientation deviation",
+      1
+     ]
+    ],
+    "total": 2
+   },
+   "unit": "",
+   "text": "In 2 earlier PullCubeTool runs where the first rule-flagged step was 'pull' (tool did not catch the cube), the confirmed cause (failing subtask / error) was: pull / Position deviation in 1; reach / Orientation deviation in 1.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCubeTool-6d9d7b57-e16/p5",
+    "PullCubeTool-94967256-e16/p5"
+   ],
+   "support": 2
+  },
+  {
+   "id": "C:PullCubeTool:14",
+   "subject": "PullCubeTool/reach/orientation offset at approach",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "grasp",
+      "Orientation deviation",
+      3
+     ]
+    ],
+    "total": 3
+   },
+   "unit": "",
+   "text": "In 3 earlier PullCubeTool runs where the first rule-flagged step was 'reach' (orientation offset at approach), the confirmed cause (failing subtask / error) was: grasp / Orientation deviation in 3.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCubeTool-08318a80-e10/p1",
+    "PullCubeTool-a5e8f8c2-e18/p1",
+    "PullCubeTool-b8b7a9f7-e4/p1"
+   ],
+   "support": 3
+  },
+  {
+   "id": "C:PullCubeTool:15",
+   "subject": "PullCubeTool/reach/position offset at approach",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "reach",
+      "Position deviation",
+      7
+     ],
+     [
+      "grasp",
+      "Position deviation",
+      2
+     ]
+    ],
+    "total": 9
+   },
+   "unit": "",
+   "text": "In 9 earlier PullCubeTool runs where the first rule-flagged step was 'reach' (position offset at approach), the confirmed cause (failing subtask / error) was: reach / Position deviation in 7; grasp / Position deviation in 2.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PullCubeTool-12ff4bf1-e22/p1",
+    "PullCubeTool-1ba88ad2-e8/p1",
+    "PullCubeTool-4bb2b04d-e12/p1",
+    "PullCubeTool-5cbec7ed-e6/p1",
+    "PullCubeTool-6800a0ed-e14/p1",
+    "PullCubeTool-891fe9a2-e22/p1",
+    "PullCubeTool-a300de04-e8/p1",
+    "PullCubeTool-af62dd09-e16/p1",
+    "PullCubeTool-d7b3a35f-e20/p1"
+   ],
+   "support": 9
+  },
+  {
+   "id": "C:PushCube:16",
+   "subject": "PushCube/grasp/gripper still open when the tool tip reached the cube",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "grasp",
+      "Timing error",
+      10
+     ]
+    ],
+    "total": 10
+   },
+   "unit": "",
+   "text": "In 10 earlier PushCube runs where the first rule-flagged step was 'grasp' (gripper still open when the tool tip reached the cube), the confirmed cause (failing subtask / error) was: grasp / Timing error in 10.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PushCube-0070ae1e-e18/p2",
+    "PushCube-4d91ee0a-e8/p2",
+    "PushCube-50eccba0-e14/p2",
+    "PushCube-52eebb8f-e0/p2",
+    "PushCube-a1624157-e4/p2",
+    "PushCube-a3535c12-e16/p2",
+    "PushCube-ae752dba-e6/p2",
+    "PushCube-dd3c9cdc-e12/p2",
+    "PushCube-de2b00be-e10/p2",
+    "PushCube-eb92fdaf-e2/p2"
+   ],
+   "support": 10
+  },
+  {
+   "id": "C:PushCube:17",
+   "subject": "PushCube/push/cube never moved",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "push",
+      "Position deviation",
+      5
+     ]
+    ],
+    "total": 5
+   },
+   "unit": "",
+   "text": "In 5 earlier PushCube runs where the first rule-flagged step was 'push' (cube never moved), the confirmed cause (failing subtask / error) was: push / Position deviation in 5.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PushCube-29b329ed-e12/p3",
+    "PushCube-4739bd2a-e2/p3",
+    "PushCube-713bf6b7-e10/p3",
+    "PushCube-ab516bbf-e4/p3",
+    "PushCube-da2fe410-e16/p3"
+   ],
+   "support": 5
+  },
+  {
+   "id": "C:PushCube:18",
+   "subject": "PushCube/reach/contact point off the cube-goal line",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "reach",
+      "Position deviation",
+      8
+     ],
+     [
+      "push",
+      "Position deviation",
+      1
+     ]
+    ],
+    "total": 9
+   },
+   "unit": "",
+   "text": "In 9 earlier PushCube runs where the first rule-flagged step was 'reach' (contact point off the cube-goal line), the confirmed cause (failing subtask / error) was: reach / Position deviation in 8; push / Position deviation in 1.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "PushCube-159c1b7b-e12/p1",
+    "PushCube-166fbf47-e16/p1",
+    "PushCube-31a656cb-e6/p1",
+    "PushCube-85621a2f-e6/p1",
+    "PushCube-920077a0-e2/p1",
+    "PushCube-c05076b2-e14/p1",
+    "PushCube-dd707673-e4/p1",
+    "PushCube-e48ed085-e10/p1",
+    "PushCube-edc00aeb-e0/p1"
+   ],
+   "support": 9
+  },
+  {
+   "id": "C:StackCube:19",
+   "subject": "StackCube/grasp/closed without holding the object",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "grasp",
+      "Position deviation",
+      1
+     ]
+    ],
+    "total": 1
+   },
+   "unit": "",
+   "text": "In 1 earlier StackCube runs where the first rule-flagged step was 'grasp' (closed without holding the object), the confirmed cause (failing subtask / error) was: grasp / Position deviation in 1.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "StackCube-c49f9aa1-e2/p2"
+   ],
+   "support": 1
+  },
+  {
+   "id": "C:StackCube:20",
+   "subject": "StackCube/grasp/loose grip: fingers did not squeeze the object",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "grasp",
+      "Grasping error",
+      13
+     ]
+    ],
+    "total": 13
+   },
+   "unit": "",
+   "text": "In 13 earlier StackCube runs where the first rule-flagged step was 'grasp' (loose grip: fingers did not squeeze the object), the confirmed cause (failing subtask / error) was: grasp / Grasping error in 13.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "StackCube-006c7e9b-e12/p2",
+    "StackCube-04fb0053-e14/p2",
+    "StackCube-05068295-e10/p2",
+    "StackCube-362db323-e18/p2",
+    "StackCube-39c37c3c-e0/p2",
+    "StackCube-42d749b3-e4/p2",
+    "StackCube-61cca296-e2/p2",
+    "StackCube-6e385b0f-e8/p2",
+    "StackCube-825e1c3d-e16/p2",
+    "StackCube-96fc0be0-e24/p2",
+    "StackCube-a99e8f10-e22/p2",
+    "StackCube-f1407c66-e20/p2",
+    "StackCube-f4908e10-e6/p2"
+   ],
+   "support": 13
+  },
+  {
+   "id": "C:StackCube:21",
+   "subject": "StackCube/place/released away from the target",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "place",
+      "Position deviation",
+      13
+     ]
+    ],
+    "total": 13
+   },
+   "unit": "",
+   "text": "In 13 earlier StackCube runs where the first rule-flagged step was 'place' (released away from the target), the confirmed cause (failing subtask / error) was: place / Position deviation in 13.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "StackCube-015fe0e0-e10/p5",
+    "StackCube-0977b0e8-e16/p5",
+    "StackCube-2c6eb44c-e18/p5",
+    "StackCube-30ca2088-e22/p5",
+    "StackCube-47c714c9-e8/p5",
+    "StackCube-73e6771a-e20/p5",
+    "StackCube-a3e9c43d-e6/p5",
+    "StackCube-aa616858-e14/p5",
+    "StackCube-b60b5b16-e0/p5",
+    "StackCube-c244fd8a-e2/p5",
+    "StackCube-c49eaa3e-e24/p5",
+    "StackCube-db25239a-e12/p5",
+    "StackCube-ee40959b-e4/p5"
+   ],
+   "support": 13
+  },
+  {
+   "id": "C:StackCube:22",
+   "subject": "StackCube/reach/position offset at approach",
+   "relation": "caused_by",
+   "value": {
+    "counts": [
+     [
+      "grasp",
+      "Position deviation",
+      10
+     ],
+     [
+      "reach",
+      "Position deviation",
+      3
+     ]
+    ],
+    "total": 13
+   },
+   "unit": "",
+   "text": "In 13 earlier StackCube runs where the first rule-flagged step was 'reach' (position offset at approach), the confirmed cause (failing subtask / error) was: grasp / Position deviation in 10; reach / Position deviation in 3.",
+   "document": "",
+   "page": null,
+   "episodes": [
+    "StackCube-09182868-e22/p1",
+    "StackCube-3a455bd0-e16/p1",
+    "StackCube-3f0d2a01-e4/p1",
+    "StackCube-47f0cfdb-e0/p1",
+    "StackCube-4fc4ebd0-e14/p1",
+    "StackCube-516c574e-e12/p1",
+    "StackCube-5fd6fbb3-e10/p1",
+    "StackCube-82e126cf-e8/p1",
+    "StackCube-b747ac19-e24/p1",
+    "StackCube-cc27a870-e16/p1",
+    "StackCube-e218392c-e8/p1",
+    "StackCube-ea16b3f8-e6/p1",
+    "StackCube-fdba5b1b-e18/p1"
+   ],
+   "support": 13
+  }
+ ]
+}

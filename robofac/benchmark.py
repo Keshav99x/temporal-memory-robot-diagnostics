@@ -15,6 +15,10 @@ Configurations
                 tolerances and drops the "earliest subtask" wording (designed on dev)
   rules+llm-explain   the rules choose subtask and error type (the LLM only if no rule fired);
                 the LLM writes the cited explanation (designed on dev)
+  llm-memory+rules+knowledge  episodes, rule checks and semantic memory (normal ranges and
+                past causes, consolidated from dev runs); the LLM decides
+  rules+knowledge+llm-explain  the rule symptom is mapped to its most common confirmed cause in
+                semantic memory (at least 3 past cases, one cause in 60 percent); the LLM explains
 
 All runs of all tasks are stored in one Memory (about 1,500 episodes); the
 question's run is found by the memory's identity filter.
@@ -35,12 +39,15 @@ from pathlib import Path
 from llm import LocalLLM
 from memory import Memory, Query
 from robofac.adapter import ERROR_TYPES, load_runs
+from robofac.consolidate import KNOWLEDGE, knowledge_for, likely_cause
 from robofac.events import TASKS
+from semantic import SemanticMemory
 
 HERE = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("ROBOFAC_DATA", HERE / "robofac_data"))   # see robofac/download.py
 CACHE = HERE / "robofac_runs.json"
-CONFIGS = ("rules", "llm-raw", "llm-memory", "llm-memory+rules", "llm-memory+rules-v2", "rules+llm-explain")
+CONFIGS = ("rules", "llm-raw", "llm-memory", "llm-memory+rules", "llm-memory+rules-v2", "rules+llm-explain",
+           "llm-memory+rules+knowledge", "rules+knowledge+llm-explain")
 
 SUBTASKS = {
     "grasp-carry": {"reach": "move the open gripper to the object", "grasp": "close the gripper on the object",
@@ -78,13 +85,14 @@ def rule_answer(run) -> dict:
     return {"subtask": first["phase"], "error_type": error, "explanation": f"{first['phase']}: {first['finding']}"}
 
 
-def memory_block(memory: Memory, run, with_rules: bool) -> tuple[str, list[str]]:
+def memory_block(memory: Memory, run, with_rules: bool, knowledge: dict[int, list[str]] | None = None) -> tuple[str, list[str]]:
+    """The run's episodes as cited lines; optionally rule checks and semantic-memory facts per phase."""
     episodes = memory.retrieve(Query(subject=run.run_id, latest=True), "graph", limit=50)
     episodes.sort(key=lambda e: (e.timestamp, e.id))
-    outcome = {f"{run.run_id}/p{i}": p for i, p in enumerate(run.phases, start=1)}
+    outcome = {f"{run.run_id}/p{i}": (i - 1, p) for i, p in enumerate(run.phases, start=1)}
     lines, sources = [], []
     for episode in episodes:
-        phase = outcome[episode.id]
+        index, phase = outcome[episode.id]
         header = f"Episode {episode.id} — phase: {episode.action}"
         if with_rules and phase["outcome"]:
             header += f" — rule check: {phase['outcome']}" + (f" ({phase['finding']})" if phase["finding"] else "")
@@ -92,6 +100,9 @@ def memory_block(memory: Memory, run, with_rules: bool) -> tuple[str, list[str]]
         for observation in episode.observations:
             lines.append(f"[{observation.source}] {observation.text}")
             sources.append(observation.source)
+        for fact in (knowledge or {}).get(index, []):
+            lines.append(f"  knowledge: {fact}")
+            sources.append(fact[1:fact.index("]")])
     return "\n".join(lines), sources
 
 
@@ -99,13 +110,17 @@ SYSTEM_V2 = """You analyse a robot's recorded experience to explain why a task f
 You get the task, its subtasks, the error categories, and the robot's memory of the run. Each phase carries an automatic rule check: "ok" means its measurements were within normal tolerances, "failed" names the symptom the rules found.
 Decide in which subtask the failure happened and its error category. Prefer the subtask whose rule check failed; blame a phase whose rule check was ok only if one of its observations clearly shows a problem. Explain in two or three sentences, citing the memory lines you used. Return only JSON."""
 
+SYSTEM_KNOWLEDGE = """You analyse a robot's recorded experience to explain why a task failed.
+You get the task, its subtasks, the error categories, the robot's episodic memory of the run, and knowledge from its semantic memory: normal ranges of the recorded measurements and, for the symptom the rule checks found, the causes confirmed in earlier similar failures.
+Use the normal ranges to judge whether a recorded number is unusual. Decide in which subtask the failure happened and its error category, and explain in two or three sentences, citing the memory lines and knowledge you used. Return only JSON."""
+
 EXPLAIN_SYSTEM = """You explain to a person why a robot's task failed, using only its recorded memory.
 The failing subtask and error category were determined by rule checks over the recorded data. Write two or three sentences: what the robot was doing, what went wrong (with the recorded numbers), and how that made the task fail. Cite the memory lines you used. Return only JSON."""
 
 
 def explain(llm, run, context: str, sources: list[str], subtask: str, error: str, finding: str) -> dict:
     schema = {"type": "object", "properties": {
-        "evidence": {"type": "array", "items": {"type": "string", "enum": sources}, "minItems": 1, "maxItems": 4},
+        "evidence": {"type": "array", "items": {"type": "string", "enum": sources}, "minItems": 1, "maxItems": 5},
         "explanation": {"type": "string"}}, "required": ["evidence", "explanation"], "additionalProperties": False}
     user = (f"Task: {TASKS[run.task]}.\nRule finding: the failure happened in the '{subtask}' subtask; category: {error}; "
             f"symptom: {finding}.\n\nRobot memory of the run:\n{context}\n\nExplain why the run failed.")
@@ -122,7 +137,7 @@ def ask(llm, run, context: str, sources: list[str], system: str = SYSTEM) -> dic
     properties = {"explanation": {"type": "string"}}
     required = ["explanation"]
     if sources:
-        properties["evidence"] = {"type": "array", "items": {"type": "string", "enum": sources}, "minItems": 1, "maxItems": 4}
+        properties["evidence"] = {"type": "array", "items": {"type": "string", "enum": sources}, "minItems": 1, "maxItems": 5}
         required.insert(0, "evidence")
     properties["subtask"] = {"type": "string", "enum": list(subtasks)}
     properties["error_type"] = {"type": "string", "enum": ERROR_TYPES}
@@ -143,6 +158,9 @@ def main() -> None:
 
     runs = load_runs(DATA)
     memory = Memory([episode for run in runs for episode in run.episodes])
+    semantic = SemanticMemory.load(KNOWLEDGE) if KNOWLEDGE.exists() else None   # consolidated from dev runs only
+    if semantic is None and any("knowledge" in c for c in args.configs):
+        raise SystemExit("Run `python -m robofac.consolidate` first.")
     chosen = [run for run in runs if run.split == args.split][: args.limit]
     cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
     llm = LocalLLM()
@@ -168,6 +186,21 @@ def main() -> None:
                     else:
                         finding = next(p["finding"] for p in run.phases if p["outcome"] == "failed")
                         answer = explain(llm, run, context, sources, decided["subtask"], decided["error_type"], finding)
+                elif config == "llm-memory+rules+knowledge":
+                    context, sources = memory_block(memory, run, True, knowledge_for(semantic, run))
+                    answer = ask(llm, run, context, sources, SYSTEM_KNOWLEDGE)
+                elif config == "rules+knowledge+llm-explain":
+                    context, sources = memory_block(memory, run, True, knowledge_for(semantic, run))
+                    learned = likely_cause(semantic, run)
+                    decided = rule_answer(run)
+                    if learned is not None:
+                        decided = {"subtask": learned[0], "error_type": learned[1]}
+                    if decided["subtask"] is None:
+                        answer = ask(llm, run, context, sources, SYSTEM_KNOWLEDGE)
+                    else:
+                        finding = next(p["finding"] for p in run.phases if p["outcome"] == "failed")
+                        answer = explain(llm, run, context, sources, decided["subtask"], decided["error_type"], finding)
+                    answer["used_knowledge"] = learned is not None
                 elif config == "llm-memory+rules-v2":
                     context, sources = memory_block(memory, run, True)
                     answer = ask(llm, run, context, sources, SYSTEM_V2)

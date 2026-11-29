@@ -6,3 +6,4 @@ venv/
 .env.*
 robofac_data/
 *.log
+knowledge/*.local.json

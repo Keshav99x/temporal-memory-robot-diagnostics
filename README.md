@@ -1,6 +1,6 @@
 # Temporal Memory for Robot Diagnostics
 
-An offline extension of a CognifyEV internship prototype that used a temporal knowledge graph to retrieve battery-management-system (BMS) readings for diagnostic questions. This extension replays the earlier CSV format and uses newly authored synthetic robot logs to test the same retrieve-and-explain pattern for episodic memory: *which past experience explains what a robot just asked about, and what exactly was recorded?* It is then tested on **299 recorded robot failures from the RoboFAC dataset**, where a local 4B LLM explains why each run failed from the robot's episodic memory (see [Recorded robot failures](#recorded-robot-failures-robofac)).
+An offline extension of a CognifyEV internship prototype that used a temporal knowledge graph to retrieve battery-management-system (BMS) readings for diagnostic questions. This extension replays the earlier CSV format and uses newly authored synthetic robot logs to test the same retrieve-and-explain pattern for episodic memory: *which past experience explains what a robot just asked about, and what exactly was recorded?* It is then tested on **299 recorded robot failures from the RoboFAC dataset**, where a local 4B LLM explains why each run failed from the robot's episodic memory (see [Recorded robot failures](#recorded-robot-failures-robofac)), and given a **semantic memory** consolidated from past experience (see [Semantic memory](#semantic-memory-from-experiences-to-knowledge)).
 
 ![Paraphrase case: the lexical gate abstains, the dense match recovers the lidar stall](docs/demo_paraphrase_case.jpg)
 
@@ -173,6 +173,42 @@ python -m robofac.benchmark --report               # writes ROBOFAC_BENCHMARK.md
 
 Set `ROBOFAC_DATA` if the data is not in `./robofac_data`.
 
+## Semantic memory: from experiences to knowledge
+
+Episodic memory records what happened in one run. Semantic memory (`semantic.py`) holds what is generally true: entities, their aliases and definitions, normal operating ranges, limits, and which causes usually lie behind a symptom. **Every fact carries provenance**: either a document and page, or the episodes it was consolidated from, with a support count. Observation lines are linked to entities by alias matching, so an answer can cite an episode line together with the general fact about the thing it mentions.
+
+**Robot knowledge, consolidated from experience** (`robofac/consolidate.py`, from the 152 dev runs only, `knowledge/robofac_knowledge.json`):
+
+- **Normal ranges** (15 facts). For each task and measured signal: the range seen in fault-free experience, meaning every phase of successful runs plus the phases before the injected fault in failed runs. Later phases are excluded because they show the fault's knock-on effects. Example: *"In 25 earlier fault-free StackCube phases, the finger opening while holding the object was 3.7–3.9 cm."*
+- **Causes behind symptoms** (22 facts). For each task and rule symptom: the confirmed causes in past runs, with counts. Example: *"In 13 earlier StackCube runs where the first rule-flagged step was 'reach' (position offset at approach), the confirmed cause was grasp / Position deviation in 10; reach / Position deviation in 3."*
+
+| Held-out test runs (147) | Both right |
+| --- | ---: |
+| LLM decides from episodes + rule checks | 70 |
+| **LLM decides from episodes + rule checks + semantic knowledge** | **101** |
+| Rules decide, LLM explains | 113 |
+| Rules + consolidated causes decide, LLM explains | 114 |
+
+| Explanations vs. the dataset's reference (89 test runs) | Same cause | Partly | Different |
+| --- | ---: | ---: | ---: |
+| Rules decide, LLM explains | 71 | 13 | 5 |
+| **Rules + consolidated causes decide, LLM explains** | **74** | **12** | **3** |
+
+What it shows:
+
+- **Knowledge fixes the weakness the 4B model had.** It could not tell an ordinary number from an unusual one, so it kept blaming the approach phase. With normal ranges and past causes in its context, it gets 101 runs right instead of 70, and cites a knowledge fact in 146/147 answers. That is a 31-run gain from knowledge alone, with the same model and the same episodes.
+- **Consolidated causes are a trade-off, not a free gain.** Mapping a symptom to its most common past cause (at least 3 cases, one cause behind at least 60 percent, both fixed in advance) fixes all 9 StackCube grasp-offset runs, up from 3. But it now misses the 6 reach-offset runs that share the same symptom, down from 5 right to 0: net +1. The knowledge keeps the 10:3 split, so an answer can say which alternative is possible. Telling those two apart needs evidence that is not in the recorded states.
+- When the rules decide, the explainer cites knowledge in only 1/147 answers, because its prompt does not ask for it. The best explanation scores still come from that configuration (74/89 same cause).
+
+**Battery knowledge, linked to the CognifyEV knowledge graph** (`bms_knowledge.py`, local only). Semantic memory is built from the CognifyEV GraphRAG pipeline's unified ontology (46 classes and their synonyms as entity types and aliases). Seven protection limits and ratings are read from the BMS datasheet PDF, each with its page: over- and under-temperature, overcharge and over-discharge per cell, short circuit, and continuous and peak current. Flagged readings in a BMS log are explained against both the datasheet limits and normal ranges learned from the unflagged readings. On the prototype's sample log, both flags fall within every datasheet limit (so they are not protection trips). But compared with experience, the first coincides with a cell temperature of 38.2 °C, above the 25.5–31.4 °C seen in 78 unflagged readings and up from 28.3 °C five minutes earlier, and with an anomaly score of 99 percent. The datasheet and the ontology belong to the CognifyEV project, and the datasheet is marked confidential, so the generated knowledge stays in `knowledge/*.local.json`, which is git-ignored. Only the code is in this repository.
+
+```sh
+python -m robofac.consolidate                       # dev runs -> knowledge/robofac_knowledge.json
+python -m robofac.benchmark --split test --configs llm-memory+rules+knowledge rules+knowledge+llm-explain
+python bms_knowledge.py build --ontology path/to/unified_ontology.json --datasheet path/to/BMS_Datasheet.pdf
+python bms_knowledge.py explain path/to/bms_log.csv
+```
+
 ## Roadmap: towards episodic and semantic long-term memory
 
 The goal is a memory that a robot can query to find the right past experience, for example to understand why an action failed, and explain it in natural language with verifiable evidence.
@@ -180,7 +216,7 @@ The goal is a memory that a robot can query to find the right past experience, f
 1. **Evidence verification on real data.** The few-shot check works on constructed cases (0/108 wrong acceptances on held-out fault types). Next: run it on the RoboFAC episodes and on independently written questions, compare other local models, and replace the hand-written glossary with semantic memory.
 2. **Real-robot recordings and causes.** Add the RoboFAC real-robot (SO-100) split by captioning video frames into observation lines with a vision-language model. Then separate *cause* from *symptom*: when a later phase fails, look back through earlier episodes for a deviation that explains it.
 3. **Memory schema modelled on robot memory systems.** Organise snapshots as memory → segment → entity → timestamped snapshot, with a time-indexed store and a C++ core with Python bindings.
-4. **Semantic memory and consolidation.** Link episodes to a knowledge graph of objects, skills and components (built with the ontology pipeline from the CognifyEV GraphRAG project). Consolidate repeated episodes into semantic facts and forget low-value detail under a memory budget.
+4. **Semantic memory: next steps.** Consolidation from experience and the datasheet link work (see above). Next: separate the ambiguous symptoms with more evidence, have the explainer cite knowledge, extract robot-component knowledge from manuals with the CognifyEV ontology pipeline, and forget low-value episodic detail under a memory budget once it has been consolidated.
 5. **Hierarchical summaries and natural-language answers.** Summarise events → episodes → sessions, let an LLM agent search that hierarchy with tools, and verbalise answers that cite every observation they use.
 6. **Evaluation at scale.** Measure accuracy, faithfulness, abstention, tokens and latency as the recorded history grows from an hour to a week, against flat RAG and full-context baselines.
 
@@ -210,7 +246,11 @@ The goal is a memory that a robot can query to find the right past experience, f
 | `robofac/explain_eval.py` | Judges explanations against the dataset's reference explanations |
 | `robofac/download.py` | Fetches the trajectories and labels from Hugging Face |
 | `robofac_runs.json`, `robofac_judgements.json` | Cached answers and judgements behind `ROBOFAC_BENCHMARK.md` |
-| `test_robofac.py` | Offline tests of fault-label parsing, kinematics, gripper events and the rule answer |
+| `test_robofac.py` | Offline tests of fault-label parsing, kinematics, gripper events, the rule answer and the consolidated-cause rule |
+| `semantic.py` | Semantic memory: entities with aliases, facts with provenance (document page or source episodes), linking to episodes |
+| `robofac/consolidate.py`, `knowledge/robofac_knowledge.json` | Dev runs consolidated into normal ranges and causes behind symptoms |
+| `bms_knowledge.py` | Battery semantic memory from the CognifyEV ontology and a datasheet PDF (local output only); explains flagged BMS readings |
+| `test_semantic.py` | Offline tests of provenance, alias linking, persistence, datasheet limits and learned ranges |
 
 ## License
 

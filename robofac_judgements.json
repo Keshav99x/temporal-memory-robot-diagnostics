@@ -579,534 +579,623 @@
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCube-5e1cdf6c-e11": {
   "rules": "same",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCube-14fb8c7b-e13": {
   "rules": "partly",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCube-cb060338-e15": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCube-b6dd24e7-e17": {
   "rules": "same",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCube-496ffa94-e19": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCube-b90e8aab-e1": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCube-3af664bf-e5": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "different",
-  "rules+llm-explain": "partly"
+  "rules+llm-explain": "partly",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCube-f9d63df5-e9": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "partly"
  },
  "PullCube-7d0a77e6-e13": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCube-8350157b-e1": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "partly"
+  "rules+llm-explain": "partly",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCube-3a8bc399-e3": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "different",
-  "rules+llm-explain": "partly"
+  "rules+llm-explain": "partly",
+  "rules+knowledge+llm-explain": "partly"
  },
  "PullCube-3513d0a2-e5": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "partly"
  },
  "PullCube-78482728-e7": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCube-dd88f079-e9": {
   "rules": "same",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "different",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCube-aff32dae-e15": {
   "rules": "partly",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "partly"
  },
  "PullCube-70786e25-e19": {
   "rules": "partly",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "different"
+  "rules+llm-explain": "different",
+  "rules+knowledge+llm-explain": "partly"
  },
  "PullCubeTool-d3063209-e1": {
   "rules": "partly",
   "llm-raw": "same",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCubeTool-b0a109c8-e9": {
   "rules": "partly",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "different",
-  "rules+llm-explain": "partly"
+  "rules+llm-explain": "partly",
+  "rules+knowledge+llm-explain": "partly"
  },
  "PullCubeTool-24adbc3a-e21": {
   "rules": "same",
   "llm-raw": "same",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "partly"
+  "rules+llm-explain": "partly",
+  "rules+knowledge+llm-explain": "partly"
  },
  "PullCubeTool-fcd36908-e7": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCubeTool-3581b47e-e1": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "different",
-  "rules+llm-explain": "partly"
+  "rules+llm-explain": "partly",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCubeTool-eb7f65c9-e7": {
   "rules": "same",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "different",
-  "rules+llm-explain": "partly"
+  "rules+llm-explain": "partly",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCubeTool-3195d448-e17": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "different",
-  "rules+llm-explain": "different"
+  "rules+llm-explain": "different",
+  "rules+knowledge+llm-explain": "partly"
  },
  "PullCubeTool-f0f8dca9-e21": {
   "rules": "same",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "different",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCubeTool-6d1b7855-e23": {
   "rules": "same",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "different",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCubeTool-840808d6-e1": {
   "rules": "partly",
   "llm-raw": "different",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "partly"
  },
  "PullCubeTool-5c0f0f36-e3": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCubeTool-4e54b12f-e5": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCubeTool-1ef80097-e9": {
   "rules": "partly",
   "llm-raw": "different",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCubeTool-40855224-e13": {
   "rules": "partly",
   "llm-raw": "different",
   "llm-memory+rules-v2": "different",
-  "rules+llm-explain": "different"
+  "rules+llm-explain": "different",
+  "rules+knowledge+llm-explain": "different"
  },
  "PullCubeTool-238ce2f9-e17": {
   "rules": "partly",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCubeTool-4ae04011-e21": {
   "rules": "partly",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCubeTool-5d1abab3-e23": {
   "rules": "partly",
   "llm-raw": "different",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCubeTool-69f14651-e3": {
   "rules": "different",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCubeTool-614797a1-e5": {
   "rules": "partly",
   "llm-raw": "same",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCubeTool-4bb2b04d-e11": {
   "rules": "same",
   "llm-raw": "same",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCubeTool-c2d8df83-e13": {
   "rules": "same",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCubeTool-b41428f6-e15": {
   "rules": "same",
   "llm-raw": "same",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCubeTool-bbbc26fe-e17": {
   "rules": "different",
   "llm-raw": "same",
   "llm-memory+rules-v2": "different",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCubeTool-4559049c-e19": {
   "rules": "different",
   "llm-raw": "same",
   "llm-memory+rules-v2": "different",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "partly"
  },
  "PullCubeTool-17cd9ea4-e21": {
   "rules": "same",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PullCubeTool-02cbb6e3-e23": {
   "rules": "partly",
   "llm-raw": "same",
   "llm-memory+rules-v2": "different",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PushCube-f9a1c071-e3": {
   "rules": "different",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "different"
+  "rules+llm-explain": "different",
+  "rules+knowledge+llm-explain": "different"
  },
  "PushCube-febd3e64-e5": {
   "rules": "same",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PushCube-2efa7393-e13": {
   "rules": "same",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PushCube-4780d932-e15": {
   "rules": "same",
   "llm-raw": "same",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PushCube-e992998f-e17": {
   "rules": "same",
   "llm-raw": "same",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PushCube-b63a7b1a-e19": {
   "rules": "same",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PushCube-6297db5c-e9": {
   "rules": "partly",
   "llm-raw": "different",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PushCube-bce2db94-e11": {
   "rules": "partly",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "partly"
+  "rules+llm-explain": "partly",
+  "rules+knowledge+llm-explain": "different"
  },
  "PushCube-3c676826-e13": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PushCube-b9fe6e40-e15": {
   "rules": "partly",
   "llm-raw": "different",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "different"
+  "rules+llm-explain": "different",
+  "rules+knowledge+llm-explain": "same"
  },
  "PushCube-b9c5bbf6-e3": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PushCube-c955d6c7-e7": {
   "rules": "same",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PushCube-329cb118-e9": {
   "rules": "same",
   "llm-raw": "same",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PushCube-03e8125c-e11": {
   "rules": "same",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "different",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PushCube-3b8c2767-e13": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "partly"
+  "rules+llm-explain": "partly",
+  "rules+knowledge+llm-explain": "partly"
  },
  "PushCube-05b70088-e17": {
   "rules": "partly",
   "llm-raw": "different",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "PushCube-b0757d3d-e19": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "different",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-d43c6b30-e3": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-b3284ede-e5": {
   "rules": "same",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-0592dad9-e11": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-9f6ec61f-e13": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "partly"
+  "rules+llm-explain": "partly",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-b886e68d-e15": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-20146eb0-e19": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-a023464f-e21": {
   "rules": "same",
   "llm-raw": "same",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-74ec3519-e23": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-3b5fb012-e1": {
   "rules": "same",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "partly"
+  "rules+llm-explain": "partly",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-9c5efc71-e3": {
   "rules": "same",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "partly"
+  "rules+llm-explain": "partly",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-7836a809-e5": {
   "rules": "different",
   "llm-raw": "different",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-8a251192-e7": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-e757e362-e9": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-03562711-e11": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-741d25ab-e17": {
   "rules": "partly",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-5a2e3fc6-e21": {
   "rules": "different",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "partly",
-  "rules+llm-explain": "partly"
+  "rules+llm-explain": "partly",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-4be0d860-e15": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-91ecd35b-e17": {
   "rules": "same",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-e8947207-e21": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-07443a1a-e1": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-6d957b13-e3": {
   "rules": "same",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-32ed153d-e5": {
   "rules": "partly",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-b18b04df-e7": {
   "rules": "partly",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "partly"
  },
  "StackCube-823ceec4-e9": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-93ad1067-e11": {
   "rules": "partly",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-9872d09c-e15": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-a5c165b4-e17": {
   "rules": "partly",
   "llm-raw": "partly",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-f8dbdcda-e19": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  },
  "StackCube-9d57d9b7-e23": {
   "rules": "same",
   "llm-raw": "different",
   "llm-memory+rules-v2": "same",
-  "rules+llm-explain": "same"
+  "rules+llm-explain": "same",
+  "rules+knowledge+llm-explain": "same"
  }
 }
