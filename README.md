@@ -164,7 +164,7 @@ What it shows:
 Caveats: the runs are simulated, not from a physical robot. The rule thresholds were set by me on the dev half. The reference explanations come from the dataset's annotation pipeline. The explanation judge is the same 4B model that wrote the LLM explanations, and the rules' template is judged by it as a control. The dataset also has a real-robot (SO-100) split, but its recordings are video only; it is the next step (captioning frames with a vision model).
 
 ```sh
-python -m robofac.download --to robofac_data       # 85 MB, trajectories and labels only
+python -m robofac.download --to robofac_data       # 85 MB, trajectories and labels only (real-robot videos: see below)
 python -m robofac.benchmark --split dev            # needs llama-server; caches answers in robofac_runs.json
 python -m robofac.benchmark --split test
 python -m robofac.explain_eval --split test        # judges explanations against the references
@@ -172,6 +172,30 @@ python -m robofac.benchmark --report               # writes ROBOFAC_BENCHMARK.md
 ```
 
 Set `ROBOFAC_DATA` if the data is not in `./robofac_data`.
+
+### Real-robot recordings: video only (a negative result)
+
+RoboFAC's real-robot split is a low-cost SO-100 arm filmed by two cameras. Its recordings are **video only**: no joint or object states. `robofac/realworld.py` builds episodic memory from the overhead camera, as REFLECT does. Eight frames per run are described by the same local model with its vision projector (Nemotron-3.5-Bolt-E4B plus its mmproj file, served by llama.cpp), and each description becomes a timestamped episode, for example *"At 1.3 s the camera saw: the gripper is above the objects and is open; it is not holding an object. The red cube is on the table."* The robot's task plan is part of its memory.
+
+Tested on 120 labelled failures from two tasks (stack a cube, put a cube in a box). The model chooses the error type from the dataset's options and the failing step from the robot's own plan. The dataset's own subtask options mix in subtasks of other tasks, so in most runs only one option belongs to the plan, which makes that question trivial.
+
+| 120 real-robot failures | Error type right | Failing plan step right | Both right |
+| --- | ---: | ---: | ---: |
+| Always each task's most common label | 80 | 80 | 40 |
+| Model looking at the 8 frames directly | 63 | 24 | 10 |
+| Model answering from its caption memory | 42 | 1 | 0 |
+
+Explanations naming the same cause as the dataset's reference: 21/120 looking at frames directly, 13/120 from caption memory.
+
+**Both are below guessing the most common label.** The reason is visible in the memory. A frame-by-frame description at this model size records the scene coarsely ("the gripper is above the objects and is open") and drops the detail that decides the label: the gripper sitting a few centimetres off the cube. The answer is then internally consistent but wrong. For example: *"the gripper never successfully grasped the red cube; all camera observations from f1 to f8 show the gripper open"*, while the reference says the gripper was misaligned to the right during the reach. Looking at the frames directly notices the misalignment more often, but still places it in the wrong step.
+
+Together with the simulated results, this points to the same lesson: **episodic memory is only as good as what it stores.** With measured robot and object states, the same pipeline explains 77% of failures. With coarse captions it cannot beat a trivial baseline. The next step is to extract structured per-frame state instead of free captions: where the cube is (table, gripper, box, other cube), whether the gripper is closed and holding, and the gripper's offset from the cube. The same rules and semantic memory as in simulation can then run on that state, as REFLECT does with scene graphs. Denser frames around gripper closing would also help.
+
+```sh
+python -m robofac.realworld caption      # needs llama-server started with --mmproj; caches robofac_frames.json
+python -m robofac.realworld benchmark    # writes ROBOFAC_REALWORLD.md
+python -m robofac.realworld judge
+```
 
 ## Semantic memory: from experiences to knowledge
 
@@ -214,7 +238,7 @@ python bms_knowledge.py explain path/to/bms_log.csv
 The goal is a memory that a robot can query to find the right past experience, for example to understand why an action failed, and explain it in natural language with verifiable evidence.
 
 1. **Evidence verification on real data.** The few-shot check works on constructed cases (0/108 wrong acceptances on held-out fault types). Next: run it on the RoboFAC episodes and on independently written questions, compare other local models, and replace the hand-written glossary with semantic memory.
-2. **Real-robot recordings and causes.** Add the RoboFAC real-robot (SO-100) split by captioning video frames into observation lines with a vision-language model. Then separate *cause* from *symptom*: when a later phase fails, look back through earlier episodes for a deviation that explains it.
+2. **Real-robot recordings and causes.** Free-text frame captions failed on the real SO-100 videos (see above). Next: structured per-frame state extraction (object locations, gripper state, offsets) feeding the same rules and semantic memory as in simulation. Then separate *cause* from *symptom*: when a later phase fails, look back through earlier episodes for a deviation that explains it.
 3. **Memory schema modelled on robot memory systems.** Organise snapshots as memory → segment → entity → timestamped snapshot, with a time-indexed store and a C++ core with Python bindings.
 4. **Semantic memory: next steps.** Consolidation from experience and the datasheet link work (see above). Next: separate the ambiguous symptoms with more evidence, have the explainer cite knowledge, extract robot-component knowledge from manuals with the CognifyEV ontology pipeline, and forget low-value episodic detail under a memory budget once it has been consolidated.
 5. **Hierarchical summaries and natural-language answers.** Summarise events → episodes → sessions, let an LLM agent search that hierarchy with tools, and verbalise answers that cite every observation they use.
@@ -246,7 +270,9 @@ The goal is a memory that a robot can query to find the right past experience, f
 | `robofac/explain_eval.py` | Judges explanations against the dataset's reference explanations |
 | `robofac/download.py` | Fetches the trajectories and labels from Hugging Face |
 | `robofac_runs.json`, `robofac_judgements.json` | Cached answers and judgements behind `ROBOFAC_BENCHMARK.md` |
-| `test_robofac.py` | Offline tests of fault-label parsing, kinematics, gripper events, the rule answer and the consolidated-cause rule |
+| `test_robofac.py` | Offline tests of fault-label parsing, kinematics, gripper events, the rule answer, the consolidated-cause rule and the real-robot helpers |
+| `robofac/realworld.py` | Real-robot (SO-100) videos: frame descriptions by the local vision model as episodic memory; benchmark against direct viewing |
+| `robofac_frames.json`, `robofac_realworld_runs.json`, `robofac_realworld_judgements.json`, `ROBOFAC_REALWORLD.md` | Cached frame descriptions, answers, judgements and the real-robot report |
 | `semantic.py` | Semantic memory: entities with aliases, facts with provenance (document page or source episodes), linking to episodes |
 | `robofac/consolidate.py`, `knowledge/robofac_knowledge.json` | Dev runs consolidated into normal ranges and causes behind symptoms |
 | `bms_knowledge.py` | Battery semantic memory from the CognifyEV ontology and a datasheet PDF (local output only); explains flagged BMS readings |

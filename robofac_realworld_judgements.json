@@ -1,0 +1,482 @@
+{
+ "SO100-pick_cube_in_box-000000": {
+  "memory-llm": "partly",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000001": {
+  "memory-llm": "partly",
+  "vlm-direct": "same"
+ },
+ "SO100-pick_cube_in_box-000002": {
+  "memory-llm": "partly",
+  "vlm-direct": "partly"
+ },
+ "SO100-pick_cube_in_box-000003": {
+  "memory-llm": "partly",
+  "vlm-direct": "partly"
+ },
+ "SO100-pick_cube_in_box-000004": {
+  "memory-llm": "partly",
+  "vlm-direct": "same"
+ },
+ "SO100-pick_cube_in_box-000005": {
+  "memory-llm": "partly",
+  "vlm-direct": "partly"
+ },
+ "SO100-pick_cube_in_box-000006": {
+  "memory-llm": "different",
+  "vlm-direct": "same"
+ },
+ "SO100-pick_cube_in_box-000007": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000008": {
+  "memory-llm": "partly",
+  "vlm-direct": "same"
+ },
+ "SO100-pick_cube_in_box-000009": {
+  "memory-llm": "partly",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000010": {
+  "memory-llm": "different",
+  "vlm-direct": "same"
+ },
+ "SO100-pick_cube_in_box-000011": {
+  "memory-llm": "partly",
+  "vlm-direct": "partly"
+ },
+ "SO100-pick_cube_in_box-000012": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000013": {
+  "memory-llm": "different",
+  "vlm-direct": "partly"
+ },
+ "SO100-pick_cube_in_box-000014": {
+  "memory-llm": "partly",
+  "vlm-direct": "partly"
+ },
+ "SO100-pick_cube_in_box-000015": {
+  "memory-llm": "partly",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000016": {
+  "memory-llm": "different",
+  "vlm-direct": "same"
+ },
+ "SO100-pick_cube_in_box-000017": {
+  "memory-llm": "different",
+  "vlm-direct": "same"
+ },
+ "SO100-pick_cube_in_box-000018": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000019": {
+  "memory-llm": "same",
+  "vlm-direct": "same"
+ },
+ "SO100-pick_cube_in_box-000020": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000021": {
+  "memory-llm": "partly",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000022": {
+  "memory-llm": "partly",
+  "vlm-direct": "partly"
+ },
+ "SO100-pick_cube_in_box-000023": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000024": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000025": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000026": {
+  "memory-llm": "partly",
+  "vlm-direct": "partly"
+ },
+ "SO100-pick_cube_in_box-000027": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000028": {
+  "memory-llm": "partly",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000029": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000030": {
+  "memory-llm": "partly",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000031": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000032": {
+  "memory-llm": "same",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000033": {
+  "memory-llm": "partly",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000034": {
+  "memory-llm": "partly",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000035": {
+  "memory-llm": "partly",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000036": {
+  "memory-llm": "partly",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000037": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000038": {
+  "memory-llm": "partly",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000039": {
+  "memory-llm": "partly",
+  "vlm-direct": "same"
+ },
+ "SO100-pick_cube_in_box-000040": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000041": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000042": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000043": {
+  "memory-llm": "different",
+  "vlm-direct": "partly"
+ },
+ "SO100-pick_cube_in_box-000044": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000045": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000046": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000047": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000048": {
+  "memory-llm": "different",
+  "vlm-direct": "partly"
+ },
+ "SO100-pick_cube_in_box-000049": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000050": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000051": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000052": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000053": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000054": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000055": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000056": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000057": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000058": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-pick_cube_in_box-000059": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000000": {
+  "memory-llm": "partly",
+  "vlm-direct": "same"
+ },
+ "SO100-stack_cube-000001": {
+  "memory-llm": "partly",
+  "vlm-direct": "same"
+ },
+ "SO100-stack_cube-000002": {
+  "memory-llm": "different",
+  "vlm-direct": "same"
+ },
+ "SO100-stack_cube-000003": {
+  "memory-llm": "partly",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000004": {
+  "memory-llm": "partly",
+  "vlm-direct": "partly"
+ },
+ "SO100-stack_cube-000005": {
+  "memory-llm": "partly",
+  "vlm-direct": "same"
+ },
+ "SO100-stack_cube-000006": {
+  "memory-llm": "same",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000007": {
+  "memory-llm": "partly",
+  "vlm-direct": "partly"
+ },
+ "SO100-stack_cube-000008": {
+  "memory-llm": "same",
+  "vlm-direct": "same"
+ },
+ "SO100-stack_cube-000009": {
+  "memory-llm": "partly",
+  "vlm-direct": "partly"
+ },
+ "SO100-stack_cube-000010": {
+  "memory-llm": "partly",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000011": {
+  "memory-llm": "partly",
+  "vlm-direct": "partly"
+ },
+ "SO100-stack_cube-000012": {
+  "memory-llm": "partly",
+  "vlm-direct": "same"
+ },
+ "SO100-stack_cube-000013": {
+  "memory-llm": "partly",
+  "vlm-direct": "same"
+ },
+ "SO100-stack_cube-000014": {
+  "memory-llm": "partly",
+  "vlm-direct": "partly"
+ },
+ "SO100-stack_cube-000015": {
+  "memory-llm": "partly",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000016": {
+  "memory-llm": "partly",
+  "vlm-direct": "same"
+ },
+ "SO100-stack_cube-000017": {
+  "memory-llm": "partly",
+  "vlm-direct": "partly"
+ },
+ "SO100-stack_cube-000018": {
+  "memory-llm": "partly",
+  "vlm-direct": "same"
+ },
+ "SO100-stack_cube-000019": {
+  "memory-llm": "partly",
+  "vlm-direct": "partly"
+ },
+ "SO100-stack_cube-000020": {
+  "memory-llm": "partly",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000021": {
+  "memory-llm": "same",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000022": {
+  "memory-llm": "partly",
+  "vlm-direct": "partly"
+ },
+ "SO100-stack_cube-000023": {
+  "memory-llm": "same",
+  "vlm-direct": "partly"
+ },
+ "SO100-stack_cube-000024": {
+  "memory-llm": "same",
+  "vlm-direct": "partly"
+ },
+ "SO100-stack_cube-000025": {
+  "memory-llm": "same",
+  "vlm-direct": "partly"
+ },
+ "SO100-stack_cube-000026": {
+  "memory-llm": "partly",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000027": {
+  "memory-llm": "partly",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000028": {
+  "memory-llm": "same",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000029": {
+  "memory-llm": "same",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000030": {
+  "memory-llm": "partly",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000031": {
+  "memory-llm": "same",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000032": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000033": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000034": {
+  "memory-llm": "same",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000035": {
+  "memory-llm": "different",
+  "vlm-direct": "partly"
+ },
+ "SO100-stack_cube-000036": {
+  "memory-llm": "partly",
+  "vlm-direct": "same"
+ },
+ "SO100-stack_cube-000037": {
+  "memory-llm": "different",
+  "vlm-direct": "partly"
+ },
+ "SO100-stack_cube-000038": {
+  "memory-llm": "same",
+  "vlm-direct": "same"
+ },
+ "SO100-stack_cube-000039": {
+  "memory-llm": "partly",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000040": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000041": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000042": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000043": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000044": {
+  "memory-llm": "partly",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000045": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000046": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000047": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000048": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000049": {
+  "memory-llm": "different",
+  "vlm-direct": "same"
+ },
+ "SO100-stack_cube-000050": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000051": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000052": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000053": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000054": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000055": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000056": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000057": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ },
+ "SO100-stack_cube-000058": {
+  "memory-llm": "different",
+  "vlm-direct": "partly"
+ },
+ "SO100-stack_cube-000059": {
+  "memory-llm": "different",
+  "vlm-direct": "different"
+ }
+}

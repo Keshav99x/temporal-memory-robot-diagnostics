@@ -76,5 +76,24 @@ class ConsolidationTests(unittest.TestCase):
         self.assertIsNone(likely_cause(weak, FakeRun()))   # 5/9 is below the 60 percent share
 
 
+class RealWorldHelperTests(unittest.TestCase):
+    def test_label_maps_to_the_plan_step_it_names(self):
+        from robofac.realworld import best_step
+        steps = ["Reach for the cube on the table.", "Grasp the cube.", "Lift the cube.", "Put down the cube in the box."]
+        self.assertEqual(best_step(steps, "Reach for the cube on the table."), steps[0])
+        self.assertEqual(best_step(steps, "Put down the cube in the box."), steps[3])
+        self.assertIsNone(best_step(steps, "Insert the spoon into the fork slot."))
+
+    def test_frame_descriptions_become_timestamped_episodes(self):
+        from memory import Query
+        from robofac.realworld import build_memory
+        runs = [{"run_id": "SO100-x-000001"}]
+        captions = {"SO100-x-000001": [{"t": 0.0, "text": "Gripper open above the cube."}, {"t": 1.5, "text": "Gripper closed on nothing."}]}
+        memory = build_memory(runs, captions)
+        latest = memory.retrieve(Query(subject="SO100-x-000001", latest=True))[0]
+        self.assertEqual(latest.id, "SO100-x-000001/f2")
+        self.assertIn("At 1.5 s the camera saw", latest.observations[0].text)
+
+
 if __name__ == "__main__":
     unittest.main()

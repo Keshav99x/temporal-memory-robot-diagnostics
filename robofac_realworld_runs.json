@@ -1,0 +1,3109 @@
+{
+ "SO100-pick_cube_in_box-000000": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm did not correctly align itself with the red cube during the grasping phase. Specifically, it deviated slightly to the right of the target position, causing the end effector to be unable to grasp the cube successfully. This misalignment meant that the robotic arm could not lift and subsequently place the cube into the box, leading to an overall failure of the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000000/f3/obs-1",
+     "SO100-pick_cube_in_box-000000/f4/obs-1"
+    ],
+    "explanation": "The task failed at 'Grasp the cube.' The camera memory shows that at 2.7 s, the gripper was open and not holding an object, and at 4.0 s, it was still open and not holding an object. This indicates the cube was not successfully grasped during the intended action.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.92
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the cube in step 1 because its gripper was positioned over the box, not the cube, in the initial frames. The subsequent frames show the robot never successfully interacting with the cube to grasp it.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 5.5
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000001": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm did not properly align with the red cube while attempting to grasp it. During the reaching stage, the end effector deviated slightly to the right of the cube's position, which prevented a successful grasp. As a result, the robot was unable to lift the cube and subsequently place it into the box, leading to the overall failure of the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000001/f3/obs-1",
+     "SO100-pick_cube_in_box-000001/f4/obs-1"
+    ],
+    "explanation": "The error occurred during 'Grasp the cube.' Although the cube was visible at 2.6 s (f3/obs-1), subsequent observations at 3.8 s (f4/obs-1) show the gripper is still open and not holding an object, indicating the grasp failed.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.31
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because its gripper was not positioned correctly over the cube in the frames leading up to the grasp attempt. The cube remained untouched by the gripper throughout the sequence.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 4.69
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000002": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm did not properly align with the red cube during the grasping phase. Specifically, the end effector of the robotic arm deviated slightly to the right of the target position before the grasping action was initiated. This misalignment led to an unsuccessful attempt to grasp the cube, preventing it from completing the task of placing the cube into the box.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000002/f6/obs-1",
+     "SO100-pick_cube_in_box-000002/f7/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper was never observed holding the cube. Memory line [SO100-pick_cube_in_box-000002/f6/obs-1] shows the gripper is near the red cube but open, and [SO100-pick_cube_in_box-000002/f7/obs-1] confirms it still does not hold an object.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.64
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because its gripper was positioned over the box, not the cube, in Frame at 2.5 s. This indicates a position deviation during the reaching phase.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.93
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000003": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm did not properly align with the red cube during the grasping attempt. As a result, it could not effectively grasp the cube, leading to an inability to complete the subsequent steps required to place the cube in the box.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000003/f5/obs-1",
+     "SO100-pick_cube_in_box-000003/f6/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper never successfully grasped the cube. Memory at 5.0 s shows the gripper is open and not holding an object, and at 6.2 s, it is still open and not holding an object.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.6
+   },
+   "vlm-direct": {
+    "explanation": "The robot's gripper is positioned near the box but not over the red cube in Frame at 2.5 s, indicating a failure to reach the target object. This is a position deviation during the 'Reach for the cube on the table.' step.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 5.53
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000004": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm did not align properly with the red cube during the grasping attempt. Specifically, during the reach for the cube, the end effector deviated slightly to the right of the target position. As a result, the arm was unable to grasp the cube successfully, leading to the inability to complete the subsequent steps of the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000004/f1/obs-1",
+     "SO100-pick_cube_in_box-000004/f2/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper was never observed holding the cube. Memory line [SO100-pick_cube_in_box-000004/f1/obs-1] shows the gripper is open and not holding an object, and subsequent observations confirm it remains open and not holding the object.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.01
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because its gripper was positioned over the box, not the cube, in Frame at 1.3 s. This indicates a position deviation during the reaching phase.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.72
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000005": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm did not successfully align with the red cube during the grasping stage. Specifically, as the arm reached for the cube, its end effector deviated slightly to the right of the target position. This misalignment prevented the arm from making a successful grasp, and as a result, it was unable to lift and place the cube into the box, leading to the overall failure of the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000005/f5/obs-1",
+     "SO100-pick_cube_in_box-000005/f6/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the camera memory shows the gripper was open and not holding the cube at 4.9 s and 6.1 s. This indicates a grasping error occurred despite the gripper being near the cube.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.69
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube because its gripper was positioned over the cardboard box, not the cube, in Frame at 1.2 s. This resulted in a Grasping error during the 'Grasp the cube' step.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.23
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000006": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm did not properly align with the red cube during the reaching and grasping stage. Specifically, the end effector of the arm moved slightly to the right of the target position, preventing the arm from successfully grasping the cube. As a result, it could not carry the cube to the box, leading to the overall failure of the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000006/f3/obs-1",
+     "SO100-pick_cube_in_box-000006/f4/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the cube.' At 2.8 s, the camera saw 'there are no objects visible on the table' [SO100-pick_cube_in_box-000006/f3/obs-1], indicating the cube was not visible for grasping. Later, at 4.3 s, the cube was visible again [SO100-pick_cube_in_box-000006/f4/obs-1], but the initial failure to locate it prevented successful grasping.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 8.08
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube because it was reaching for the cube but instead positioned itself near the box. In Frame at 1.4s, the robot is near the box, not the cube, indicating a position deviation during the reach phase.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 5.22
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000007": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm encountered a position deviation while attempting to reach for the red cube on the table. Specifically, when the arm attempted to grasp the cube, it was slightly misaligned, having moved to the right of the target position. This misalignment prevented a successful grasp, leading to the inability to lift and subsequently place the cube in the box.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000007/f1/obs-1",
+     "SO100-pick_cube_in_box-000007/f8/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper was never observed holding the cube. Memory line [SO100-pick_cube_in_box-000007/f1/obs-1] shows the gripper is open and not holding an object, and subsequent observations like [SO100-pick_cube_in_box-000007/f8/obs-1] confirm it remains open and not holding an object.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 8.23
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the cube because it was oriented towards the box, not the cube itself. The robot's initial movements were focused on the box, not the target object.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Orientation deviation.",
+    "seconds": 4.5
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000008": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm's end effector did not properly align with the red cube during the grasping phase. The position deviation to the right of the target position resulted in an unsuccessful grasp, preventing the robot from lifting and subsequently placing the cube into the box.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000008/f1/obs-1",
+     "SO100-pick_cube_in_box-000008/f2/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper was never observed holding the cube. At 0.0 s, the gripper was open and not holding an object, and at 1.5 s, it was still open and not holding an object, indicating the grasp was unsuccessful.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.5
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because it was positioned too far from the cube in Frame at 3.0 s. The robot's gripper was not correctly aligned to pick up the red cube.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.75
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000009": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm did not successfully align with the red cube during the grasping phase. Due to a position deviation, the end effector moved slightly to the right of the target position, resulting in an unsuccessful grasp. As a consequence, the robotic arm was unable to lift the cube and place it in the box, leading to the overall failure of the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000009/f1/obs-1",
+     "SO100-pick_cube_in_box-000009/f5/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper was never observed holding the cube. Memory line [SO100-pick_cube_in_box-000009/f1/obs-1] at 0.0 s shows the gripper is open and not holding an object, and [SO100-pick_cube_in_box-000009/f5/obs-1] at 4.9 s confirms it is still not holding the cube.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 8.47
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the cube in step 1 because its gripper was positioned over the box, not the red cube. In frame at 0.0s and 1.2s, the gripper is near the box, while the cube is separate.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 5.51
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000010": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm's end effector deviated from the intended position during the grasping phase. Specifically, it moved slightly to the right of the red cube, which prevented the end effector from aligning properly with the cube. As a result, the robot was unable to successfully grasp the cube, rendering it incapable of completing the task of placing the cube into the box.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000010/f1/obs-1",
+     "SO100-pick_cube_in_box-000010/f2/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper was never observed holding the cube. Memory line [SO100-pick_cube_in_box-000010/f1/obs-1] shows the gripper is open and not holding an object, and subsequent observations confirm it remains open and not holding the object.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.22
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because it was positioned near the box, not directly on the cube itself. In Frame at 2.4 s, the gripper is near the box, not the red cube, indicating a position deviation during the grasping attempt.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.2
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000011": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm was unable to properly align its end effector to grasp the red cube. During the attempt to reach for the cube, the end effector moved slightly to the right of the cube's position, leading to a misalignment that prevented a successful grasp. Without successfully grasping the cube, the robot could not complete the task of placing it into the box, resulting in overall task failure.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000011/f5/obs-1",
+     "SO100-pick_cube_in_box-000011/f6/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper was never observed holding the cube. Memory lines [SO100-pick_cube_in_box-000011/f5/obs-1] and [SO100-pick_cube_in_box-000011/f6/obs-1] both confirm the gripper was 'open' and 'not holding an object' even when near the cube.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.99
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because it was positioned too far from the cube in Frame at 0.0 s and 1.2 s. The robot's gripper was aimed at the box, not the red cube, leading to a grasping error.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.02
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000012": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm did not properly align itself with the red cube during the grasping phase. The end effector moved slightly to the right of the target position, preventing it from successfully grasping the cube. As a result, the robot could not lift or place the cube into the box, leading to the failure of the overall task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000012/f8/obs-1",
+     "SO100-pick_cube_in_box-000012/f7/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper was never observed holding the cube. Memory lines [SO100-pick_cube_in_box-000012/f8/obs-1] and [SO100-pick_cube_in_box-000012/f7/obs-1] both confirm the gripper was open and not holding an object at later timestamps.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.75
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the cube because it was positioned too far from the box in the initial frames. The robot's movement in the early frames shows it is not correctly targeting the red cube for the first step.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 4.69
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000013": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task is failed because the robotic arm did not properly align with the red cube while attempting to grasp it. During the reach for the cube on the table, the end effector moved slightly to the right of the target position, leading to an unsuccessful grasp. As a result, the arm was unable to lift and subsequently place the cube into the box, causing the overall task to fail.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000013/f5/obs-1",
+     "SO100-pick_cube_in_box-000013/f7/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper never successfully held the red cube. Memory line [SO100-pick_cube_in_box-000013/f5/obs-1] shows the gripper is open and not holding an object while below the red cube, and [SO100-pick_cube_in_box-000013/f7/obs-1] confirms it is still open and not holding an object later on.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.64
+   },
+   "vlm-direct": {
+    "explanation": "The robot attempted to reach for the red cube but instead interacted with the brown object in the first frame. The robot failed to target the correct object, leading to an incorrect action in the 'Reach for the cube on the table.' step.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 4.7
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000014": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm did not properly align itself with the red cube on the table during the grasping action. The end effector deviated slightly to the right of the target position, resulting in an unsuccessful grasp of the cube. As a consequence, the arm was unable to lift and place the cube into the box, leading to a failure in completing the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000014/f1/obs-1",
+     "SO100-pick_cube_in_box-000014/f2/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the cube.' Memory at 0.0 s shows the gripper is above the objects, but subsequent observations like at 1.2 s show the gripper is only above the box and not holding an object. This indicates the cube was not successfully grasped.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.97
+   },
+   "vlm-direct": {
+    "explanation": "The robot's gripper is positioned near the cube at 1.2s, but the subsequent frames show the gripper moving towards the box without successfully grasping the cube. This indicates a failure in the grasping action.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 4.34
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000015": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm was unable to align with the red cube during the grasping subtask. Specifically, the end effector deviated to the left of the target position, preventing it from successfully grasping the cube. As a result, the robotic arm could not complete subsequent actions, leading to an overall failure in the task of placing the cube in the box.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000015/f7/obs-1",
+     "SO100-pick_cube_in_box-000015/f8/obs-1"
+    ],
+    "explanation": "The error was a Grasping error during step 2, 'Grasp the cube.' At 8.1 s, the camera saw the 'red cube is on the table,' but subsequent observations like at 9.4 s show the gripper is 'not holding an object,' indicating the cube was not successfully grasped.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.92
+   },
+   "vlm-direct": {
+    "explanation": "The robot successfully reached and grasped the cube by frame 2.7s, but in frame 4.0s, the cube is no longer held by the gripper. This indicates a failure during the grasping action.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 4.67
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000016": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm was unable to align correctly with the red cube during the grasping attempt. Specifically, the end effector moved slightly in front of the target position rather than directly over the cube, leading to an unsuccessful grasp. This misalignment prevented the robotic arm from successfully lifting and subsequently placing the cube in the box, resulting in a total failure of the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000016/f5/obs-1",
+     "SO100-pick_cube_in_box-000016/f6/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper remained open and did not hold the cube. Memory at 4.7 s shows the gripper is open and not holding an object, and at 5.9 s, it is still open and not holding an object.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 4.02
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because it was positioned too far from the cube in Frame at 1.2 s. The robot's gripper did not successfully close around the cube in subsequent frames.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 3.29
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000017": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm's end effector deviated slightly to the right of the target position while reaching for the red cube. As a result, when it attempted to grasp the cube, it was not properly aligned with the object, leading to an unsuccessful grasp. This misalignment made it impossible for the robotic arm to pick up the cube and ultimately complete the task of placing it into the box.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000017/f1/obs-1",
+     "SO100-pick_cube_in_box-000017/f3/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper was never observed holding the cube. Memory lines at 0.0 s and 2.6 s both confirm the gripper was open and not holding an object while the cube was on the table.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.12
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because its gripper was not positioned correctly relative to the cube in the early frames. In Frame at 2.6 s, the robot is near the cube but has not successfully grasped it, indicating a grasping error during step 2.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.07
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000018": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm experienced a position deviation during the reaching phase for the red cube. Specifically, the end effector moved slightly to the left of the target position, causing it to misalign with the cube. This misalignment led to an unsuccessful grasp attempt, preventing the robot from lifting and subsequently placing the cube into the box, thus resulting in the overall failure of the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000018/f3/obs-1",
+     "SO100-pick_cube_in_box-000018/f4/obs-1"
+    ],
+    "explanation": "The task failed at step 2, Grasp the cube. Observations at 2.8 s and 4.2 s show the gripper is above the box and open, but the red cube is no longer visible in the memory, suggesting it was not successfully grasped or is out of view after the intended grasp action.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.58
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the cube because in Frame at 2.8 s, the gripper is positioned over the box, not the red cube. The robot needs to adjust its position to target the cube before attempting to grasp it.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 4.86
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000019": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm did not properly align with the red cube during the grasping attempt. As a result, it was unable to successfully grasp the cube, which prevented it from completing the task of placing the cube into the box.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000019/f5/obs-1",
+     "SO100-pick_cube_in_box-000019/f6/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the cube.' The camera memory shows the red cube is still on the table at 4.7 s ([SO100-pick_cube_in_box-000019/f5/obs-1]) and 5.9 s ([SO100-pick_cube_in_box-000019/f6/obs-1]), indicating the robot never successfully grasped it.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.59
+   },
+   "vlm-direct": {
+    "explanation": "The robot reached for the cube but failed to grasp it successfully, as seen in Frame at 2.4 s where the gripper is near the cube but not secured. This indicates a grasping error during step 2.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 4.71
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000020": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm experienced a grasping error. Specifically, when the arm reached for the red cube, it failed to grip the cube tightly. This lack of a secure grip caused the cube to slip from the arm's grip while it was being lifted and moved towards the box, ultimately leading to the failure of placing the cube into the box.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000020/f1/obs-1",
+     "SO100-pick_cube_in_box-000020/f2/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper was not positioned to grasp the cube. At 0.0 s, the gripper was above the objects but at 1.7 s, it was above the box, indicating it did not successfully reach the cube for grasping.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 6.26
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the cube in step 1 because its gripper was positioned over the box, not the red cube. In subsequent frames, the robot appears to be interacting with the box or its surroundings, not successfully grasping the cube.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 5.35
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000021": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm did not grip the red cube tightly. During the attempt to place the cube into the box, the grip was insufficient, causing the cube to slip from the robotic arm's grasp. As a result, the cube could not be successfully placed in the box, leading to a failure of the overall task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000021/f3/obs-1",
+     "SO100-pick_cube_in_box-000021/f4/obs-1"
+    ],
+    "explanation": "The robot failed at step 3, 'Lift the cube.' Memory shows that at 2.6 s, the gripper was above the box and open, and at 4.0 s, it was still above the box and open, indicating the cube was never successfully grasped.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.18
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because it was positioned too far from the cube in Frame at 1.3 s. The robot's gripper was not aligned with the cube's location for a successful grasp.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.68
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000022": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm did not grip the red cube tightly enough during the grasping phase. As a result, when the arm attempted to lift and move the cube towards the box, the cube slipped from the grip, preventing successful placement into the box. This grasping error occurred specifically during the stage when the arm reached for the cube on the table.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000022/f1/obs-1",
+     "SO100-pick_cube_in_box-000022/f2/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper never successfully grasped the cube. Memory line [SO100-pick_cube_in_box-000022/f1/obs-1] at 0.0 s shows the gripper is open and not holding an object, and subsequent observations confirm it remains open and not holding an object up to 1.2 s in [SO100-pick_cube_in_box-000022/f2/obs-1].",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 8.51
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because its gripper was positioned over the box, not the red cube, in Frame at 2.4 s. This indicates a position deviation during the 'Grasp the cube' step.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.94
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000023": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task is failed because the robotic arm did not grip the cube tightly enough during the grasping phase. This insufficient grip caused the cube to slip out of the robot's grasp while it was attempting to lift and move the cube toward the box, resulting in the cube not being successfully placed into the box.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000023/f6/obs-1",
+     "SO100-pick_cube_in_box-000023/f7/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper was never observed holding the cube. Memory line [SO100-pick_cube_in_box-000023/f6/obs-1] at 7.5 s shows the gripper is 'not holding an object,' and [SO100-pick_cube_in_box-000023/f7/obs-1] at 9.0 s confirms it is 'not holding an object' while near the box.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 8.68
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because in Frame at 4.5 s, the gripper is positioned near the box but not correctly aligned with the red cube. The robot did not successfully pick up the cube, which is necessary for the subsequent steps.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.49
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000024": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed due to a grasping error where the robotic arm did not grip the red cube tightly enough. This poor grip caused the cube to slip during the movement toward the box, preventing successful placement.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000024/f6/obs-1",
+     "SO100-pick_cube_in_box-000024/f7/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper was never observed holding the cube. Memory line [SO100-pick_cube_in_box-000024/f6/obs-1] shows the gripper is open and not holding an object near the cube, and [SO100-pick_cube_in_box-000024/f7/obs-1] confirms it is still open and not holding an object.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 8.0
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because in Frame at 2.4 s, the gripper is positioned over the box, not the cube. The robot needs to adjust its position to correctly target the red cube before attempting to grasp it.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.19
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000025": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because during the 'grasp the cube' step, the robotic arm did not grip the red cube tightly enough. As a result, when the arm attempted to lift and move the cube to the box, it slipped from the grip, causing the cube to drop before it could be properly placed in the box. This failure occurred in the 'reaching for the cube' step, indicating that the arm's ability to sense the cube's presence and adjust its grip strength was insufficient.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000025/f6/obs-1",
+     "SO100-pick_cube_in_box-000025/f7/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper was never observed holding the cube. At 6.6 s, the gripper was near the cube but open, and at 7.9 s, it was still open and not holding an object.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.5
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because it was not positioned correctly relative to the cube in the early frames. In Frame at 1.3 s, the robot's gripper is not aligned to successfully pick up the red cube.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.33
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000026": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed due to a grasping error during the 'Reach for the cube on the table' stage. The robotic arm was unable to grip the red cube tightly, resulting in the cube slipping out of its grasp while attempting to move it to the box. This lack of secure grip led to the failure in successfully placing the cube in the designated box.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000026/f8/obs-1",
+     "SO100-pick_cube_in_box-000026/f7/obs-1"
+    ],
+    "explanation": "The task failed during the 'Reach for the cube on the table.' step because the robot did not successfully locate or interact with the cube when it should have. At 7.9 s, the camera only saw the box, and at 9.2 s, while the red cube was visible near the box, the gripper was still open and not holding the object.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 7.12
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because its gripper was not positioned correctly over the cube in Frame at 2.6 s. The gripper is shown near the cube, but not in a position to successfully grasp it.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.87
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000027": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm experienced a grasping error during the subtask of lifting the cube. The robot arm failed to grip the red cube tightly enough, resulting in the cube slipping from its grasp while attempting to move it to the box. As a consequence, the cube was not successfully placed into the box, leading to the failure of the entire task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000027/f8/obs-1",
+     "SO100-pick_cube_in_box-000027/f7/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the camera memory shows the gripper was consistently open and not holding the object. Specifically, at 8.1 s, the camera saw 'the gripper is not visible, it is open, and it is not holding an object' while the cube was present at 8.1 s.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.24
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because its gripper was not positioned correctly over the cube in Frame at 0.0 s and 1.2 s. The robot's initial approach did not align with the cube's location, leading to a grasping error.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.28
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000028": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm experienced a grasping error during the operation. Specifically, while attempting to lift the cube after reaching for it, the arm did not secure a tight grip on the cube. This inadequate grip led to the cube slipping from the arm as it moved towards the box, preventing successful placement of the cube into the box and resulting in task failure.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000028/f6/obs-1",
+     "SO100-pick_cube_in_box-000028/f7/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the camera memory shows the gripper was open and not holding an object at 6.9 s and 8.2 s. This indicates the cube was not successfully grasped before subsequent steps could proceed.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.24
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because its gripper was not positioned correctly relative to the cube in Frame at 1.4 s. The robot's approach in Frame at 2.7 s shows it is near the cube, but the subsequent frames indicate the grasp was unsuccessful or the cube was not secured.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.6
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000029": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm experienced a grasping error while attempting to pick up the red cube. Specifically, the robot arm did not grip the cube tightly enough, resulting in the cube slipping from its grasp during the movement towards the box. This failure occurred at the 'reach for the cube on the table' stage, highlighting insufficient grip strength in the robotic hand.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000029/f5/obs-1",
+     "SO100-pick_cube_in_box-000029/f6/obs-1"
+    ],
+    "explanation": "The task failed during the 'Move the cube to the box.' step because the cube was no longer visible near the box. Memory line [SO100-pick_cube_in_box-000029/f5/obs-1] at 5.4 s shows only the brown box is on the table, while [SO100-pick_cube_in_box-000029/f6/obs-1] at 6.7 s shows the red cube is still on the table, indicating the cube was not successfully moved or grasped for transport.",
+    "subtask": "Move the cube to the box.",
+    "error_type": "Position deviation.",
+    "seconds": 9.01
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the cube because its gripper was positioned over the box, not the cube, in the initial frames. The robot never successfully reached the cube to begin the grasping process.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 4.9
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000030": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm encountered a grasping error during the process of reaching for the cube on the table. Specifically, the robot arm did not grip the red cube tightly enough, resulting in the cube slipping out of its grasp while attempting to move it towards the box. This lack of a secure grip directly caused the failure to successfully place the cube into the box.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000030/f5/obs-1",
+     "SO100-pick_cube_in_box-000030/f4/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the camera memory at 5.6 s shows 'there are no objects visible on the table' [SO100-pick_cube_in_box-000030/f5/obs-1]. This contradicts the earlier observation at 4.2 s where the gripper was near the box but no object was held [SO100-pick_cube_in_box-000030/f4/obs-1], indicating the cube was not successfully grasped or was removed from view prematurely.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 9.19
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because its gripper was not positioned correctly over the cube in the frames leading up to the grasp attempt. The cube remained outside the gripper in the later frames, indicating a grasping error during step 2.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.13
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000031": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm did not grasp the red cube securely during the attempt to move it to the box. The grip was inadequate, leading to the cube slipping out of the arm's grasp while in motion. This resulted in the cube not being deposited in the box, causing the overall task to fail.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000031/f1/obs-1",
+     "SO100-pick_cube_in_box-000031/f2/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper was never observed holding the cube. Memory lines [SO100-pick_cube_in_box-000031/f1/obs-1] and [SO100-pick_cube_in_box-000031/f2/obs-1] both confirm the gripper was open and not holding an object while the cube was on the table.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.99
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because its gripper was not positioned correctly over the cube in Frame at 2.4 s. The gripper appears to be aimed towards the box instead of the red cube.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.93
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000032": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm encountered a grasping error during the 'Reach for the cube on the table' stage. The arm was unable to grip the red cube tightly enough, resulting in the cube slipping out of its grasp while in motion. This failure to maintain a secure grip led to the cube not being successfully placed into the box.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000032/f6/obs-1",
+     "SO100-pick_cube_in_box-000032/f7/obs-1"
+    ],
+    "explanation": "The error occurred during 'Grasp the cube.' At 5.4 s, the gripper was near the red cube but still open and not holding it ([SO100-pick_cube_in_box-000032/f6/obs-1]). Subsequently, at 6.5 s, the gripper was above the box and not holding the cube ([SO100-pick_cube_in_box-000032/f7/obs-1]), indicating the grasp was unsuccessful.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 8.25
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube because it was not positioned correctly for grasping in the initial frames. The robot appears to have reached for the box instead of the cube in step 1.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 4.82
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000033": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm experienced a grasping error during the attempt to lift the red cube. Specifically, the robotic arm did not secure a tight grip on the cube while grasping it, leading to the cube slipping from its grasp during movement towards the box. This inability to maintain a secure hold on the cube resulted in the failure to place it properly in the box, thus causing the entire task to fail.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000033/f1/obs-1",
+     "SO100-pick_cube_in_box-000033/f2/obs-1"
+    ],
+    "explanation": "The robot failed to grasp the cube because the camera memory shows the gripper was open and not holding an object at 0.0 s and 1.3 s. This indicates the grasping action was unsuccessful during the 'Grasp the cube.' step.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.07
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because it was not positioned correctly relative to the gripper in the early frames. In Frame at 2.6 s, the gripper is near the box but not aligned with the cube, indicating a position deviation during the reach phase.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 5.55
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000034": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm encountered a grasping error during the subtask of reaching for the cube on the table. Specifically, the arm did not apply sufficient grip force when attempting to grasp the cube, resulting in the cube slipping out of the gripper during the subsequent movement towards the box. This failure in grasping prevented successful placement of the cube in the designated box.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000034/f5/obs-1",
+     "SO100-pick_cube_in_box-000034/f6/obs-1"
+    ],
+    "explanation": "The robot was positioned above the red cube at 4.7 s ([SO100-pick_cube_in_box-000034/f5/obs-1]), but subsequent observations show the gripper remained open and not holding the object at 5.8 s ([SO100-pick_cube_in_box-000034/f6/obs-1]). This indicates a grasping error during step 2.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 8.02
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the cube because it was positioned near the box, not directly at the cube's location in the initial frames. The robot's movement in the early frames shows it targeting the box area instead of the cube.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 5.29
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000035": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm encountered a grasping error while trying to pick up the red cube. Specifically, during the reaching phase for the cube, the grip of the robotic arm was not sufficiently secure, leading to the cube slipping from the grasp when the arm attempted to move it towards the box. This resulted in the cube not being successfully placed inside the box, ultimately failing the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000035/f3/obs-1",
+     "SO100-pick_cube_in_box-000035/f4/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the camera observations show the gripper remained open and not holding an object after 2.2s and 3.4s. Specifically, both observations state 'it is not holding an object,' indicating the grasp was unsuccessful.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.39
+   },
+   "vlm-direct": {
+    "explanation": "The robot successfully reached and grasped the cube, as seen in frames 2.2s and 3.4s. However, in frame 4.5s, the robot is positioned near the cube but has not successfully grasped it, indicating a grasping error.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.19
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000036": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm encountered a grasping error while trying to pick up the red cube. The arm did not apply enough force to grip the cube tightly, which caused the cube to slip during the movement towards the box. As a result, the cube was not successfully lifted and placed into the box, leading to the failure of the overall task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000036/f2/obs-1",
+     "SO100-pick_cube_in_box-000036/f3/obs-1"
+    ],
+    "explanation": "The robot failed at 'Grasp the cube.' Memory shows the gripper was open and not holding an object at 1.1 s ([SO100-pick_cube_in_box-000036/f2/obs-1]), and later at 2.1 s ([SO100-pick_cube_in_box-000036/f3/obs-1]), it was still open and not holding an object, indicating the grasp was unsuccessful.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.68
+   },
+   "vlm-direct": {
+    "explanation": "The robot attempted to reach for the cube in step 1, but in frame at 2.1 s, the gripper is positioned over the box, not the red cube. This indicates a position deviation during the initial reach phase.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 4.91
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000037": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task is failed because the robotic arm did not grip the red cube tightly during the grasping phase. As a result, the cube slipped from the grip while the arm was lifting and moving it towards the box, which led to the cube not being successfully placed into the box. This indicates a failure in the grasping mechanism or insufficient grip strength.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000037/f3/obs-1",
+     "SO100-pick_cube_in_box-000037/f4/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the cube.' At 2.6 s, the camera saw 'there are no objects visible on the table' ([SO100-pick_cube_in_box-000037/f3/obs-1]), indicating the cube was no longer visible for grasping. Subsequently, at 3.9 s, the cube was not reported as present ([SO100-pick_cube_in_box-000037/f4/obs-1]).",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 8.51
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because its gripper was positioned over the box, not the red cube, in the frames leading up to 5.2s. This indicates a position deviation during the reaching phase.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.0
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000038": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm experienced a grasping error. Specifically, during the act of lifting the cube after attempting to grasp it, the robotic arm did not maintain a tight grip on the cube. This lack of secure grasp caused the cube to slip out of the robot's fingers when it moved towards the box, resulting in the cube not being placed into the box successfully.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000038/f3/obs-1",
+     "SO100-pick_cube_in_box-000038/f5/obs-1"
+    ],
+    "explanation": "The error occurred during 'Grasp the cube.' Memory shows the gripper was open and not holding an object at 2.4 s ([SO100-pick_cube_in_box-000038/f3/obs-1]), and later at 4.7 s, the cube was still on the table near the box ([SO100-pick_cube_in_box-000038/f5/obs-1]).",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 8.26
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because its gripper was positioned over the cardboard box, not the red cube, in the early frames. This indicates a position deviation during the 'Grasp the cube' step.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.05
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000039": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube on the table.",
+  "step": "Reach for the cube on the table.",
+  "reference": "The task failed because the robotic arm did not grip the red cube tightly enough during the grasping phase. As a result, when the arm attempted to lift and move the cube, it slipped from the grip before reaching the box, preventing the cube from being placed successfully into the box.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000039/f5/obs-1",
+     "SO100-pick_cube_in_box-000039/f6/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper was observed as open and not holding an object even when near or above the red cube. Specifically, at 5.3 s, the gripper was open and not holding an object near the cube, and at 6.6 s, it was still open and not holding an object above the cube.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.18
+   },
+   "vlm-direct": {
+    "explanation": "The robot successfully reached for the cube in step 1, but in frame at 2.7s, the cube is not in the gripper, indicating a grasping error. The robot failed to secure the cube properly during the grasping attempt.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.16
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000040": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Put down the cube in the box.",
+  "step": "Put down the cube in the box.",
+  "reference": "The task failed because, during the put down stage of the process, the robotic arm was unable to properly align the cube directly above the box. As a result, when the gripper released the cube, it fell outside the box instead of inside, leading to task failure.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000040/f5/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper never successfully grasped the cube. Memory line [SO100-pick_cube_in_box-000040/f5/obs-1] at 5.5 s shows the gripper is open and not holding an object, even though the red cube is visible on the table.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.89
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because its gripper was positioned over the box, not the red cube, in the early frames. The robot never successfully picked up the cube to proceed with the task.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.99
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000041": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Put down the cube in the box.",
+  "step": "Put down the cube in the box.",
+  "reference": "The task failed because the robotic arm did not successfully align the cube directly above the box when attempting to put it down. As a result, when the gripper released the cube, it fell outside of the box rather than inside, leading to a failure in completing the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000041/f1/obs-1",
+     "SO100-pick_cube_in_box-000041/f2/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper was never observed holding the cube. Memory line [SO100-pick_cube_in_box-000041/f1/obs-1] shows the gripper is open and not holding an object, and subsequent observations confirm it remains open and not holding an object.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.67
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because its gripper was positioned over the box, not the red cube, in Frame at 2.6 s. This indicates a position deviation during the grasping attempt.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.64
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000042": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Put down the cube in the box.",
+  "step": "Put down the cube in the box.",
+  "reference": "The task failed because the robotic arm did not properly align the red cube directly above the box while attempting to place it down. As the arm released the gripper, the cube did not fall into the box but instead remained outside of it, leading to the failure of the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000042/f8/obs-1",
+     "SO100-pick_cube_in_box-000042/f7/obs-1"
+    ],
+    "explanation": "The task failed during the 'Reach for the cube on the table.' step because the robot never successfully grasped the cube. Memory lines show the gripper was always open and not holding an object, even when the cube was visible on the table at 7.9 s and 9.3 s.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Grasping error.",
+    "seconds": 6.08
+   },
+   "vlm-direct": {
+    "explanation": "The robot never reached the red cube because its arm remained near the box throughout the frames. The initial movement in Frame at 1.3 s shows the arm near the box, not moving towards the cube.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 4.53
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000043": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Put down the cube in the box.",
+  "step": "Put down the cube in the box.",
+  "reference": "The task failed because the robotic arm was unable to correctly position the red cube directly above the box when attempting to place it down. As a result, when the gripper released the cube, it fell outside the box instead of inside, leading to a failure in completing the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000043/f1/obs-1",
+     "SO100-pick_cube_in_box-000043/f2/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper never successfully held the cube. Memory line [SO100-pick_cube_in_box-000043/f1/obs-1] shows the gripper is open and not holding an object, and subsequent observations confirm this state, such as [SO100-pick_cube_in_box-000043/f2/obs-1].",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.42
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the cube because it was initially positioned near the box, not directly in front of it. In Frame at 0.0 s, the robot is positioned above the box, while the cube is to the right, indicating a position deviation during the initial reach.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 5.28
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000044": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Put down the cube in the box.",
+  "step": "Put down the cube in the box.",
+  "reference": "The task is failed because the robotic arm did not properly align the red cube directly above the box during the final placement step. As a result, when the gripper released the cube, it did not fall into the box, leading to a failure in completing the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000044/f1/obs-1",
+     "SO100-pick_cube_in_box-000044/f8/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the camera memory consistently shows the gripper is not holding an object. For example, at 0.0 s, the camera saw 'it is not holding an object' [SO100-pick_cube_in_box-000044/f1/obs-1], and at 10.9 s, it still saw 'it is not holding an object' [SO100-pick_cube_in_box-000044/f8/obs-1].",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 11.51
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the cube because it was positioned near the box, not directly in front of it as expected. The initial reach action was aimed at the box area, not the red cube's location.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 5.18
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000045": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Put down the cube in the box.",
+  "step": "Put down the cube in the box.",
+  "reference": "The task failed because the robotic arm did not properly align the cube directly above the box when attempting to place it inside. As a result, upon releasing the gripper, the cube fell beside the box instead of into it. The end effector, while executing the placement motion, deviated slightly behind the target position, leading to the misplacement of the cube.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000045/f3/obs-1",
+     "SO100-pick_cube_in_box-000045/f4/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the camera memory shows the gripper was open and not holding an object at 3.3 s and 4.9 s. This indicates the cube was not successfully grasped.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.89
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because it was positioned too far from the cube in the initial frames. The robot's gripper never successfully closed around the red cube, leading to the failure of the grasping step.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.88
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000046": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Put down the cube in the box.",
+  "step": "Put down the cube in the box.",
+  "reference": "The task failed because, during the action of placing the red cube into the box, the robotic arm did not correctly align the cube above the box. As a result, when the gripper released the cube, it fell outside the box instead of inside, leading to failure in completing the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000046/f4/obs-1",
+     "SO100-pick_cube_in_box-000046/f5/obs-1"
+    ],
+    "explanation": "The task failed during the 'Reach for the cube on the table.' step because the camera memory at 3.8 s shows the brown object (box) is on the table, but the red cube is not mentioned in the subsequent observation at 5.1 s, which only mentions the brown box on the gray table. This suggests the cube was not in the expected location for reaching.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 6.66
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because in frame at 2.5 s, the gripper is positioned over the box, not the red cube. The robot's action was misdirected, leading to a grasping error during step 2.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.75
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000047": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Put down the cube in the box.",
+  "step": "Put down the cube in the box.",
+  "reference": "The task failed because while attempting to place the red cube into the box, the robotic arm did not align properly above the box. Due to this misalignment, when the gripper released the cube, it fell outside the box rather than inside, resulting in the failure to complete the task successfully.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000047/f3/obs-1",
+     "SO100-pick_cube_in_box-000047/f4/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the cube.' At 2.9 s, the camera saw 'there are no objects visible on the table' [SO100-pick_cube_in_box-000047/f3/obs-1], and later at 4.3 s, the gripper was near the box but still not holding the cube [SO100-pick_cube_in_box-000047/f4/obs-1]. This indicates the cube was not successfully grasped or was no longer visible where expected.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 8.24
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because it was not positioned correctly relative to the gripper in the initial frames. The cube remained untouched throughout the process, indicating a failure in the grasping step.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.53
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000048": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Put down the cube in the box.",
+  "step": "Put down the cube in the box.",
+  "reference": "The task failed because the robotic arm was unable to properly align the red cube above the box before attempting to release it. Due to a slight positional deviation, the end effector moved slightly behind the target position resulting in the red cube not falling into the box upon release.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000048/f2/obs-1",
+     "SO100-pick_cube_in_box-000048/f3/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the camera memory shows the gripper was never shown holding the cube after the initial observation. Specifically, at 1.2 s, the gripper was open and not holding an object, and at 2.5 s, it was still open and not holding an object.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.13
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because it was not positioned correctly relative to the cube in the initial frames. The robot's gripper was aimed at the box instead of the red cube during the reaching phase.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.57
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000049": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Put down the cube in the box.",
+  "step": "Put down the cube in the box.",
+  "reference": "The task failed because the robotic arm did not align the cube directly above the box before releasing it. Specifically, during the final stage of placing the cube in the box, a position deviation occurred where the end effector moved slightly in front of the target position, leading to the cube not falling into the box.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000049/f1/obs-1",
+     "SO100-pick_cube_in_box-000049/f2/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the camera memory shows the gripper was open and not holding the cube at 1.2 s. Both observations confirm the gripper was open and not holding an object while the cube was on the table.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.07
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because in Frame at 0.0 s and 1.2 s, the gripper was positioned over the box, not the red cube. The robot never successfully grasped the cube, leading to subsequent failures in the task.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.95
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000050": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Put down the cube in the box.",
+  "step": "Put down the cube in the box.",
+  "reference": "The task is failed because the robotic arm's end effector did not align the cube directly above the box while attempting to place it inside. As a result, when the gripper released the cube, it was positioned too far back from the opening of the box and did not fall into it, leading to a failure in completing the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000050/f1/obs-1",
+     "SO100-pick_cube_in_box-000050/f2/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the camera memory shows the gripper was not holding an object at 1.4 s ([SO100-pick_cube_in_box-000050/f2/obs-1]). This indicates a grasping error, as the gripper was open and not holding anything even when positioned above the box ([SO100-pick_cube_in_box-000050/f1/obs-1]).",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 8.28
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because it did not reach the correct position for the cube in the initial frames. The robot's gripper was positioned near the box, not the cube, during the reaching phase.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 4.99
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000051": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Put down the cube in the box.",
+  "step": "Put down the cube in the box.",
+  "reference": "The task failed because the robotic arm did not properly align the red cube directly above the box during the placing action. As a result, when the gripper was released, the cube fell outside the box rather than inside it.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000051/f3/obs-1",
+     "SO100-pick_cube_in_box-000051/f4/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the cube.' The camera memory shows the gripper was above 'the objects' at 2.5 s and 3.7 s, but in both observations, the gripper was open and not holding an object, indicating the grasp was unsuccessful.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.96
+   },
+   "vlm-direct": {
+    "explanation": "The robot attempted to reach for the red cube but instead positioned itself near the brown box in the initial frames. The robot never successfully reached or grasped the red cube, indicating a position deviation during the first step.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 4.55
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000052": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Put down the cube in the box.",
+  "step": "Put down the cube in the box.",
+  "reference": "The task failed because the robotic arm did not properly align the cube directly above the box during the placing action. This positional deviation caused the cube to be dropped slightly to the side instead of falling into the box, resulting in the failure to complete the task as intended.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000052/f1/obs-1",
+     "SO100-pick_cube_in_box-000052/f2/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the cube.' Memory at 0.0 s shows the cube and box are present, but subsequent observations like at 1.2 s confirm the gripper is open and not holding the object. This indicates the cube was not successfully grasped.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.31
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because it was positioned too far from the cube in Frame at 2.4 s. The robot's gripper did not successfully enclose the cube, leading to a grasping error.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 4.74
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000053": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Put down the cube in the box.",
+  "step": "Put down the cube in the box.",
+  "reference": "The task failed because while placing the cube into the box, the robotic arm did not align the cube directly above the box. As a result, when the gripper released the cube, it did not fall into the box and instead fell outside the target area, leading to a failure in completing the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000053/f1/obs-1",
+     "SO100-pick_cube_in_box-000053/f8/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the robot never successfully grasped the cube. All camera observations show the gripper is open and not holding an object, such as at 0.0 s ([SO100-pick_cube_in_box-000053/f1/obs-1]) and 8.7 s ([SO100-pick_cube_in_box-000053/f8/obs-1]).",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.81
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube because it was focused on reaching for the cube, but the camera frames show the robot interacting with the box instead. The robot never successfully grasped the red cube to complete the task.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.77
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000054": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Put down the cube in the box.",
+  "step": "Put down the cube in the box.",
+  "reference": "The task failed because the robotic arm was not properly aligned with the box when attempting to place the red cube inside it. The end effector deviated to a position slightly behind the target position, resulting in misalignment and causing the cube to miss the box upon being released.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000054/f8/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the robot never successfully grasped the cube. Memory line [SO100-pick_cube_in_box-000054/f8/obs-1] at 8.4 s shows the gripper is open and does not hold an object, even though the red cube is near the box.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.04
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the cube because in Frame at 2.4 s, the gripper is positioned over the box, not the red cube. The robot incorrectly targeted the box instead of the target object for grasping.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.82
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000055": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Put down the cube in the box.",
+  "step": "Put down the cube in the box.",
+  "reference": "The task failed because while attempting to place the red cube into the box, the robotic arm did not accurately align the cube above the box. As a result, the gripper released the cube slightly off to the side, preventing the cube from falling into the box, leading to an unsuccessful completion of the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000055/f3/obs-1",
+     "SO100-pick_cube_in_box-000055/f6/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper never successfully held the cube. Memory at 2.0 s shows the gripper is near the cube but open, and at 4.9 s, the gripper is still open and not holding an object.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.02
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the red cube because it was positioned near the brown box, not directly accessible for the initial reach. The robot's movement in the early frames shows it approaching the box, not the cube.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 4.73
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000056": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Put down the cube in the box.",
+  "step": "Put down the cube in the box.",
+  "reference": "The task failed because the robotic arm did not properly align the red cube directly above the box before placing it down. As a result, when the gripper released the cube, it did not fall into the box, leading to task failure.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000056/f1/obs-1",
+     "SO100-pick_cube_in_box-000056/f2/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the gripper never successfully held the cube. Memory lines show the gripper was open and not holding an object at both 0.0 s and 1.5 s.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.79
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the cube in step 1 because its gripper was positioned over the box, not the red cube. In frame at 0.0 s, the gripper is near the box, and in frame at 1.5 s, it remains near the box, indicating an incorrect initial approach.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 5.66
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000057": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Put down the cube in the box.",
+  "step": "Put down the cube in the box.",
+  "reference": "The task failed because the robotic arm did not properly align the red cube above the box when attempting to place it inside. Specifically, the end effector of the arm moved slightly to the left of the target position, resulting in the cube not falling into the box upon release, leading to an unsuccessful completion of the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000057/f2/obs-1",
+     "SO100-pick_cube_in_box-000057/f3/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the cube.' step because the camera saw no objects at 2.6 s ([SO100-pick_cube_in_box-000057/f3/obs-1]). This suggests the robot could not locate or interact with the cube as expected from the earlier observation ([SO100-pick_cube_in_box-000057/f2/obs-1]).",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.63
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the cube in step 1 because its gripper was positioned over the box, not the red cube. The subsequent frames show the robot never interacting with the cube, indicating the initial reach was incorrect.",
+    "subtask": "Reach for the cube on the table.",
+    "error_type": "Position deviation.",
+    "seconds": 4.99
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000058": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Put down the cube in the box.",
+  "step": "Put down the cube in the box.",
+  "reference": "The task failed because the robotic arm misaligned the cube while attempting to place it in the box. Specifically, during the actuating stage of placing the cube down, the arm's end effector deviated backwards from the optimal position, causing the cube to not drop into the box but instead land outside of it.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000058/f1/obs-1",
+     "SO100-pick_cube_in_box-000058/f2/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the cube.' Memory at 0.0 s shows the gripper is open and not holding an object, while the cube is visible on the table. Memory at 1.4 s confirms the cube is on the table next to the box, but the gripper is not visible, indicating the grasp was not successful.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.66
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube because its gripper was positioned over the box in Frame at 2.8 s, not the cube. The robot should have aimed its gripper towards the red cube in Frame at 0.0 s to successfully complete the grasping step.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.13
+   }
+  }
+ },
+ "SO100-pick_cube_in_box-000059": {
+  "task": "so100_pick_cube_in_box_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Put down the cube in the box.",
+  "step": "Put down the cube in the box.",
+  "reference": "The task failed because the robotic arm's end effector did not align the red cube directly above the box before attempting to place it down. Due to this misalignment, when the robotic arm released the gripper, the cube fell outside the box instead of inside, resulting in the failure of the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-pick_cube_in_box-000059/f1/obs-1",
+     "SO100-pick_cube_in_box-000059/f2/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the cube.' Memory shows the gripper was open and not holding an object at 0.0 s ([SO100-pick_cube_in_box-000059/f1/obs-1]), and at 1.3 s ([SO100-pick_cube_in_box-000059/f2/obs-1]), it was still open and not holding an object, indicating the cube was not successfully grasped.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Grasping error.",
+    "seconds": 8.15
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube because its gripper was positioned over the brown box in Frame at 2.6 s, not the red cube. The robot never successfully grasped the target object, leading to the failure of subsequent steps.",
+    "subtask": "Grasp the cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.17
+   }
+  }
+ },
+ "SO100-stack_cube-000000": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not properly align with the red cube during the reach phase. The end effector deviated to the right of the targeted position, which hindered its ability to grasp the red cube successfully. As a result, the red cube could not be lifted and stacked on the green cube, leading to the overall failure of the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000000/f1/obs-1",
+     "SO100-stack_cube-000000/f8/obs-1"
+    ],
+    "explanation": "The task failed because the gripper never successfully grasped the red cube. All camera observations, from [SO100-stack_cube-000000/f1/obs-1] at 0.0 s to [SO100-stack_cube-000000/f8/obs-1] at 10.0 s, show the gripper is open and not holding an object.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.44
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube because its gripper was positioned over the green cube in Frame at 4.3 s. The robot was attempting to reach for the red cube, but its action was misaligned with the target object.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.28
+   }
+  }
+ },
+ "SO100-stack_cube-000001": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not properly align with the red cube during the 'reach for the cube' subtask. This misalignment resulted in an unsuccessful grasp, preventing the arm from lifting and stacking the red cube on the green cube as intended.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000001/f1/obs-1",
+     "SO100-stack_cube-000001/f8/obs-1"
+    ],
+    "explanation": "The task failed at 'Grasp the red cube.' The camera memory shows that at 0.0 s and 9.6 s, the gripper was open and not holding an object, indicating the grasp was never successful. This lack of object in the gripper prevents subsequent steps like lifting or moving the cube.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.03
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube in step 2 because the gripper was positioned over the green cube in frame 1.4s, not the red cube. The subsequent frames show the robot moving but not successfully picking up the red cube for the next steps.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.03
+   }
+  }
+ },
+ "SO100-stack_cube-000002": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper was not properly aligned with the red cube during the 'Reach for the red cube' stage. Specifically, the gripper moved slightly to the right of the target position, which led to an unsuccessful attempt to grasp the red cube. As a result, the red cube could not be lifted and stacked onto the green cube, causing the overall task to be unsuccessful.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000002/f5/obs-1",
+     "SO100-stack_cube-000002/f6/obs-1"
+    ],
+    "explanation": "The task failed during 'Move the red cube to the green cube.' Memory at 5.4 s shows the green cube is not visible, and at 6.7 s, it remains not visible. This prevents the robot from accurately moving the red cube to the green cube.",
+    "subtask": "Move the red cube to the green cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.83
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube because its gripper was positioned near the green cube in Frame at 1.3 s, not over the red cube. This resulted in a Grasping error during the 'Grasp the red cube.' step.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 4.82
+   }
+  }
+ },
+ "SO100-stack_cube-000003": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not align correctly with the red cube during the reaching phase. This misalignment prevented the gripper from successfully grasping the cube, which was critical to completing the stacking task on the green cube.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000003/f1/obs-1",
+     "SO100-stack_cube-000003/f8/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' The memory shows the gripper was open and not holding an object at 0.0 s ([SO100-stack_cube-000003/f1/obs-1]) and at 10.6 s ([SO100-stack_cube-000003/f8/obs-1]), indicating the grasp was never successfully executed.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.95
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the red cube in step 1 because its gripper was positioned over the green cube in the initial frames. The robot appears to have targeted the wrong object initially, leading to a position deviation.",
+    "subtask": "Reach for the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.07
+   }
+  }
+ },
+ "SO100-stack_cube-000004": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not successfully align with the red cube during the reaching stage. This misalignment resulted in an unsuccessful grasp attempt, preventing the red cube from being lifted and stacked on top of the green cube. The error stemmed from a position deviation where the gripper slightly moved to the right of the target position, disallowing a proper hold on the red cube.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000004/f3/obs-1",
+     "SO100-stack_cube-000004/f4/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' The camera memory shows that at 3.3 s and 5.0 s, the gripper was open and not holding an object, indicating the grasp was unsuccessful. This lack of object in the gripper prevents subsequent steps like lifting or moving the cube.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.24
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube in step 2, as the gripper is not shown holding the red cube in the frames following the initial reach. The subsequent steps, like lifting and moving, could not be executed correctly because the object was not successfully grasped.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.65
+   }
+  }
+ },
+ "SO100-stack_cube-000005": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not align correctly with the red cube during the reaching subtask. As a result, the grasp was unsuccessful, preventing the red cube from being lifted and ultimately stacked on the green cube. The deviation in position, where the gripper moved slightly to the left of the target position, directly caused the failure.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000005/f5/obs-1",
+     "SO100-stack_cube-000005/f6/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' Memory shows that at 6.1 s and 7.6 s, the gripper was not visible and not holding an object, indicating the grasp was unsuccessful. The robot never successfully held the red cube to proceed to subsequent steps.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.03
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube because its gripper was not positioned correctly over the target object in Frame at 1.5 s. The gripper appears to be aimed towards the green cube instead of the red cube.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.77
+   }
+  }
+ },
+ "SO100-stack_cube-000006": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not properly align with the red cube while trying to reach for it, resulting in an unsuccessful grasp. This misalignment caused the arm to be unable to lift the red cube and stack it on the green cube, thereby failing the overall task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000006/f1/obs-1",
+     "SO100-stack_cube-000006/f2/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' The camera memory shows the gripper is open and not holding an object at 0.0 s and 1.5 s, indicating the grasp action was unsuccessful. No subsequent observations show the red cube being grasped.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.56
+   },
+   "vlm-direct": {
+    "explanation": "The robot successfully grasped the green cube instead of the red cube in step 2. In frame at 4.6 s, the gripper is clearly holding the green cube, not the red cube, leading to subsequent failures.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 4.75
+   }
+  }
+ },
+ "SO100-stack_cube-000007": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task is failed because the robotic arm's gripper did not align properly with the red cube during the reaching phase. Specifically, the end effector deviated to the left of the intended target position, preventing it from successfully grasping the red cube. As a result, the subsequent steps to lift and stack the cube could not be executed, leading to an overall failure in completing the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000007/f8/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' Memory line [SO100-stack_cube-000007/f8/obs-1] at 11.2 s shows the gripper is open and not holding an object, indicating the grasp was unsuccessful. This state persists throughout the recorded observations.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.22
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube in step 2, as the gripper is not shown successfully holding the red cube in the frames following the initial approach. The subsequent steps, like lifting and moving, are therefore not executed correctly.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 4.84
+   }
+  }
+ },
+ "SO100-stack_cube-000008": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not properly align with the red cube when reaching for it. This misalignment prevented the gripper from grasping the red cube successfully, which is a crucial step in the stacking task. As a result, the arm could not lift and move the cube to stack it on the green cube, leading to the overall failure of the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000008/f1/obs-1",
+     "SO100-stack_cube-000008/f8/obs-1"
+    ],
+    "explanation": "The task failed because the robot never successfully grasped the red cube. All camera observations, from [SO100-stack_cube-000008/f1/obs-1] at 0.0 s to [SO100-stack_cube-000008/f8/obs-1] at 10.6 s, show the gripper is open and not holding an object.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.83
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube because its gripper was not positioned correctly over the target object in the initial frames. The subsequent frames show the robot not successfully picking up the red cube, indicating a failure in the grasping action.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 4.72
+   }
+  }
+ },
+ "SO100-stack_cube-000009": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not align correctly with the red cube during the reach stage. This misalignment resulted in an unsuccessful grasp of the red cube, preventing the following subtasks, including stacking the red cube on the green cube, from being executed. The arm's gripper moved to the left of the target position instead of directly above the red cube, leading to the failure.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000009/f3/obs-1",
+     "SO100-stack_cube-000009/f4/obs-1"
+    ],
+    "explanation": "The error was a Grasping error during step 2, 'Grasp the red cube.' At 3.2 s, the gripper was closed but 'does not hold an object' ([SO100-stack_cube-000009/f3/obs-1]), and at 4.9 s, it was open and 'does not hold an object' ([SO100-stack_cube-000009/f4/obs-1]).",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 11.3
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube in step 2, as the gripper is not shown holding the red cube in the frames following the initial approach. The subsequent steps, like lifting and moving, could not be executed correctly because the object was not successfully grasped.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.21
+   }
+  }
+ },
+ "SO100-stack_cube-000010": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not align properly with the red cube during the reaching phase. As a result, it was unable to grasp the red cube, which is essential for stacking it on top of the green cube. The gripper was positioned slightly to the right of the target position, causing a deviation that prevented a successful grasp.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000010/f1/obs-1",
+     "SO100-stack_cube-000010/f8/obs-1"
+    ],
+    "explanation": "The task failed due to a Grasping error during step 2, 'Grasp the red cube.' All camera observations show the gripper is open and not holding an object, even after multiple time steps (e.g., at 0.0 s and 10.9 s). This indicates the grasping action was unsuccessful.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.59
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the red cube in step 1 because its gripper was positioned over the green cube instead of the red cube. In frame at 0.0 s, the robot is near the green cube, not the red cube.",
+    "subtask": "Reach for the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.21
+   }
+  }
+ },
+ "SO100-stack_cube-000011": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper was not properly aligned with the red cube during the reaching subtask. This misalignment prevented the gripper from successfully grasping the red cube, which was a prerequisite for stacking it on top of the green cube. As a result, the entire task could not be completed.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000011/f1/obs-1",
+     "SO100-stack_cube-000011/f2/obs-1"
+    ],
+    "explanation": "The task failed at 'Grasp the red cube.' The camera memory shows the gripper was open and not holding an object at 0.0 s and 1.5 s, indicating the grasp action was not successful.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.76
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube as shown in the frames. In Frame at 2.9s, the gripper is near the red cube, but in Frame at 4.4s, the gripper is positioned over the green cube, indicating the grasp was not successful on the red cube. Therefore, the subsequent steps could not be executed correctly.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.06
+   }
+  }
+ },
+ "SO100-stack_cube-000012": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not properly align with the red cube when attempting to reach for it. The resulting position deviation caused the gripper to be unable to grasp the red cube, preventing it from being lifted and subsequently stacked on the green cube. The misalignment in position led directly to the failure of the entire stacking task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000012/f1/obs-1",
+     "SO100-stack_cube-000012/f2/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' The camera memory shows the gripper was open and not holding an object at 0.0 s ([SO100-stack_cube-000012/f1/obs-1]) and 1.6 s ([SO100-stack_cube-000012/f2/obs-1]), indicating the grasp was unsuccessful.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.38
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube as shown in Frame at 3.3 s, where the gripper is near but not securely holding the cube. This indicates a Grasping error during step 2. The subsequent frames show the robot not successfully manipulating the cube for the rest of the task.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.79
+   }
+  }
+ },
+ "SO100-stack_cube-000013": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not align correctly with the red cube during the reaching phase. The gripper deviated slightly to the right of the target position, preventing the successful grasping of the red cube. As a result, the arm could not lift the red cube, nor could it stack it on the green cube, ultimately leading to task failure.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000013/f1/obs-1",
+     "SO100-stack_cube-000013/f8/obs-1"
+    ],
+    "explanation": "The task failed because the gripper never successfully grasped the red cube. All camera observations show the gripper is open and not holding an object, even after reaching and subsequent time points.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.39
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube as shown in Frame at 2.9 s, where the gripper is positioned near the cube but not successfully enclosing it. This indicates a grasping error during step 2.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.12
+   }
+  }
+ },
+ "SO100-stack_cube-000014": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not align properly with the red cube during the reaching phase. Due to this position deviation, the gripper was unable to grasp the red cube successfully. As a result, the arm could not proceed with lifting or stacking the red cube on the green cube, leading to the overall failure of the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000014/f5/obs-1",
+     "SO100-stack_cube-000014/f6/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' Memory at 5.7 s shows the gripper is open and not holding the red cube, and at 7.1 s, the green cube is not visible, indicating a failure to successfully grasp or locate the necessary objects for subsequent steps.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.26
+   },
+   "vlm-direct": {
+    "explanation": "The robot successfully reached and grasped the red cube by frame 2.8s, but in frame 5.7s, the red cube is still on the table, indicating the grasp was not maintained or the lift failed. This suggests a Grasping error occurred during step 2.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.72
+   }
+  }
+ },
+ "SO100-stack_cube-000015": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper was misaligned when attempting to grasp the red cube. Specifically, during the 'Reach for the cube' stage, the gripper deviated slightly to the right of the target position of the red cube. This misalignment prevented a successful grasp of the red cube, leading to the inability to stack it on the green cube, which is the end goal of the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000015/f5/obs-1",
+     "SO100-stack_cube-000015/f6/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' Memory at 6.3 s shows the gripper is open and not holding an object, and at 7.8 s, the green cube is not visible, indicating the object state was not as expected for grasping. The robot never successfully grasped the red cube.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.44
+   },
+   "vlm-direct": {
+    "explanation": "The robot successfully grasped the red cube in Frame at 4.7 s, but in Frame at 6.3 s, it appears to have dropped or lost the cube while moving. This indicates a failure during the movement phase after grasping.",
+    "subtask": "Lift the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 4.99
+   }
+  }
+ },
+ "SO100-stack_cube-000016": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not align correctly with the red cube during the reaching subtask. This misalignment led to an unsuccessful grasp, preventing the robot from lifting and stacking the red cube onto the green cube.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000016/f1/obs-1",
+     "SO100-stack_cube-000016/f8/obs-1"
+    ],
+    "explanation": "The task failed because the robot never successfully grasped the red cube. All camera observations, from [SO100-stack_cube-000016/f1/obs-1] at 0.0 s through [SO100-stack_cube-000016/f8/obs-1] at 9.3 s, show the gripper is open and not holding an object. This indicates a Grasping error during the 'Grasp the red cube.' step.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.36
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube because it was not positioned correctly relative to the gripper in the early frames. In Frame at 0.0 s and 1.3 s, the red cube is visible, but the robot's gripper is positioned near the green cube, not the red one.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.08
+   }
+  }
+ },
+ "SO100-stack_cube-000017": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not correctly align with the red cube during the reaching stage. This misalignment prevented the gripper from successfully grasping the red cube, which is essential for completing the task of stacking it on the green cube. The perturbation of the gripper moving slightly to the right of the target position directly caused this alignment issue, leading to the task failure.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000017/f1/obs-1",
+     "SO100-stack_cube-000017/f8/obs-1"
+    ],
+    "explanation": "The task failed because the gripper never successfully grasped the red cube. All camera observations, from [SO100-stack_cube-000017/f1/obs-1] at 0.0 s to [SO100-stack_cube-000017/f8/obs-1] at 9.6 s, show the gripper is open and not holding an object.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.96
+   },
+   "vlm-direct": {
+    "explanation": "The robot successfully grasped the red cube in Frame at 4.1 s, but in Frame at 5.5 s, it is positioned over the green cube, not near it for the next movement. This indicates a position deviation during the movement phase.",
+    "subtask": "Move the red cube to the green cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.2
+   }
+  }
+ },
+ "SO100-stack_cube-000018": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not properly align with the red cube during the reach phase. As a result, the gripper was unable to grasp the red cube, which prevented it from completing the subsequent steps of lifting and stacking the red cube on the green cube. The issue was specifically a position deviation, where the gripper moved slightly to the right of the red cube, leading to an unsuccessful grasp.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000018/f8/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' Memory line [SO100-stack_cube-000018/f8/obs-1] at 9.1 s shows the gripper is open and not holding an object, indicating the grasp was unsuccessful. This state persists throughout the recorded observations.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.27
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube in step 2 because its gripper was not positioned correctly over the target object in Frame at 2.6 s. The subsequent frames show the robot not successfully holding the red cube, indicating a grasping error.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.09
+   }
+  }
+ },
+ "SO100-stack_cube-000019": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not properly align with the red cube during the 'reach for the cube' subtask. This misalignment prevented the gripper from successfully grasping the red cube, which is essential for completing the task of stacking it on the green cube.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000019/f5/obs-1",
+     "SO100-stack_cube-000019/f6/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' Memory line [SO100-stack_cube-000019/f5/obs-1] shows the gripper is closed but 'holding no object,' indicating a grasping failure. Subsequently, [SO100-stack_cube-000019/f6/obs-1] confirms the gripper is open and not holding an object, showing the object was not successfully grasped.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.36
+   },
+   "vlm-direct": {
+    "explanation": "The robot attempted to reach for the red cube in step 1, but the initial frame shows the robot near the green cube, not the red cube. The robot seems to have targeted the wrong object initially, leading to a position deviation.",
+    "subtask": "Reach for the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.08
+   }
+  }
+ },
+ "SO100-stack_cube-000020": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not close tightly enough around the red cube when attempting to grasp it. This inadequate grip caused the red cube to slip during the lifting process, preventing the arm from successfully moving the cube to the green cube for stacking. The failure occurred at the initial error stage of 'Reach for the cube', indicating a lack of sufficient force or control when attempting to grasp the object.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000020/f1/obs-1",
+     "SO100-stack_cube-000020/f3/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' The memory shows the gripper was open and not holding an object at 0.0 s and 3.7 s, indicating the grasp action was unsuccessful. No subsequent observation shows the red cube being grasped.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.72
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the red cube in step 1 because it was positioned near the green cube, not the red cube. In frame at 0.0 s, the robot is near the green cube, not the red cube, indicating a position deviation during the initial reach.",
+    "subtask": "Reach for the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.73
+   }
+  }
+ },
+ "SO100-stack_cube-000021": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not close tightly enough when grasping the red cube. During the lifting process, the cube slipped from the grip due to insufficient force applied by the gripper, which led to an inability to properly stack the red cube on the green cube. This failure occurred at the stage where the robotic arm was reaching for or attempting to grasp the red cube.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000021/f1/obs-1",
+     "SO100-stack_cube-000021/f2/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' The camera memory shows that at 0.0 s and 1.5 s, the gripper was open and not holding an object, indicating the grasp was not successful.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.72
+   },
+   "vlm-direct": {
+    "explanation": "The robot attempted to reach for the red cube, but in the first frame (0.0s), only a green cube is visible, not the target red cube. The robot failed to locate the correct object to begin the task.",
+    "subtask": "Reach for the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.67
+   }
+  }
+ },
+ "SO100-stack_cube-000022": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not close tightly enough when grasping the red cube. As a result, the cube slipped during the lifting process, preventing it from being accurately stacked on the green cube. The failure occurred specifically during the 'Reach for the cube' stage, indicating that the gripper's control and grip strength need to be adjusted.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000022/f1/obs-1",
+     "SO100-stack_cube-000022/f8/obs-1"
+    ],
+    "explanation": "The task failed due to a Grasping error. All camera observations show the gripper is open and not holding an object, even after reaching and presumably attempting to grasp the red cube. This indicates the grasp was unsuccessful throughout the observed time.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.39
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube as shown in the frames. In Frame at 3.6 s, the gripper is near the cubes, but in Frame at 5.4 s, the gripper is positioned over the green cube, not the red one. This indicates a grasping error during step 2.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.44
+   }
+  }
+ },
+ "SO100-stack_cube-000023": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not close tightly enough when grasping the red cube during the reach stage. As a result, the red cube slipped from the gripper when the arm attempted to lift it, preventing it from being stacked onto the green cube.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000023/f8/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' Memory line [SO100-stack_cube-000023/f8/obs-1] at 9.0 s shows the gripper is open and not holding an object, indicating the grasp was unsuccessful. This state persists throughout the recorded observations.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.35
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube in step 2, as the gripper is positioned near the green cube in frame 2.6s, not over the red cube. Subsequent steps are based on a failed grasp, leading to the overall task failure.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.41
+   }
+  }
+ },
+ "SO100-stack_cube-000024": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not close tightly enough when attempting to grasp the red cube. This resulted in the red cube slipping from the grip during the lifting process. Consequently, the robotic arm was unable to lift the red cube at the required height to stack it on the green cube, leading to a failure in completing the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000024/f4/obs-1",
+     "SO100-stack_cube-000024/f5/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' The camera memory shows that at 5.1 s, the gripper was open and not holding an object, and at 6.8 s, it was still open and not holding an object, indicating the grasp was unsuccessful.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.29
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube as shown in the frames. In Frame at 1.7s, the gripper is near the red cube, but in Frame at 3.4s, the gripper is positioned over the green cube, indicating a grasping error during step 2. The robot did not successfully pick up the red cube to proceed with the task.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.89
+   }
+  }
+ },
+ "SO100-stack_cube-000025": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed due to a grasping error during the 'reach for the cube' stage. The robotic arm's gripper did not close tightly enough around the red cube when it attempted to grasp it. This resulted in the red cube slipping from the gripper during the lifting process, preventing it from being properly stacked on the green cube. The lack of sufficient grip strength led to the failure of the entire task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000025/f7/obs-1",
+     "SO100-stack_cube-000025/f8/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' Memory line [SO100-stack_cube-000025/f7/obs-1] shows the gripper is near the red cube but is open and not holding an object. Subsequently, [SO100-stack_cube-000025/f8/obs-1] confirms the gripper is still open and not holding an object, indicating the grasp was unsuccessful.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.36
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube in step 2 because the gripper was not positioned correctly over the cube in Frame at 1.4 s. The subsequent frames show the robot not successfully picking up the cube, leading to the task failure.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.08
+   }
+  }
+ },
+ "SO100-stack_cube-000026": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not close tightly enough when attempting to grasp the red cube. As a result, during the lifting process, the cube slipped out of the gripper, preventing the task of stacking it on the green cube from being completed.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000026/f1/obs-1",
+     "SO100-stack_cube-000026/f8/obs-1"
+    ],
+    "explanation": "The task failed because the gripper never successfully grasped the red cube. All camera observations, from [SO100-stack_cube-000026/f1/obs-1] at 0.0 s to [SO100-stack_cube-000026/f8/obs-1] at 10.0 s, show the gripper is open and not holding an object.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.17
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube because in Frame at 1.4 s, the gripper is positioned near the green cube, not the red cube. This indicates a position deviation during the 'Grasp the red cube' step.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.85
+   }
+  }
+ },
+ "SO100-stack_cube-000027": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not close tightly enough around the red cube while trying to grasp it. This resulted in the red cube slipping from the grip during the lifting stage, preventing it from being transported to the green cube for stacking.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000027/f1/obs-1",
+     "SO100-stack_cube-000027/f8/obs-1"
+    ],
+    "explanation": "The task failed because the robot never successfully grasped the red cube. All camera observations, from [SO100-stack_cube-000027/f1/obs-1] at 0.0 s to [SO100-stack_cube-000027/f8/obs-1] at 9.7 s, confirm the gripper was open and not holding an object. This indicates a failure during the 'Grasp the red cube.' step.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.76
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube in step 2 because the gripper was positioned over the green cube in frame at 2.8 s. The subsequent frames show the robot holding the green cube, not the red cube, leading to task failure.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.63
+   }
+  }
+ },
+ "SO100-stack_cube-000028": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper experienced a grasping error during the reach for the red cube. The gripper did not close tightly enough around the red cube, which resulted in the cube slipping during the lifting process. This inability to maintain a firm grip on the red cube prevented it from being successfully stacked on the green cube, leading to the overall failure of the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000028/f1/obs-1",
+     "SO100-stack_cube-000028/f2/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' The memory shows the gripper was open and not holding an object at 0.0 s and 1.4 s, indicating the grasp was not successful.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.33
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the red cube in step 1 because its gripper was positioned near the green cube instead of the red cube. In frame at 1.4 s, the robot is still not positioned correctly to reach the red cube.",
+    "subtask": "Reach for the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.78
+   }
+  }
+ },
+ "SO100-stack_cube-000029": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task of stacking the red cube on the green cube failed due to a grasping error during the reach for the red cube. The robotic arm's gripper did not apply enough force to securely grip the red cube, which caused it to slip while lifting. As a result, the red cube could not be properly positioned on the green cube, leading to the failure of the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000029/f8/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' All camera observations show the gripper is open and not holding an object, even at 8.7 s. This indicates the robot never successfully grasped the red cube as required by the plan.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 4.54
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube in step 2 because the gripper was positioned over the green cube in frame 2.5s, not the red cube. The subsequent frames show the robot interacting with the green cube instead of the red one.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.62
+   }
+  }
+ },
+ "SO100-stack_cube-000030": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm did not grasp the red cube firmly enough. During the reach phase, the gripper was unable to close tightly around the cube, resulting in a grasping error. As it lifted the cube, the insufficient grip caused the red cube to slip, preventing it from being stacked on the green cube.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000030/f5/obs-1",
+     "SO100-stack_cube-000030/f6/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' Memory shows at 5.8 s, the gripper was near the red cube but was 'open, and not holding an object' ([SO100-stack_cube-000030/f5/obs-1]). This lack of a held object is confirmed at 7.2 s ([SO100-stack_cube-000030/f6/obs-1]), indicating the grasp was unsuccessful.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.49
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube in step 2 because its gripper was positioned over the green cube in frame at 1.4 s. In frame at 2.9 s, the gripper is positioned over the red cube, but the grasp is not successfully executed as shown in subsequent frames.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.02
+   }
+  }
+ },
+ "SO100-stack_cube-000031": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not exert enough force to securely grasp the red cube. During the lifting process, the insufficient grip allowed the cube to slip out of the gripper, which prevented it from being stacked on the green cube as intended. This indicates a failure in the subtask of grasping the cube, leading to an inability to complete the overall task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000031/f6/obs-1",
+     "SO100-stack_cube-000031/f7/obs-1"
+    ],
+    "explanation": "The task failed due to a Grasping error during step 2. Memory line [SO100-stack_cube-000031/f6/obs-1] shows the gripper is near the red cube but is open and not holding an object. This state persists in [SO100-stack_cube-000031/f7/obs-1], indicating the cube was never successfully grasped.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.64
+   },
+   "vlm-direct": {
+    "explanation": "The robot attempted to reach for the red cube but instead interacted with the green cube in the initial frames. This indicates a position deviation in the 'Reach for the red cube.' step because the target object was not correctly identified or targeted.",
+    "subtask": "Reach for the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.7
+   }
+  }
+ },
+ "SO100-stack_cube-000032": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed due to a grasping error that occurred during the reach for the red cube. Specifically, the robotic arm's gripper did not close tightly enough around the red cube. As a result, when the robot attempted to lift the red cube, it slipped from the gripper's hold. This failure to securely grasp the cube prevented it from being lifted and properly stacked on the green cube, ultimately leading to the failure of the entire task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000032/f5/obs-1",
+     "SO100-stack_cube-000032/f7/obs-1"
+    ],
+    "explanation": "The task failed during 'Move the red cube to the green cube.' Memory line [SO100-stack_cube-000032/f5/obs-1] at 4.9 s shows the green cube is not visible, preventing the robot from accurately moving to it. Furthermore, [SO100-stack_cube-000032/f7/obs-1] at 7.3 s confirms both cubes are on the gray table, but the preceding loss of visibility suggests a positional issue during movement.",
+    "subtask": "Move the red cube to the green cube.",
+    "error_type": "Position deviation.",
+    "seconds": 8.81
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the red cube in step 1 because its gripper was positioned over the green cube in the initial frames. The robot never successfully targeted and reached the red cube for grasping.",
+    "subtask": "Reach for the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.67
+   }
+  }
+ },
+ "SO100-stack_cube-000033": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not close tightly enough when attempting to grasp the red cube. As a result, the red cube slipped out of the gripper during the lifting process, preventing it from being moved to the green cube and stacked on top. This issue occurred during the reach for the cube subtask, indicating that the gripper's closing mechanism might need adjustments to ensure a secure grip on the objects.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000033/f5/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' At 6.3 s, the camera saw that the \"red cube is not visible\" [SO100-stack_cube-000033/f5/obs-1], indicating the robot could not successfully locate or grasp the target object.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.79
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the red cube in step 1 because its gripper was positioned over the green cube instead of the red cube. In frame at 1.6 s, the robot is near the green cube, not the red cube.",
+    "subtask": "Reach for the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.6
+   }
+  }
+ },
+ "SO100-stack_cube-000034": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not close tightly enough while attempting to grasp the red cube. As a result, during the lifting process, the red cube slipped out of the grip, preventing it from being successfully stacked on the green cube. The failure occurred in the initial stage of grasping the cube, where secure handling is vital for the success of subsequent actions.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000034/f6/obs-1",
+     "SO100-stack_cube-000034/f7/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' Memory at 6.8 s shows the gripper is near the red cube but is open and not holding an object. Later at 8.2 s, the gripper is still not holding anything, indicating the grasp was unsuccessful.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.4
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube in step 2 because the gripper was not positioned correctly over the target object in Frame at 1.4 s. Subsequent frames show the robot not successfully picking up the red cube, leading to the overall task failure.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.42
+   }
+  }
+ },
+ "SO100-stack_cube-000035": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robot arm encountered a grasping error during the 'Reach for the cube' stage. This occurred because the gripper did not close tightly enough around the red cube when attempting to grasp it. As a result, the red cube slipped out of the gripper during the lifting process, making it impossible to stack it on the green cube, which ultimately led to task failure.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000035/f3/obs-1",
+     "SO100-stack_cube-000035/f4/obs-1"
+    ],
+    "explanation": "The task failed during 'Move the red cube to the green cube.' Memory line [SO100-stack_cube-000035/f3/obs-1] shows the red cube is not visible at 3.2 s, while [SO100-stack_cube-000035/f4/obs-1] shows both cubes are visible at 4.8 s, indicating the red cube was lost or misplaced before the move could be completed.",
+    "subtask": "Move the red cube to the green cube.",
+    "error_type": "Position deviation.",
+    "seconds": 7.53
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the red cube in step 1 because its gripper was positioned near the green cube instead of the red cube. In frame at 1.6s, the gripper is near the green cube, not the red cube, indicating a position deviation during the reach.",
+    "subtask": "Reach for the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.52
+   }
+  }
+ },
+ "SO100-stack_cube-000036": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not close tightly enough when trying to grasp the red cube. As a result, the red cube slipped from the gripper during the lifting process, preventing it from being stacked on the green cube. This occurred during the 'Reach for the cube' stage, indicating that the gripper's strength or control mechanism may not have been adequately calibrated to securely hold the red cube.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000036/f1/obs-1",
+     "SO100-stack_cube-000036/f2/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' The camera memory shows the gripper was open and not holding an object at 0.0 s and 1.5 s, indicating the grasp was not successful.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.95
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube as seen in the frames up to 4.6s, where the gripper is near but not successfully holding the cube. The subsequent frames show the robot not having the red cube, indicating the grasping action was unsuccessful.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.33
+   }
+  }
+ },
+ "SO100-stack_cube-000037": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robotic arm's gripper did not close tightly enough during the grasping phase. As a result, the red cube slipped when the arm attempted to lift it. This lack of a secure grip prevented the robot from successfully moving the cube to stack it on the green cube, leading to overall task failure.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000037/f7/obs-1"
+    ],
+    "explanation": "The task failed during 'Move the red cube to the green cube.' because the green cube became invisible at 8.0 s. Memory line [SO100-stack_cube-000037/f7/obs-1] states the 'green cube is not visible,' preventing the robot from accurately moving the red cube to it.",
+    "subtask": "Move the red cube to the green cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.6
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube because its gripper was not positioned correctly over the cube in the early frames. The subsequent frames show the robot not successfully picking up the red cube, leading to the failure of the entire task.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.17
+   }
+  }
+ },
+ "SO100-stack_cube-000038": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task failed because the robot arm was unable to securely grasp the red cube due to insufficient closure of its gripper. When the arm attempted to lift the cube, it slipped out of the gripper and could not be stacked on the green cube, ultimately leading to a failure in the stacking task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000038/f1/obs-1",
+     "SO100-stack_cube-000038/f8/obs-1"
+    ],
+    "explanation": "The task failed because the gripper never successfully grasped the red cube. All camera observations, from [SO100-stack_cube-000038/f1/obs-1] at 0.0 s to [SO100-stack_cube-000038/f8/obs-1] at 10.8 s, show the gripper is open and not holding an object.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.29
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube in step 2, as the gripper is not shown holding the red cube in the frames following the approach. The gripper appears to be near the red cube at 3.1s, but it is not successfully grasping it for subsequent steps.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.42
+   }
+  }
+ },
+ "SO100-stack_cube-000039": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Grasping error.",
+  "subtask": "Reach for the cube.",
+  "step": "Reach for the red cube.",
+  "reference": "The task is failed because the robotic arm's gripper did not close tightly enough when attempting to grasp the red cube. This resulted in the red cube slipping out of the gripper during the lifting process. As a consequence, the robotic arm was unable to successfully stack the red cube on the green cube, leading to overall task failure.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000039/f1/obs-1",
+     "SO100-stack_cube-000039/f2/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' The camera memory shows the gripper is open and not holding an object at 0.0 s and 1.3 s, indicating the grasp was not successful.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.72
+   },
+   "vlm-direct": {
+    "explanation": "The robot attempted to grasp the red cube but instead grasped the green cube in Frame at 2.7 s. This is a grasping error because the wrong object was selected for the subsequent steps. Consequently, the red cube was never successfully picked up to complete the stacking task.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.4
+   }
+  }
+ },
+ "SO100-stack_cube-000040": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Stack the red cube on the green cube.",
+  "step": "Stack the red cube on the green cube.",
+  "reference": "The task failed because after the robotic arm grasped the red cube, it was unable to accurately align itself with the green cube during the stacking process. The end effector moved slightly to the right of the target position, causing a misalignment and preventing the red cube from being stacked on the green cube. This position deviation at the stacking stage led directly to the failure of the overall task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000040/f1/obs-1",
+     "SO100-stack_cube-000040/f8/obs-1"
+    ],
+    "explanation": "The task failed due to a Grasping error in step 2. All camera observations show the gripper is open and not holding an object, even after the initial reach phase (e.g., SO100-stack_cube-000040/f1/obs-1 at 0.0 s). This indicates the cube was never successfully grasped.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.88
+   },
+   "vlm-direct": {
+    "explanation": "The robot successfully grasped the green cube instead of the red cube in Frame at 5.1 s. This is a grasping error because the target object for step 1 was the red cube, but the robot picked up the green cube.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.3
+   }
+  }
+ },
+ "SO100-stack_cube-000041": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Stack the red cube on the green cube.",
+  "step": "Stack the red cube on the green cube.",
+  "reference": "The task failed because the robotic arm did not correctly align with the green cube when attempting to stack the red cube on it. After grasping the red cube, the arm's gripper was slightly positioned to the right of the target stacking position. This misalignment prevented the red cube from being placed successfully on top of the green cube, leading to a failure in completing the stacking task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000041/f5/obs-1",
+     "SO100-stack_cube-000041/f6/obs-1"
+    ],
+    "explanation": "The task failed during the 'Move the red cube to the green cube.' step because the camera memory shows no visible objects at 4.9 s and 6.1 s. This indicates the red cube was likely lost or moved out of view before the stacking could occur.",
+    "subtask": "Move the red cube to the green cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.77
+   },
+   "vlm-direct": {
+    "explanation": "The robot successfully grasped the red cube in step 2, but in frame at 3.7s, it is holding the green cube instead of the red cube. This indicates a grasping error occurred during step 2, leading to the subsequent failure to complete the task.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.54
+   }
+  }
+ },
+ "SO100-stack_cube-000042": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Stack the red cube on the green cube.",
+  "step": "Stack the red cube on the green cube.",
+  "reference": "The task failed because the robotic arm was unable to align correctly with the green cube after grasping the red cube. This misalignment occurred during the final subtask of stacking the red cube on the green cube, leading to the failure of successfully completing the stacking action.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000042/f4/obs-1",
+     "SO100-stack_cube-000042/f5/obs-1"
+    ],
+    "explanation": "The error was a Position deviation during 'Reach for the red cube.'. At 4.0 s, the camera saw the red and green cubes were not visible, indicating the robot lost track of the target objects. Subsequently, at 5.3 s, the gripper was below the objects, suggesting it was not in a position to interact with them.",
+    "subtask": "Reach for the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 6.28
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube in step 2 because the gripper was positioned over the green cube in frame 2.6s, not the red cube. This resulted in a grasping error, preventing the subsequent steps from being executed correctly.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.29
+   }
+  }
+ },
+ "SO100-stack_cube-000043": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Stack the red cube on the green cube.",
+  "step": "Stack the red cube on the green cube.",
+  "reference": "The task failed because, after grasping the red cube, the robot arm was unable to align correctly with the green cube while attempting to stack the red cube on top. This misalignment resulted in the red cube not being stacked, leading to the overall failure of the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000043/f8/obs-1",
+     "SO100-stack_cube-000043/f7/obs-1"
+    ],
+    "explanation": "The task failed because the robot never successfully grasped the red cube. Memory lines like [SO100-stack_cube-000043/f8/obs-1] show the gripper is open and not holding an object at 9.1 s. This indicates the grasping action was unsuccessful throughout the observed period.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.73
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube in step 2, as the gripper is not positioned over the red cube in Frame at 2.6 s. The subsequent frames show the robot attempting to move the green cube instead of the red cube.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.16
+   }
+  }
+ },
+ "SO100-stack_cube-000044": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Stack the red cube on the green cube.",
+  "step": "Stack the red cube on the green cube.",
+  "reference": "The task failed because the robotic arm, after grasping the red cube, did not properly align its gripper with the green cube during the attempt to stack the red cube on it. The end effector deviated slightly to the left of the target position, preventing the successful stacking of the red cube onto the green cube.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000044/f4/obs-1",
+     "SO100-stack_cube-000044/f5/obs-1"
+    ],
+    "explanation": "The task failed at 'Move the red cube to the green cube.' The camera memory at 4.1 s shows only the green cube is on the table, indicating the red cube was not successfully moved or is no longer visible in the expected location. This suggests a position deviation occurred before the move could be completed.",
+    "subtask": "Move the red cube to the green cube.",
+    "error_type": "Position deviation.",
+    "seconds": 6.25
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the red cube in step 1 because its gripper was positioned near the green cube instead of the red cube. In frame at 1.4 s, the gripper is near the green cube, not the red cube.",
+    "subtask": "Reach for the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.07
+   }
+  }
+ },
+ "SO100-stack_cube-000045": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Stack the red cube on the green cube.",
+  "step": "Stack the red cube on the green cube.",
+  "reference": "The task failed because the robotic arm deviated from the target position while attempting to stack the red cube on the green cube. Specifically, after successfully grasping the red cube, the gripper moved slightly to the right of the green cube, preventing the red cube from aligning correctly with the green cube. This misalignment led to an unsuccessful stacking attempt and ultimately caused the task to fail.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000045/f8/obs-1"
+    ],
+    "explanation": "The task failed during the 'Grasp the red cube.' step because the camera memory shows the gripper was never holding the red cube. Specifically, at 8.8 s, the observation states the gripper is open and 'is not holding an object' [SO100-stack_cube-000045/f8/obs-1].",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.03
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube in step 2 because the gripper was positioned over the green cube in frame 0.0s, not the red cube. In frame 5.0s, the robot successfully grasps the green cube instead of the red cube, leading to subsequent failures.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.43
+   }
+  }
+ },
+ "SO100-stack_cube-000046": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Stack the red cube on the green cube.",
+  "step": "Stack the red cube on the green cube.",
+  "reference": "The task failed because the robotic arm was unable to properly align the red cube with the green cube at the stacking stage. Specifically, after grasping the red cube, the robotic arm deviated slightly to the left of the intended target position, preventing the red cube from being stacked successfully on the green cube.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000046/f1/obs-1",
+     "SO100-stack_cube-000046/f8/obs-1"
+    ],
+    "explanation": "The task failed because the gripper never successfully grasped the red cube. All camera observations, from [SO100-stack_cube-000046/f1/obs-1] at 0.0 s to [SO100-stack_cube-000046/f8/obs-1] at 8.4 s, show the gripper is open and not holding an object. This indicates a Grasping error during the 'Grasp the red cube.' step.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.69
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the red cube in step 1 because it moved towards the green cube instead. In frame at 2.4s, the robot is positioned over the green cube, not the red cube.",
+    "subtask": "Reach for the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.1
+   }
+  }
+ },
+ "SO100-stack_cube-000047": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Stack the red cube on the green cube.",
+  "step": "Stack the red cube on the green cube.",
+  "reference": "The task failed because, after the robotic arm grasped the red cube, it could not properly align itself with the green cube while attempting to stack the red cube on top. This misalignment resulted in the red cube being improperly positioned, preventing it from stacking successfully on the green cube, which ultimately led to the task failure.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000047/f8/obs-1"
+    ],
+    "explanation": "The task failed because the gripper never successfully grasped the red cube. All camera observations, up to 10.1 s, show the gripper is open and not holding an object (e.g., SO100-stack_cube-000047/f8/obs-1). This indicates a Grasping error during the 'Grasp the red cube.' step.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.22
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube in step 2 because the gripper was not positioned correctly over the target object in the frames leading up to 2.9s. The subsequent frames show the robot attempting to manipulate the cubes but the initial grasp was unsuccessful.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.2
+   }
+  }
+ },
+ "SO100-stack_cube-000048": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Stack the red cube on the green cube.",
+  "step": "Stack the red cube on the green cube.",
+  "reference": "The task failed because the robotic arm did not align correctly with the green cube after grasping the red cube. Specifically, while attempting to stack the red cube on the green cube, the robotic arm's end effector was positioned slightly in front of where it needed to be, preventing a successful stacking.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000048/f8/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' All camera observations, up to 7.9 s, show the gripper is open and not holding an object, as seen in [SO100-stack_cube-000048/f8/obs-1]. This indicates the grasping action was unsuccessful.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.68
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube because it never successfully picked it up; the gripper remains empty throughout the frames. This indicates a Grasping error during step 2, 'Grasp the red cube.'",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 4.86
+   }
+  }
+ },
+ "SO100-stack_cube-000049": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Stack the red cube on the green cube.",
+  "step": "Stack the red cube on the green cube.",
+  "reference": "The task is failed because, after the robotic arm grasped the red cube, it was unable to align correctly with the green cube for stacking. The end effector moved slightly in front of the target position instead of aligning directly above the green cube, resulting in the inability to stack the red cube successfully.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000049/f1/obs-1",
+     "SO100-stack_cube-000049/f8/obs-1"
+    ],
+    "explanation": "The task failed due to a Grasping error. All camera observations show the gripper is open and not holding an object, even after reaching and attempting to grasp the red cube. This indicates the grasp was never successfully executed.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.76
+   },
+   "vlm-direct": {
+    "explanation": "The robot successfully grasped the red cube in step 2, but in step 4, it failed to move the red cube to the green cube. The final frame shows the red cube next to the green cube, but not positioned for stacking, indicating a position deviation during the movement phase.",
+    "subtask": "Move the red cube to the green cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.66
+   }
+  }
+ },
+ "SO100-stack_cube-000050": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Stack the red cube on the green cube.",
+  "step": "Stack the red cube on the green cube.",
+  "reference": "The task failed because the robotic arm, after successfully grasping the red cube, did not properly align itself with the green cube during the attempt to stack the red cube on top of it. This misalignment resulted in the red cube not being successfully placed on top of the green cube, which is critical for the completion of the stacking task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000050/f5/obs-1",
+     "SO100-stack_cube-000050/f6/obs-1"
+    ],
+    "explanation": "The task failed during 'Move the red cube to the green cube.' Memory line [SO100-stack_cube-000050/f5/obs-1] at 6.5 s shows the red cube is not visible, indicating it was lost or moved unexpectedly. Subsequent observations [SO100-stack_cube-000050/f6/obs-1] confirm the red cube is still not visible, preventing the completion of the stacking action.",
+    "subtask": "Move the red cube to the green cube.",
+    "error_type": "Position deviation.",
+    "seconds": 7.8
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube in step 2, as the gripper is not shown successfully holding the red cube in the frames following the initial reach. Subsequent steps like lifting and moving are therefore based on an incorrect state.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.58
+   }
+  }
+ },
+ "SO100-stack_cube-000051": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Stack the red cube on the green cube.",
+  "step": "Stack the red cube on the green cube.",
+  "reference": "The task failed because after the robotic arm grasped the red cube, it misaligned its position while attempting to stack the red cube on top of the green cube. This position deviation prevented the successful placement of the red cube onto the green one, leading to task failure.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000051/f8/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' Memory at 9.4 s shows the gripper is open and not holding an object, indicating the grasp was unsuccessful. This observation confirms the object was not secured for subsequent steps.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 4.85
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the red cube in step 1 because its gripper was positioned over the green cube instead of the red cube in the initial frame. This position deviation prevented the robot from successfully reaching the target object.",
+    "subtask": "Reach for the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.65
+   }
+  }
+ },
+ "SO100-stack_cube-000052": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Stack the red cube on the green cube.",
+  "step": "Stack the red cube on the green cube.",
+  "reference": "The task failed because, during the attempt to stack the red cube on the green cube, the robot arm's gripper deviated slightly to the left of the target position. As a result, the red cube could not be properly aligned with the green cube, leading to an unsuccessful stacking attempt.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000052/f1/obs-1",
+     "SO100-stack_cube-000052/f2/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' The memory shows the gripper was open and not holding an object at 0.0 s and 1.1 s, indicating the grasp was not successful.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.51
+   },
+   "vlm-direct": {
+    "explanation": "The robot successfully grasped the green cube instead of the red cube in step 2. In frame at 2.3s, the gripper is holding the green cube, not the red cube, leading to subsequent failures.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 4.84
+   }
+  }
+ },
+ "SO100-stack_cube-000053": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Stack the red cube on the green cube.",
+  "step": "Stack the red cube on the green cube.",
+  "reference": "The task failed because the robotic arm was unable to properly align itself with the green cube after grasping the red cube. Specifically, during the stacking attempt, the end effector deviated from the correct position, resulting in the red cube not being placed on top of the green cube, thus leading to the failure of the entire task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000053/f1/obs-1",
+     "SO100-stack_cube-000053/f8/obs-1"
+    ],
+    "explanation": "The task failed because the gripper never successfully grasped the red cube. All camera observations, from [SO100-stack_cube-000053/f1/obs-1] at 0.0 s through [SO100-stack_cube-000053/f8/obs-1] at 9.4 s, confirm the gripper was open and not holding an object. This indicates a Grasping error during the 'Grasp the red cube.' step.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.65
+   },
+   "vlm-direct": {
+    "explanation": "The robot successfully grasped the green cube instead of the red cube in Frame at 5.4 s. This is a grasping error because the robot targeted the wrong object for the initial pickup step.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 4.5
+   }
+  }
+ },
+ "SO100-stack_cube-000054": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Stack the red cube on the green cube.",
+  "step": "Stack the red cube on the green cube.",
+  "reference": "The task failed because the robotic arm failed to align properly with the green cube while attempting to stack the red cube on it. After grasping the red cube, the end effector moved slightly behind the target position, resulting in misalignment that prevented the red cube from being stacked on the green cube.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000054/f3/obs-1",
+     "SO100-stack_cube-000054/f4/obs-1"
+    ],
+    "explanation": "The task failed during 'Grasp the red cube.' At 2.6 s, the camera saw the red cube was not visible ([SO100-stack_cube-000054/f3/obs-1]), indicating the robot could not locate it for grasping. Subsequently, at 3.9 s, the gripper was not near the objects ([SO100-stack_cube-000054/f4/obs-1]), confirming the grasp attempt was unsuccessful.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 7.87
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the red cube in step 1 because the initial frame shows the red cube is not in a position where the robot's gripper can easily reach it. The robot appears to have targeted the green cube instead, as seen in the subsequent frames.",
+    "subtask": "Reach for the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.49
+   }
+  }
+ },
+ "SO100-stack_cube-000055": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Stack the red cube on the green cube.",
+  "step": "Stack the red cube on the green cube.",
+  "reference": "The task failed because, after successfully grasping the red cube, the robotic arm did not properly align itself with the green cube for stacking. Specifically, the gripper moved slightly to the right of the target position, resulting in a positioning deviation that prevented the red cube from being stacked on the green cube.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000055/f4/obs-1",
+     "SO100-stack_cube-000055/f5/obs-1"
+    ],
+    "explanation": "The task failed during 'Move the red cube to the green cube.' At 3.7 s, the camera saw the red cube was not visible [SO100-stack_cube-000055/f4/obs-1], indicating it was not successfully grasped or was moved out of view before the next step. At 5.0 s, the gripper was below the objects but still not holding anything [SO100-stack_cube-000055/f5/obs-1], confirming the object was not secured for movement.",
+    "subtask": "Move the red cube to the green cube.",
+    "error_type": "Grasping error.",
+    "seconds": 8.62
+   },
+   "vlm-direct": {
+    "explanation": "The robot successfully grasped the green cube instead of the red cube in step 2. This is evident in frame 5.0s where the robot is holding the green cube, not the red one. Consequently, the subsequent steps failed because the wrong cube was manipulated.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 5.12
+   }
+  }
+ },
+ "SO100-stack_cube-000056": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Stack the red cube on the green cube.",
+  "step": "Stack the red cube on the green cube.",
+  "reference": "The task failed because after the robotic arm grasped the red cube, it was unable to align properly with the green cube before attempting to stack the red cube on top. This misalignment was due to a position deviation, where the end effector moved slightly to the left of the target stacking position. As a result, the red cube could not be successfully stacked on the green cube, leading to task failure.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000056/f4/obs-1",
+     "SO100-stack_cube-000056/f5/obs-1"
+    ],
+    "explanation": "The task failed during 'Move the red cube to the green cube.' Memory line [SO100-stack_cube-000056/f4/obs-1] at 3.9 s shows the red cube is not visible, indicating it was lost or moved unexpectedly. Subsequently, [SO100-stack_cube-000056/f5/obs-1] at 5.1 s confirms both cubes are on the table, but the required object for the next step is missing from the expected state.",
+    "subtask": "Move the red cube to the green cube.",
+    "error_type": "Position deviation.",
+    "seconds": 8.2
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube in step 2 because the gripper was positioned over the green cube in frame at 2.6 s, not the red cube. This resulted in a grasping error, preventing subsequent steps from being executed correctly.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 4.88
+   }
+  }
+ },
+ "SO100-stack_cube-000057": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Stack the red cube on the green cube.",
+  "step": "Stack the red cube on the green cube.",
+  "reference": "The task failed because after grasping the red cube, the robotic arm did not properly align itself with the green cube. This misalignment resulted in the red cube not being stacked on the green cube, which is the final goal of the task.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000057/f8/obs-1",
+     "SO100-stack_cube-000057/f7/obs-1"
+    ],
+    "explanation": "The task failed because the gripper never successfully grasped the red cube. All camera observations, up to 9.8 s, show the gripper is open and not holding an object (e.g., SO100-stack_cube-000057/f8/obs-1). This indicates a Grasping error during the 'Grasp the red cube.' step.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 7.04
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to reach the red cube in step 1 because its gripper was positioned over the green cube instead of the red cube at 0.0s. The subsequent frames show the robot not interacting with the red cube as intended.",
+    "subtask": "Reach for the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.86
+   }
+  }
+ },
+ "SO100-stack_cube-000058": {
+  "task": "so100_stack_cube_error",
+  "split": "dev",
+  "error": "Position deviation.",
+  "subtask": "Stack the red cube on the green cube.",
+  "step": "Stack the red cube on the green cube.",
+  "reference": "The task failed because, after grasping the red cube, the robotic arm did not align correctly with the green cube before attempting to stack the red cube on top of it. This miss-alignment led to a position deviation, preventing the red cube from being successfully stacked on the green cube.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000058/f8/obs-1",
+     "SO100-stack_cube-000058/f7/obs-1"
+    ],
+    "explanation": "The task failed because the robot never successfully grasped the red cube. All camera observations, up to 10.1 s, show the gripper is open and not holding an object, as seen in [SO100-stack_cube-000058/f8/obs-1]. This indicates a Grasping error during the 'Grasp the red cube.' step.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Grasping error.",
+    "seconds": 6.88
+   },
+   "vlm-direct": {
+    "explanation": "The robot successfully reached and grasped the red cube by frame 4.3 s, but it failed to move the cube to the green cube as shown in frame 7.2 s. The robot is still near the red cube and has not moved towards the green cube.",
+    "subtask": "Move the red cube to the green cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.07
+   }
+  }
+ },
+ "SO100-stack_cube-000059": {
+  "task": "so100_stack_cube_error",
+  "split": "test",
+  "error": "Position deviation.",
+  "subtask": "Stack the red cube on the green cube.",
+  "step": "Stack the red cube on the green cube.",
+  "reference": "The task failed because the robotic arm misaligned itself while attempting to stack the red cube on the green cube. After grasping the red cube, the arm's end effector moved slightly behind the target position (the green cube), preventing the successful stacking of the cubes. This position deviation occurred specifically during the final step of placing the red cube atop the green cube.",
+  "answers": {
+   "memory-llm": {
+    "evidence": [
+     "SO100-stack_cube-000059/f5/obs-1"
+    ],
+    "explanation": "The task failed during the 'Move the red cube to the green cube.' step because the camera memory at 5.4 s shows 'there are no objects visible on the table.' This indicates the red cube was likely lost or moved away before the intended movement could be completed.",
+    "subtask": "Move the red cube to the green cube.",
+    "error_type": "Position deviation.",
+    "seconds": 5.99
+   },
+   "vlm-direct": {
+    "explanation": "The robot failed to grasp the red cube in step 2 because the gripper was positioned too far from the cube in Frame at 1.4 s. Subsequent frames show the robot moving past the red cube without successfully picking it up.",
+    "subtask": "Grasp the red cube.",
+    "error_type": "Position deviation.",
+    "seconds": 4.74
+   }
+  }
+ }
+}
