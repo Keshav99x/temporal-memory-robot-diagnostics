@@ -4,6 +4,21 @@ An offline extension of a CognifyEV internship prototype that used a temporal kn
 
 ![Paraphrase case: the lexical gate abstains, the dense match recovers the lidar stall](docs/demo_paraphrase_case.jpg)
 
+## Results at a glance
+
+All numbers are on held-out data, which was run once after the design was fixed on a separate dev split. The LLM is a local 4B model (Nemotron-3.5-Bolt-E4B, Q4_K_M, llama.cpp).
+
+| What was measured | Result | Comparison |
+| --- | ---: | ---: |
+| "Why did this run fail?" on 147 recorded simulated failures (RoboFAC), subtask and error type both right | **113/147** (rules decide, LLM explains) | 20/147: the LLM reading the raw numeric log |
+| Same question, LLM deciding with semantic memory consolidated from past runs | **101/147** | 70/147 without it |
+| Explanations naming the same cause as the dataset's reference (89 runs) | **74/89** | 12/89 from the raw log |
+| Real SO-100 robot videos (60 failures), from colour-tracked object state | **42/60** | 20/60 for the most common label; 0/60 from frame captions |
+| Evidence checker: wrong records accepted, on held-out fault types | **0/108** (few-shot design) | 30/108 for the first design |
+| C++ engine, one million episodes: latest failure of a robot before a time | **about 1 ms** | 15–40× faster than the removed Python engine |
+
+Details, caveats and what did not work are in each section below: [RoboFAC](#recorded-robot-failures-robofac), [real-robot videos](#real-robot-recordings-from-captions-to-tracked-state), [semantic memory](#semantic-memory-from-experiences-to-knowledge), [evidence checker](#making-a-4b-model-a-reliable-evidence-checker), [C++ engine](#c-memory-engine).
+
 ## Quick start
 
 Open `docs/Temporal_Memory_Demo.html` in a browser to compare the measured results. It runs from the downloaded file and shows stored results; it does not run new queries.
